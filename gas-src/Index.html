@@ -1,0 +1,4880 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="sunny">
+<head>
+  <meta charset="UTF-8">
+  <title>成績個別寄信系統</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a73e8'/%3E%3Cpath d='M12 20h40v26H12z' fill='%23fff'/%3E%3Cpath d='M12 20l20 15 20-15' fill='none' stroke='%231a73e8' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --primary: #1a73e8;
+      --primary-dark: #1557b0;
+      --success: #188038;
+      --danger: #d93025;
+      --warning: #b06000;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --surface: #ffffff;
+      --surface-soft: #f8f9fa;
+      --border: #dadce0;
+      --text: #202124;
+      --muted: #5f6368;
+      --badge-bg: #e8f0fe;
+      --badge-border: #c6dafc;
+      --step1-bg: #f3f8ff;
+      --step1-border: #c6dafc;
+      --step1-accent: #1a73e8;
+      --step1-subborder: #d7e4fb;
+      --step1-title: #1557b0;
+      --step2-bg: #f2faf4;
+      --step2-border: #c2e5cc;
+      --step2-accent: #188038;
+      --step3-bg: #fffaf0;
+      --step3-border: #f5dba0;
+      --step3-accent: #c56a00;
+      --step3-subborder: #eadcc2;
+      --step3-title: #8d4e00;
+      --step4-bg: #f8f4ff;
+      --step4-border: #d9c8f7;
+      --step4-accent: #6c3ec1;
+    }
+
+    /* 主題 2：陽光手繪（筆記本點陣底＋手繪墨線描邊＋立體偏移陰影） */
+    :root[data-theme="sunny"] {
+      --primary: #ea580c;
+      --primary-dark: #c2410c;
+      --success: #15803d;
+      --danger: #dc2626;
+      --warning: #b45309;
+      --bg: #fffbeb;
+      --card: #fffdf7;
+      --surface: #ffffff;
+      --surface-soft: #fef9e7;
+      --border: #3d3124;
+      --text: #292118;
+      --muted: #6b5b49;
+      --badge-bg: #fef3c7;
+      --badge-border: #3d3124;
+      --step1-bg: #eef8ff;
+      --step1-border: #3d3124;
+      --step1-accent: #0284c7;
+      --step1-subborder: #7dd3fc;
+      --step1-title: #0369a1;
+      --step2-bg: #effdf4;
+      --step2-border: #3d3124;
+      --step2-accent: #16a34a;
+      --step3-bg: #fff8db;
+      --step3-border: #3d3124;
+      --step3-accent: #d97706;
+      --step3-subborder: #fcd34d;
+      --step3-title: #b45309;
+      --step4-bg: #fff1eb;
+      --step4-border: #3d3124;
+      --step4-accent: #ea580c;
+    }
+
+    /* 主題 3：暖心奶茶（莫蘭迪大地） */
+    :root[data-theme="milk-tea"] {
+      --primary: #8c583a;
+      --primary-dark: #6f432a;
+      --success: #4a6b4c;
+      --danger: #b8443a;
+      --warning: #9c6615;
+      --bg: #f5efe6;
+      --card: #fdfbf7;
+      --surface: #ffffff;
+      --surface-soft: #f7f1e8;
+      --border: #dfd3c3;
+      --text: #3b2f26;
+      --muted: #766659;
+      --badge-bg: #f2e8da;
+      --badge-border: #decbb3;
+      --step1-bg: #faf5ed;
+      --step1-border: #e2d3be;
+      --step1-accent: #9c6644;
+      --step1-subborder: #e4d7c5;
+      --step1-title: #7c4d30;
+      --step2-bg: #f2f5ee;
+      --step2-border: #cedbc3;
+      --step2-accent: #5f7a61;
+      --step3-bg: #fbf6eb;
+      --step3-border: #e7d5b5;
+      --step3-accent: #b07d3b;
+      --step3-subborder: #e6d8be;
+      --step3-title: #8a5c22;
+      --step4-bg: #f7f1f2;
+      --step4-border: #dfd0d4;
+      --step4-accent: #8c5e6c;
+    }
+
+    /* 主題 4：柔和粉彩（馬卡龍） */
+    :root[data-theme="pastel"] {
+      --primary: #5b6ee1;
+      --primary-dark: #4556c2;
+      --success: #2a8f6a;
+      --danger: #d64560;
+      --warning: #b87414;
+      --bg: #fdf7fa;
+      --card: #ffffff;
+      --surface: #ffffff;
+      --surface-soft: #faf5f8;
+      --border: #e7dce6;
+      --text: #2e2a36;
+      --muted: #6f687a;
+      --badge-bg: #eef0ff;
+      --badge-border: #cfd6fb;
+      --step1-bg: #f2f9ff;
+      --step1-border: #cbe4fa;
+      --step1-accent: #4a90d9;
+      --step1-subborder: #d5e8fa;
+      --step1-title: #2f6db0;
+      --step2-bg: #f1fbf7;
+      --step2-border: #c5ebd9;
+      --step2-accent: #2e9e75;
+      --step3-bg: #fffcf0;
+      --step3-border: #f6e4ad;
+      --step3-accent: #d4932a;
+      --step3-subborder: #f2e2b6;
+      --step3-title: #9e6712;
+      --step4-bg: #fdf3f8;
+      --step4-border: #f3cde0;
+      --step4-accent: #c75b90;
+    }
+
+    /* 主題 5：護眼深色（Dark Mode） */
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --primary: #60a5fa;
+      --primary-dark: #93c5fd;
+      --success: #34d399;
+      --danger: #f87171;
+      --warning: #fbbf24;
+      --bg: #0f172a;
+      --card: #1e293b;
+      --surface: #111827;
+      --surface-soft: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --badge-bg: #1e3a5f;
+      --badge-border: #2c5282;
+      --step1-bg: #172336;
+      --step1-border: #294366;
+      --step1-accent: #60a5fa;
+      --step1-subborder: #2b4466;
+      --step1-title: #93c5fd;
+      --step2-bg: #132822;
+      --step2-border: #235042;
+      --step2-accent: #34d399;
+      --step3-bg: #272016;
+      --step3-border: #524126;
+      --step3-accent: #fbbf24;
+      --step3-subborder: #4d3e26;
+      --step3-title: #fcd34d;
+      --step4-bg: #201a31;
+      --step4-border: #433466;
+      --step4-accent: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: "Microsoft JhengHei", "PingFang TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 24px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    header h1 {
+      margin: 0 0 4px 0;
+      font-size: 20px;
+      color: var(--primary);
+    }
+    header .subtitle {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .user-badge {
+      background: var(--badge-bg);
+      border: 1px solid var(--badge-border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13px;
+      text-align: right;
+    }
+    .user-badge strong { color: var(--primary-dark); }
+    .version-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--badge-bg);
+      color: var(--primary-dark);
+      border: 1px solid var(--badge-border);
+      border-radius: 999px;
+      padding: 2px 10px;
+      vertical-align: middle;
+    }
+    .theme-select {
+      width: auto !important;
+      padding: 5px 10px !important;
+      font-size: 12px !important;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .privacy-banner {
+      background: #e6f4ea;
+      border: 1px solid #ceead6;
+      border-left: 4px solid var(--success);
+      border-radius: 8px;
+      padding: 10px 16px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: #137333;
+    }
+    .warn-banner {
+      background: #fef7e0;
+      border: 1px solid #f9ab00;
+      border-left: 4px solid #b06000;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: #7c4700;
+    }
+    .danger-banner {
+      background: #fce8e6;
+      border: 1px solid #f6aea9;
+      border-left: 4px solid var(--danger);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-top: 8px;
+      font-size: 13px;
+      color: #a50e0e;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+      transition: opacity 0.2s;
+    }
+    .card.section-locked {
+      pointer-events: none;
+      opacity: 0.6;
+      user-select: none;
+    }
+    .card.step-1 {
+      background: var(--step1-bg);
+      border-color: var(--step1-border);
+      border-left: 5px solid var(--step1-accent);
+    }
+    .card.step-1 .step-num { background: var(--step1-accent); }
+    .card.step-2 {
+      background: var(--step2-bg);
+      border-color: var(--step2-border);
+      border-left: 5px solid var(--step2-accent);
+    }
+    .card.step-2 .step-num { background: var(--step2-accent); }
+    .card.step-3 {
+      background: var(--step3-bg);
+      border-color: var(--step3-border);
+      border-left: 5px solid var(--step3-accent);
+    }
+    .card.step-3 .step-num { background: var(--step3-accent); }
+    .card.step-4 {
+      background: var(--step4-bg);
+      border-color: var(--step4-border);
+      border-left: 5px solid var(--step4-accent);
+    }
+    .card.step-4 .step-num { background: var(--step4-accent); }
+    .step-subbox {
+      background: var(--surface);
+      border: 1px solid var(--step1-subborder);
+    }
+    .step-subbox-title { color: var(--step1-title); }
+    .step3-subbox {
+      background: var(--surface);
+      border: 1px solid var(--step3-subborder);
+    }
+    .step3-subbox-title { color: var(--step3-title); }
+    .step3-default-title { color: var(--text); }
+    .confirm-ack-box {
+      background: #fef7e0;
+      border: 1px solid #f9ab00;
+    }
+    .confirm-ack-label { color: #7c4700; }
+    .table-wrap { background: var(--surface); }
+    .drop-zone { background: var(--surface); }
+    input[type="text"], input[type="email"], input[type="number"], select, textarea {
+      background: var(--surface);
+      color: var(--text);
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0 0 12px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .drop-zone {
+      border: 2px dashed #9aa0a6;
+      border-radius: 10px;
+      padding: 24px;
+      text-align: center;
+      background: var(--surface-soft);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .drop-zone.dragover {
+      border-color: var(--primary);
+      background: var(--badge-bg);
+    }
+    .drop-zone input[type="file"] { display: none; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 15px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn:hover:not(:disabled) { background: var(--surface-soft); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+    .btn-success {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+    .btn-success:hover:not(:disabled) { background: #137333; }
+    .btn-danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+    .class-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .class-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--surface-soft);
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .class-chip.active {
+      background: var(--badge-bg);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+    .class-chip.hidden-sheet {
+      border-style: dashed;
+      background: var(--surface-soft);
+      color: var(--muted);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 900px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    .form-group { margin-bottom: 12px; }
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+    input[type="text"], input[type="email"], input[type="number"], select, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    textarea { resize: vertical; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .table-wrap {
+      max-height: 360px;
+      overflow: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      white-space: nowrap;
+    }
+    th {
+      position: sticky;
+      top: 0;
+      background: var(--surface-soft);
+      font-weight: 700;
+      z-index: 1;
+    }
+    tr.missing-email { background: #fce8e6; }
+    tr.absent-row { background: #f8f9fa; color: #5f6368; }
+    tr.sent-ok { background: #e6f4ea; }
+    tr.sent-fail { background: #fce8e6; }
+    tr.sent-uncertain { background: #fef7e0; }
+    .preview-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      background: #fff;
+      color: #222;
+      min-height: 320px;
+    }
+    .rule-row {
+      display: grid;
+      grid-template-columns: 95px 72px 1fr 48px 32px;
+      gap: 6px;
+      align-items: start;
+      margin-bottom: 8px;
+      padding: 8px;
+      background: var(--surface);
+      border: 1px solid var(--step3-subborder);
+      border-radius: 8px;
+    }
+    .comment-combo {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .comment-preset-select {
+      font-size: 12px;
+      color: var(--primary-dark);
+      background: var(--surface-soft) !important;
+      padding: 5px 8px;
+    }
+    .progress-wrap {
+      margin-top: 14px;
+      display: none;
+    }
+    .progress-bar-bg {
+      width: 100%;
+      height: 18px;
+      background: #e0e0e0;
+      border-radius: 9px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.25s;
+    }
+    .status-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .pill-ok { background: #e6f4ea; color: var(--success); }
+    .pill-warn { background: #fef7e0; color: var(--warning); }
+    .pill-err { background: #fce8e6; color: var(--danger); }
+    .pill-muted { background: #eceff1; color: #5f6368; }
+    .muted { color: var(--muted); font-size: 12px; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 16px;
+    }
+    .modal {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      max-width: 600px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+    }
+    .modal h3 { margin: 0 0 10px 0; font-size: 17px; }
+    .preview-mini-table {
+      max-height: 180px;
+      overflow: auto;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin: 8px 0 12px;
+      font-size: 12px;
+    }
+    .preview-mini-table table th, .preview-mini-table table td {
+      padding: 4px 8px;
+    }
+    .summary-kv {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 6px 10px;
+      font-size: 13px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .summary-kv .k { color: var(--muted); font-weight: 600; }
+    .confirm-warn-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+    }
+    .confirm-warn-list li { margin-bottom: 4px; }
+
+    /* 陽光手繪風專屬筆觸（筆記本點陣紙底、墨線框與硬偏移陰影） */
+    :root[data-theme="sunny"] body {
+      background-color: #fffbeb;
+      background-image: radial-gradient(#e7d29b 1.25px, transparent 1.25px);
+      background-size: 20px 20px;
+    }
+    :root[data-theme="sunny"] header {
+      border: 2px solid #3d3124;
+      border-radius: 16px;
+      box-shadow: 4px 4px 0 #f59e0b;
+    }
+    :root[data-theme="sunny"] .card {
+      border: 2px solid #3d3124;
+      border-radius: 16px;
+      box-shadow: 4px 4px 0 #3d3124;
+    }
+    :root[data-theme="sunny"] .card.step-1 { border-left: 7px solid #0284c7; box-shadow: 4px 4px 0 #38bdf8; }
+    :root[data-theme="sunny"] .card.step-2 { border-left: 7px solid #16a34a; box-shadow: 4px 4px 0 #4ade80; }
+    :root[data-theme="sunny"] .card.step-3 { border-left: 7px solid #d97706; box-shadow: 4px 4px 0 #fbbf24; }
+    :root[data-theme="sunny"] .card.step-4 { border-left: 7px solid #ea580c; box-shadow: 4px 4px 0 #fb923c; }
+    :root[data-theme="sunny"] .btn,
+    :root[data-theme="sunny"] .theme-select {
+      border: 2px solid #3d3124;
+      border-radius: 10px;
+      box-shadow: 2px 2px 0 #3d3124;
+      transition: transform 0.1s, box-shadow 0.1s, background 0.15s;
+    }
+    :root[data-theme="sunny"] .btn:hover:not(:disabled) {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 #3d3124;
+    }
+    :root[data-theme="sunny"] .btn:active:not(:disabled) {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 #3d3124;
+    }
+    :root[data-theme="sunny"] .user-badge,
+    :root[data-theme="sunny"] .privacy-banner,
+    :root[data-theme="sunny"] .warn-banner,
+    :root[data-theme="sunny"] .danger-banner,
+    :root[data-theme="sunny"] .modal {
+      border-width: 2px;
+      box-shadow: 3px 3px 0 #3d3124;
+    }
+    :root[data-theme="sunny"] .drop-zone {
+      border: 2.5px dashed #d97706;
+      border-radius: 14px;
+      background: #fffdf5;
+    }
+    :root[data-theme="sunny"] input[type="text"],
+    :root[data-theme="sunny"] input[type="email"],
+    :root[data-theme="sunny"] input[type="number"],
+    :root[data-theme="sunny"] select,
+    :root[data-theme="sunny"] textarea,
+    :root[data-theme="sunny"] .table-wrap,
+    :root[data-theme="sunny"] .preview-box {
+      border: 1.5px solid #6b5b49;
+      border-radius: 10px;
+    }
+    :root[data-theme="sunny"] .class-chip {
+      border: 1.5px solid #3d3124;
+      box-shadow: 1.5px 1.5px 0 #3d3124;
+    }
+    :root[data-theme="sunny"] .step-num {
+      border: 2px solid #3d3124;
+      width: 26px;
+      height: 26px;
+    }
+
+    /* 護眼深色模式細節覆寫（確保橫幅、狀態列與按鈕高對比可讀；信件預覽框仍保持白底貼近實收） */
+    :root[data-theme="dark"] .btn-primary { background: #2563eb; border-color: #3b82f6; color: #fff; }
+    :root[data-theme="dark"] .btn-primary:hover:not(:disabled) { background: #1d4ed8; }
+    :root[data-theme="dark"] .btn-success { background: #059669; border-color: #10b981; color: #fff; }
+    :root[data-theme="dark"] .btn-success:hover:not(:disabled) { background: #047857; }
+    :root[data-theme="dark"] .btn-danger { background: #dc2626; border-color: #ef4444; color: #fff; }
+    :root[data-theme="dark"] .step-num { color: #0f172a; }
+    :root[data-theme="dark"] .privacy-banner { background: #122922; border-color: #1f4d3d; color: #a7f3d0; }
+    :root[data-theme="dark"] .warn-banner { background: #2d2312; border-color: #926218; color: #fde68a; }
+    :root[data-theme="dark"] .danger-banner { background: #33191d; border-color: #882d36; color: #fecaca; }
+    :root[data-theme="dark"] .confirm-ack-box { background: #2d2312; border-color: #b47b1e; }
+    :root[data-theme="dark"] .confirm-ack-label { color: #fde68a; }
+    :root[data-theme="dark"] tr.missing-email { background: #311a1e; }
+    :root[data-theme="dark"] tr.absent-row { background: #1a2232; color: #94a3b8; }
+    :root[data-theme="dark"] tr.sent-ok { background: #142c24; }
+    :root[data-theme="dark"] tr.sent-fail { background: #311a1e; }
+    :root[data-theme="dark"] tr.sent-uncertain { background: #2d2414; }
+    :root[data-theme="dark"] .pill-ok { background: #14362a; color: #6ee7b7; }
+    :root[data-theme="dark"] .pill-warn { background: #3a2b14; color: #fde047; }
+    :root[data-theme="dark"] .pill-err { background: #3e1d22; color: #fca5a5; }
+    :root[data-theme="dark"] .pill-muted { background: #283345; color: #cbd5e1; }
+    :root[data-theme="dark"] .progress-bar-bg { background: #334155; }
+    :root[data-theme="dark"] .drop-zone { border-color: #475569; }
+    :root[data-theme="dark"] .preview-box { box-shadow: inset 0 0 0 1px #cbd5e1; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1>成績個別寄信系統（跨科通用網頁版） <span class="version-badge" id="appVersionBadge">V20261229</span></h1>
+      <div class="subtitle">不需在每個試算表貼上程式碼｜支援各科讀卡成績與一般全科段考表｜支援多位家長 Email 通知</div>
+    </div>
+    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+      <select id="themeSelect" class="theme-select" onchange="applyTheme(this.value, true)" title="切換網頁介面配色（僅影響您自己看到的畫面，不影響寄給學生／家長的信件排版）" aria-label="切換介面配色主題">
+        <option value="sunny">☀️ 陽光手繪</option>
+        <option value="milk-tea">☕ 暖心奶茶</option>
+        <option value="pastel">🌸 柔和粉彩</option>
+        <option value="dark">🌙 護眼深色</option>
+      </select>
+      <button class="btn btn-sm" id="btnResetWorkspace" onclick="resetWorkspace()" title="清除目前匯入的成績名單與寄送進度，開始新一次寄信（保留您的評語與信箱記憶）">🔄 清除名單／重新開始</button>
+      <div class="user-badge" id="userBadge">
+        正在讀取登入帳號與今日寄信額度...
+      </div>
+    </div>
+  </header>
+
+  <div class="privacy-banner">
+    <strong>隱私與資安保護：</strong>
+    成績 Excel 僅在您的電腦瀏覽器端即時解析，<strong>不會</strong>上傳至任何外部資料庫或他人雲端硬碟；系統僅於您按下寄信時，透過您本人授權的 Google 帳號直接發送個別成績信。
+  </div>
+
+  <div id="storageWarnBanner" class="warn-banner" style="display:none;">
+    ⚠️ 目前瀏覽器環境（例如無痕模式或封鎖第三方 Cookie）無法使用本機儲存空間，您的設定與信箱記憶將不會跨次保留，但仍可正常匯入與寄信。
+  </div>
+
+  <!-- 步驟 1：匯入成績 Excel -->
+  <section class="card step-1" id="step1Section">
+    <h2 class="card-title"><span class="step-num">1</span> 匯入各班成績檔（.xlsx / .xls / .csv）</h2>
+    <div class="drop-zone" id="scoreDropZone">
+      <input type="file" id="scoreFileInput" accept=".xlsx,.xls,.csv" multiple>
+      <div style="font-size: 15px; font-weight: 600; margin-bottom: 6px;">點擊選擇或拖曳「各班成績檔」（.xlsx / .xls / .csv）到此處（可一次選取多個檔案）</div>
+      <div class="muted">支援：① 同份 Excel 多班級分頁 ② 單一分頁內垂直排列多班級 ③ 含「班級」欄位的大表 ④ UTF-8 / Big5 CSV 皆可自動辨識！</div>
+    </div>
+    <details class="step-subbox" style="margin-top:10px; font-size:13px; border-radius:8px; padding:8px 12px;">
+      <summary class="step-subbox-title" style="cursor:pointer; font-weight:600;">⚙️ 他校讀卡／段考格式不同？點此檢視／自訂欄位標題關鍵字（預設已支援常見寫法）</summary>
+      <div class="grid-2" style="gap:10px; margin-top:10px;">
+        <div class="form-group" style="margin-bottom:0;">
+          <label>座號欄關鍵字（逗號分隔）</label>
+          <input type="text" id="kwSeat" value="座號,號次,號碼,序號">
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label>姓名欄關鍵字（逗號分隔）</label>
+          <input type="text" id="kwName" value="姓名,學生姓名">
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label>主成績欄關鍵字（越前面越優先，如選擇成績／總成績）</label>
+          <input type="text" id="kwScore" value="選擇成績,選擇分數,選擇得分,讀卡成績,成績,總成績,總分,得分,實得,分數,平均">
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label>班級／學號欄關鍵字（逗號分隔）</label>
+          <div style="display:flex; gap:6px;">
+            <input type="text" id="kwClass" value="班級,班別,班級名稱" title="班級欄關鍵字">
+            <input type="text" id="kwId" value="學號,學生編號,考生編號" title="學號欄關鍵字">
+          </div>
+        </div>
+      </div>
+      <div class="muted" style="margin-top:6px;">提示：若表格內另有「非選成績、寫作成績、國文、英文、數學、班排」等欄位，系統會自動偵測讓您勾選（名次類預設不勾選）；多個家長 Email 欄位（如爸爸信箱、媽媽信箱）也會自動合併。</div>
+    </details>
+    <div id="parseSummary" style="margin-top: 12px; display: none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <span id="parseSummaryText" style="font-size:13px; font-weight:600;"></span>
+        <div>
+          <button class="btn btn-sm" onclick="toggleAllClasses(true)">全選班級</button>
+          <button class="btn btn-sm" onclick="toggleAllClasses(false)">全不選</button>
+        </div>
+      </div>
+      <div class="class-chips" id="classChips"></div>
+      <div id="primaryScoreRow" class="step-subbox" style="display:none; margin-top:10px; padding:8px 12px; border-radius:8px; font-size:13px;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+          <span class="step-subbox-title" style="font-weight:600;">主成績欄位（用於紅字強調與評語判斷）：</span>
+          <select id="primaryScoreColSelect" style="width:auto; min-width:160px; padding:4px 8px;" onchange="changePrimaryScoreColumn(this.value)"></select>
+          <span class="muted">切換後會自動同步「主成績顯示名稱」，其餘科目移至下方額外成績欄。</span>
+        </div>
+      </div>
+      <div id="extraScoreBar" class="step-subbox" style="display:none; margin-top:10px; padding:8px 12px; border-radius:8px; font-size:13px;">
+        <span class="step-subbox-title" style="font-weight:600;">偵測到額外成績欄位（勾選後將一併顯示於學生信件中）：</span>
+        <span id="extraScoreCheckboxes" style="display:inline-flex; flex-wrap:wrap; gap:10px; margin-left:6px;"></span>
+      </div>
+      <div id="parseWarningsBox" class="warn-banner" style="display:none; margin-top:10px; margin-bottom:0;"></div>
+    </div>
+  </section>
+
+  <!-- 步驟 2：配對學生 Email -->
+  <section class="card step-2" id="step2Section">
+    <h2 class="card-title"><span class="step-num">2</span> 配對學生／家長 Email 名單</h2>
+    <div class="toolbar">
+      <label class="btn btn-primary" style="margin:0;">
+        匯入「信箱對照表」(.xlsx / .csv)
+        <input type="file" id="emailMapInput" accept=".xlsx,.xls,.csv" style="display:none;">
+      </label>
+      <button class="btn" onclick="openPasteEmailModal()">批次貼上單班 Email</button>
+      <button class="btn" onclick="openDomainGenModal()">依學號／規則產生</button>
+      <button class="btn" onclick="downloadEmailTemplateCsv()">下載名單空白範本 (.csv)</button>
+      <button class="btn" onclick="saveEmailsToLocal()">記憶信箱於本機瀏覽器</button>
+      <button class="btn" onclick="clearLocalEmails()">清除本機信箱記憶</button>
+      <span id="emailMemoryInfo" class="muted"></span>
+    </div>
+    <div class="toolbar" style="justify-content: space-between;">
+      <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+        <span class="muted">篩選班級：</span>
+        <select id="filterClassSelect" style="width:auto; min-width:140px;" onchange="renderStudentTable()">
+          <option value="ALL">全部已勾選班級</option>
+        </select>
+        <label style="font-size:13px; display:inline-flex; align-items:center; gap:4px; cursor:pointer;">
+          <input type="checkbox" id="filterMissingOnly" onchange="renderStudentTable()"> 僅顯示缺 Email
+        </label>
+        <label style="font-size:13px; display:inline-flex; align-items:center; gap:4px; cursor:pointer;" title="缺考或非數值成績學生預設保留於名單以防貼上錯位，但不寄信；勾選此項將一併寄送成績狀態通知">
+          <input type="checkbox" id="cfgIncludeAbsent" onchange="onIncludeAbsentChange()"> 寄送時包含缺考／無分數學生
+        </label>
+      </div>
+      <div id="emailMatchStats" class="muted">尚未匯入成績資料</div>
+    </div>
+    <div id="uncertainActionBar" class="warn-banner" style="display:none; margin-bottom:10px;">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+        <span id="uncertainActionText"></span>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-sm" onclick="resolveAllUncertain('sent')">✓ 確認皆已寄出（核對 Gmail 後）</button>
+          <button class="btn btn-sm btn-primary" onclick="resolveAllUncertain('retry')">↺ 確認皆未寄出（改為待補寄）</button>
+        </div>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>班級</th>
+            <th>座號</th>
+            <th>姓名</th>
+            <th>主成績</th>
+            <th>格式／題數</th>
+            <th style="min-width:260px;">收件 Email（支援多位家長，逗號／分號／斜線分隔）</th>
+            <th>寄送狀態</th>
+          </tr>
+        </thead>
+        <tbody id="studentTableBody">
+          <tr><td colspan="7" style="text-align:center; color:#777; padding:24px;">請先於「步驟 1」匯入成績 Excel</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 步驟 3：信件內容設定與即時預覽 -->
+  <section class="card step-3" id="step3Section">
+    <h2 class="card-title"><span class="step-num">3</span> 信件設定、評語規則與即時預覽</h2>
+    <div class="step3-subbox" style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:14px; padding:10px 12px; border-radius:8px;">
+      <span class="step3-subbox-title" style="font-size:13px; font-weight:700;">快速切換信件範本：</span>
+      <button class="btn btn-sm" onclick="applyEmailPresetTemplate('card')">📄 各科讀卡成績範本</button>
+      <button class="btn btn-sm" onclick="applyEmailPresetTemplate('regular')">📊 一般／全科成績單（給學生）</button>
+      <button class="btn btn-sm" onclick="applyEmailPresetTemplate('parent')">👨‍👩‍👧 家長成績通知範本（給家長）</button>
+      <button class="btn btn-sm" id="btnUndoTemplate" onclick="undoLastTemplateSwitch()" style="display:none;">↩ 復原上次範本切換</button>
+    </div>
+    <div class="grid-2">
+      <div>
+        <div class="grid-2" style="gap:10px;">
+          <div class="form-group">
+            <label>寄件教師姓名（顯示於寄件人）</label>
+            <input type="text" id="cfgSenderName" placeholder="例如：王小明老師" maxlength="60" oninput="onConfigChange()">
+          </div>
+          <div class="form-group">
+            <label>回覆信箱 Reply-To（選填，預設為您登入的帳號）</label>
+            <input type="email" id="cfgReplyTo" placeholder="留空即回覆到您的登入信箱" oninput="onConfigChange()">
+            <div id="replyToHint" class="muted" style="color:var(--danger); display:none; margin-top:2px;"></div>
+          </div>
+        </div>
+        <div class="grid-2" style="gap:10px;">
+          <div class="form-group">
+            <label>信件主旨</label>
+            <input type="text" id="cfgSubject" value="【115-1 第一次段考 讀卡結果與成績】" maxlength="200" oninput="onConfigChange()">
+          </div>
+          <div class="form-group">
+            <label>收件對象稱呼（接在學生姓名後方）</label>
+            <select id="cfgGreetingSuffix" onchange="onConfigChange()">
+              <option value="同學您好，">同學您好，</option>
+              <option value="家長您好，">家長您好，</option>
+              <option value="同學／家長您好，">同學／家長您好，</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2" style="gap:10px;">
+          <div class="form-group">
+            <label>主成績顯示名稱</label>
+            <input type="text" id="cfgScoreLabel" value="讀卡成績" placeholder="例如：讀卡成績、段考成績、總分" oninput="onConfigChange()">
+          </div>
+          <div class="form-group">
+            <label>主成績備註說明（可留空）＋ 滿分（可留空不顯示）</label>
+            <div style="display:flex; gap:6px;">
+              <input type="text" id="cfgScoreNote" value="僅選擇題分數" placeholder="例如：僅選擇題分數（可留空）" oninput="onConfigChange()">
+              <input type="number" id="cfgMaxScore" value="60" min="1" step="any" placeholder="選填" style="width:92px;" title="主成績滿分（留空則不顯示滿分）" oninput="onConfigChange()">
+            </div>
+            <div id="maxScoreWarnHint" class="muted" style="color:var(--danger); font-weight:600; display:none; margin-top:3px;"></div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>開頭說明文字（緊接在問候語之後）</label>
+          <textarea id="cfgIntroText" rows="2" oninput="onConfigChange()">1. 請打開附加檔案與找出你的考卷對照答案
+2. 若成績有差異，請查看下方本次段考讀卡結果:</textarea>
+        </div>
+        <div class="form-group">
+          <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer; margin-bottom:6px;">
+            <input type="checkbox" id="cfgShowComment" checked onchange="toggleCommentSection()"> 顯示「教師評語」於信件中（寄給家長若不需評語可取消勾選）
+          </label>
+          <div id="commentRulesArea">
+            <div id="ruleThresholdWarnBox" class="warn-banner" style="display:none; margin-bottom:8px; padding:8px 10px;">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px;">
+                <span id="ruleThresholdWarnText"></span>
+                <button class="btn btn-sm" onclick="confirmRuleThresholdsReviewed()">✓ 我已確認門檻無誤</button>
+              </div>
+            </div>
+            <div class="muted" style="margin-bottom:6px;">教師評語區間規則（由上往下依序比對；缺考學生自動略過評語）：</div>
+            <div id="rulesContainer"></div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+              <button class="btn btn-sm" onclick="addRuleRow()">＋ 新增一條規則</button>
+              <button class="btn btn-sm" onclick="openPresetEditorModal()">✏️ 編輯我的常用評語清單</button>
+            </div>
+            <div class="step3-subbox" style="margin-top:8px; padding:8px; border-radius:8px;">
+              <div class="muted step3-default-title" style="margin-bottom:5px; font-weight:600;">都不符合以上區間時之預設評語（留空則不顯示評語）：</div>
+              <div class="comment-combo">
+                <select id="defaultCommentPreset" class="comment-preset-select" onchange="applyPresetToDefault(this)">
+                  <option value="">-- 快速套用正向建議評語（由最佳 → 需要加加油） --</option>
+                </select>
+                <input type="text" id="cfgDefaultComment" value="你還可以再更好！多複習幾遍核心觀念，下次會更棒！" oninput="onConfigChange()">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+            <input type="checkbox" id="cfgShowLegend" checked onchange="onConfigChange()"> 顯示「讀卡記號說明」黃色提示框
+          </label>
+        </div>
+        <div class="form-group">
+          <label>信件結尾提醒（例如畫卡疑義查對期限）</label>
+          <textarea id="cfgFooterText" rows="3" oninput="onConfigChange()">#若有畫卡問題#
+請於 ○月○日 17:00 前回復本信件，
+找老師查對。</textarea>
+        </div>
+        <div class="form-group">
+          <label>附加檔案（選填：建議 PDF／圖檔／Word，上限 5MB；Gmail 會封鎖 .exe/.js 等執行檔）</label>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <input type="file" id="attachmentInput" style="width:auto;" onchange="handleAttachmentSelect(this)">
+            <button class="btn btn-sm" onclick="clearAttachment()">移除附件</button>
+            <span id="attachmentInfo" class="muted">目前無附件</span>
+          </div>
+          <div id="attachmentSizeWarn" class="muted" style="color:var(--warning); display:none; margin-top:4px;"></div>
+        </div>
+      </div>
+
+      <!-- 右側即時預覽 -->
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; flex-wrap:wrap;">
+          <label style="font-size:13px; font-weight:700; margin:0;">學生／家長實收信件預覽</label>
+          <select id="previewStudentSelect" style="width:auto; max-width:260px;" onchange="renderPreview()">
+            <option value="">（匯入資料後可切換預覽）</option>
+          </select>
+        </div>
+        <div style="font-size:12px; color:var(--muted); margin-bottom:6px;" id="previewSubjectLine">主旨：-</div>
+        <div class="preview-box" id="previewBox">
+          <div style="color:#888; text-align:center; padding-top:80px;">請先匯入成績 Excel，即可即時預覽每位學生的信件畫面。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 步驟 4：測試與正式寄送 -->
+  <section class="card step-4">
+    <h2 class="card-title"><span class="step-num">4</span> 寄送測試信與正式分批寄出</h2>
+    <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end;">
+      <div style="min-width:250px; flex:1; max-width:340px;">
+        <label style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">測試信收件 Email（僅寄 1 封給老師預覽）</label>
+        <input type="email" id="testEmailInput" placeholder="請輸入您的 Email">
+      </div>
+      <button class="btn btn-primary" id="btnSendTest" onclick="handleSendTest()">寄送 1 封測試預覽信</button>
+      <button class="btn btn-success" id="btnSendAll" onclick="openSendConfirmModal(false)">正式個別寄信給所有已配對學生</button>
+      <button class="btn" id="btnRetryUnsent" onclick="openSendConfirmModal(true)" style="display:none;">僅補寄未成功／未寄出名單</button>
+      <button class="btn btn-danger" id="btnStopSend" onclick="requestStopSend()" style="display:none;">暫停寄送</button>
+      <button class="btn" id="btnExportLog" onclick="downloadLogCsv()" style="display:none;">下載寄信紀錄 (.csv)</button>
+    </div>
+
+    <div class="progress-wrap" id="progressWrap">
+      <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px;">
+        <span id="progressText">準備中...</span>
+        <span id="progressStats">0 / 0</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressBarFill"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- 批次貼上單班 Email Modal -->
+<div class="modal-backdrop" id="pasteModal">
+  <div class="modal" style="max-width:680px;">
+    <h3>批次貼上單班收件 Email</h3>
+    <p class="muted" style="margin-top:0;">
+      支援兩種格式：① <strong>單欄貼上</strong>（從 Excel 複製一整欄 Email，行數必須與班上學生數一致，含缺考列）② <strong>兩欄貼上</strong>（複製「座號＋Email」兩欄，系統會直接依座號精準配對，不怕跳號或缺考）。
+    </p>
+    <div class="form-group">
+      <label>目標班級</label>
+      <select id="pasteTargetClass" onchange="updatePastePreview()"></select>
+    </div>
+    <div class="form-group">
+      <label>Email 清單（每行一筆，同列可含多個以逗號／分號分隔的家長信箱）</label>
+      <textarea id="pasteEmailTextarea" rows="7" placeholder="單欄範例：&#10;dad1@example.com, mom1@example.com&#10;parent2@example.com&#10;&#10;兩欄（座號＋信箱）範例：&#10;1&#9;dad1@example.com&#10;3&#9;parent3@example.com" oninput="updatePastePreview()"></textarea>
+    </div>
+    <label style="font-size:13px; display:inline-flex; align-items:center; gap:6px; margin-bottom:8px; cursor:pointer;">
+      <input type="checkbox" id="pasteAppendMode" onchange="updatePastePreview()"> 附加到現有 Email（不覆蓋，適合先貼爸爸信箱、再貼媽媽信箱）
+    </label>
+    <div id="pastePreviewStatus" style="font-size:12.5px; margin-bottom:6px;"></div>
+    <div id="pastePreviewArea" class="preview-mini-table" style="display:none;"></div>
+    <div style="display:flex; justify-content:flex-end; gap:8px;">
+      <button class="btn" onclick="closeModal('pasteModal')">取消</button>
+      <button class="btn btn-primary" id="btnApplyPaste" onclick="applyPastedEmails()" disabled>確認套用至該班</button>
+    </div>
+  </div>
+</div>
+
+<!-- 依規則產生 Email Modal -->
+<div class="modal-backdrop" id="domainModal">
+  <div class="modal" style="max-width:620px;">
+    <h3>依規則／學號快速產生 Email</h3>
+    <div class="form-group">
+      <label>套用對象</label>
+      <select id="domainTargetClass" onchange="updateDomainPreview()"></select>
+    </div>
+    <div class="form-group">
+      <label>產生模式</label>
+      <select id="domainMode" onchange="toggleDomainModeHint()">
+        <option value="studentId">使用 Excel 內偵測到的「學號」＋ 網域</option>
+        <option value="pattern">依「開頭代號 ＋ 班級兩碼 ＋ 座號兩碼 ＋ 網域」（例如 51 + 04 + 01）</option>
+      </select>
+    </div>
+    <div class="form-group" id="patternPrefixGroup" style="display:none;">
+      <label>學號開頭代號（例如入學年度 51，不同年級請分開套用）</label>
+      <input type="text" id="domainPrefix" value="" placeholder="例如：51" oninput="updateDomainPreview()">
+    </div>
+    <div class="form-group">
+      <label>學校 Email 網域（必填，含 @）</label>
+      <input type="text" id="domainSuffix" value="" placeholder="例如：@gm.school.edu.tw" oninput="updateDomainPreview()">
+    </div>
+    <div style="font-size:12px; color:var(--muted); margin-bottom:8px;" id="domainHint">
+      將使用各列學生的「學號」或自訂規則加上網域組合（僅填入目前空白的 Email，或可勾選覆蓋）。系統只會記住您的學校網域；開頭代號每次皆需手動輸入，避免誤沿用到其他年級或下一學年。
+    </div>
+    <div id="domainPreviewArea" style="font-size:12.5px; margin-bottom:10px;"></div>
+    <label style="font-size:13px; display:inline-flex; align-items:center; gap:6px; margin-bottom:12px; cursor:pointer;">
+      <input type="checkbox" id="domainOverwrite" onchange="updateDomainPreview()"> 覆蓋已有 Email 的學生
+    </label>
+    <div style="display:flex; justify-content:flex-end; gap:8px;">
+      <button class="btn" onclick="closeModal('domainModal')">取消</button>
+      <button class="btn btn-primary" id="btnApplyDomain" onclick="applyDomainEmails()">立即產生</button>
+    </div>
+  </div>
+</div>
+
+<!-- 編輯常用評語清單 Modal -->
+<div class="modal-backdrop" id="presetEditorModal">
+  <div class="modal" style="max-width:740px;">
+    <h3>編輯我的常用評語清單</h3>
+    <p class="muted" style="margin-top:0;">
+      可依照個人語氣精簡或自訂評語（順序建議由最佳表現排到需要加加油）。儲存後僅記憶於您目前這台電腦的瀏覽器，下次開啟就會直接套用您的專屬下拉選單！
+    </p>
+    <div id="presetEditorList" style="max-height:360px; overflow:auto; padding-right:4px; margin-bottom:10px;"></div>
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-sm" onclick="addPresetEditorItem()">＋ 新增一則評語</button>
+        <button class="btn btn-sm" onclick="resetPresetEditorToDefault()">恢復系統預設 12 則</button>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn" onclick="closeModal('presetEditorModal')">取消</button>
+        <button class="btn btn-primary" onclick="savePresetEditor()">儲存為我的預設清單</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 正式寄送前確認摘要 Modal -->
+<div class="modal-backdrop" id="sendConfirmModal">
+  <div class="modal" style="max-width:680px;">
+    <h3 id="sendConfirmTitle">正式寄送前最後核對</h3>
+    <div id="sendConfirmBody"></div>
+    <div id="sendConfirmCheckboxRow" class="confirm-ack-box" style="display:none; margin:12px 0; padding:10px 12px; border-radius:8px;">
+      <label class="confirm-ack-label" style="font-size:13px; font-weight:700; display:inline-flex; align-items:center; gap:8px; cursor:pointer;">
+        <input type="checkbox" id="sendConfirmAckCheckbox" onchange="updateSendConfirmOkBtn()">
+        我已核對上述摘要與所有提醒事項，確認寄出（信件寄出後無法收回）
+      </label>
+    </div>
+    <div style="display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap; margin-top:12px;">
+      <button class="btn" onclick="closeModal('sendConfirmModal')">取消返回檢查</button>
+      <button class="btn btn-primary" id="btnSwitchToUnsentOnly" style="display:none;" onclick="switchConfirmToUnsentOnly()">改為僅寄未成功／未寄出名單</button>
+      <button class="btn btn-success" id="btnConfirmStartSend" onclick="executeConfirmedSend()">確認開始正式寄信</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const APP_VERSION = 'V20261229';
+const STORAGE_KEYS = {
+  CONFIG: 'score_mailer_config_v1',
+  EMAILS_V1: 'score_mailer_email_map_v1',
+  EMAILS_V2: 'score_mailer_email_map_v2',
+  PRESETS: 'score_mailer_presets_v1',
+  DOMAIN_GEN: 'score_mailer_domain_gen_v1',
+  THEME: 'score_mailer_theme_v1'
+};
+const VALID_THEMES = ['sunny', 'milk-tea', 'pastel', 'dark'];
+const BATCH_SIZE = 20;
+const CLIENT_BATCH_TIMEOUT_MS = 420000; // 7 分鐘（略長於 GAS 6 分鐘上限，避免永久卡死）
+const COMMON_SUBJECT_REGEX = /^(國文|國語|英文|英語|數學|自然|社會|理化|生物|地科|地球科學|歷史|地理|公民|健體|健康|體育|綜合|藝術|音樂|美術|視覺|表演|科技|資訊|生科|本土語|閩南語|客語|原民語|語文|閱讀|寫作|聽力|口說|作文|物理|化學)/;
+
+const DEFAULT_POSITIVE_COMMENTS = [
+  { level: '01 最佳表現', text: '表現非常優異！保持這份手感與自信，繼續發光發熱！' },
+  { level: '02 表現極優', text: '太棒了！實力相當穩健，為你的用心與努力喝采！' },
+  { level: '03 表現優良', text: '你好棒！答題很有水準，繼續保持這個節奏！' },
+  { level: '04 穩健向上', text: '表現很不錯喔！再多一點細心就能更上一層樓！' },
+  { level: '05 潛力十足', text: '基礎打得很紮實，離高分只差臨門一腳，繼續加油！' },
+  { level: '06 穩定成長', text: '看得出你的進步潛力，把錯題弄懂一定會更厲害！' },
+  { level: '07 值得期待', text: '你還可以再更好！多複習幾遍核心觀念，下次會更棒！' },
+  { level: '08 鼓勵訂正', text: '別氣餒，錯題就是進步的線索，訂正完就會變強喔！' },
+  { level: '09 溫和引導', text: '這次題目很有挑戰性，先穩住基本題，慢慢累積實力！' },
+  { level: '10 支持陪伴', text: '這份考卷看到你的努力了，有疑問歡迎隨時找老師討論！' },
+  { level: '11 溫馨打氣', text: '目前有一點小卡關，但老師相信你！我們一起把重點補起來！' },
+  { level: '12 加加油吧', text: '需要再加加油囉！別害怕發問，老師會陪你一起進步！' }
+];
+
+/* ==================== 安全本機儲存封裝（無痕／封鎖 Cookie 防護） ==================== */
+let storageWarnShown = false;
+function notifyStorageBlockedOnce() {
+  if (storageWarnShown) return;
+  storageWarnShown = true;
+  const banner = document.getElementById('storageWarnBanner');
+  if (banner) banner.style.display = 'block';
+}
+const safeStorage = {
+  get(key) {
+    try {
+      return localStorage.getItem(key);
+    } catch (e) {
+      notifyStorageBlockedOnce();
+      return null;
+    }
+  },
+  set(key, val) {
+    try {
+      localStorage.setItem(key, val);
+      return true;
+    } catch (e) {
+      notifyStorageBlockedOnce();
+      return false;
+    }
+  },
+  remove(key) {
+    try {
+      localStorage.removeItem(key);
+      return true;
+    } catch (e) {
+      notifyStorageBlockedOnce();
+      return false;
+    }
+  }
+};
+
+const state = {
+  userEmail: '',
+  remainingQuota: null,
+  studentKeySeq: 0,
+  classes: [],
+  parseWarnings: [],
+  allScoreColumns: [],       // 所有可作為主成績或額外成績的欄位名稱
+  primaryScoreCol: '',       // 目前選用的主成績欄名稱
+  detectedExtraScoreLabels: [],
+  extraScoreMeta: {},        // { label: { explicit, isRank, defaultEnabled } }
+  enabledExtraScores: {},    // { label: true/false }
+  detectedMaxScore: null,
+  emailMemoryRecords: [],    // [{ canonClass, className, seatNo, name, email }]
+  emailMemorySavedAt: null,
+  sendLogs: {},              // { key: { timestamp, className, seatNo, name, email, score, scoreText, sentEmails, failedEmails, uncertain, sending, status, ok } }
+  attachment: null,          // { name, mimeType, base64, size }
+  isSending: false,
+  stopRequested: false,
+  testedConfigSig: null,
+  ruleCalibratedMaxScore: '60',
+  ruleThresholdNeedsReview: false,
+  lastTemplateBackup: null,
+  pendingSendPlan: null,
+  presetComments: DEFAULT_POSITIVE_COMMENTS.map(x => ({ ...x })),
+  editingPresets: [],
+  rules: [
+    { op: 'gte', threshold: 45, text: '你好棒！答題很有水準，繼續保持這個節奏！', color: '#1a73e8' },
+    { op: 'lte', threshold: 30, text: '需要再加加油囉！別害怕發問，老師會陪你一起進步！', color: '#d93025' }
+  ]
+};
+
+/* ==================== 初始化 ==================== */
+function applyTheme(themeId, persist) {
+  const chosen = VALID_THEMES.includes(themeId) ? themeId : 'sunny';
+  document.documentElement.setAttribute('data-theme', chosen);
+  const sel = document.getElementById('themeSelect');
+  if (sel && sel.value !== chosen) sel.value = chosen;
+  if (persist) {
+    safeStorage.set(STORAGE_KEYS.THEME, chosen);
+  }
+}
+
+function loadSavedTheme() {
+  const saved = safeStorage.get(STORAGE_KEYS.THEME);
+  applyTheme(saved || 'sunny', false);
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  loadSavedTheme();
+  if (typeof XLSX === 'undefined') {
+    alert('無法載入 Excel 解析元件（SheetJS），請確認網路連線或學校防火牆是否允許 cdn.sheetjs.com。');
+  }
+  loadLocalEmails();
+  loadPresetComments();
+  loadSavedConfig();
+  syncCommentAreaDisplay();
+  updateRuleThresholdWarning();
+  initDefaultCommentPreset();
+  renderRules();
+  setupDropZone();
+  setupDelegatedListeners();
+  updateEmailMemoryBadge();
+  fetchUserContext();
+});
+
+window.addEventListener('beforeunload', e => {
+  if (state.isSending) {
+    e.preventDefault();
+    e.returnValue = '目前正在分批寄送成績信，關閉或重新整理將中斷寄送並遺失畫面上的寄送紀錄，確定要離開嗎？';
+    return e.returnValue;
+  }
+});
+
+function setupDelegatedListeners() {
+  const chipsEl = document.getElementById('classChips');
+  if (chipsEl) {
+    chipsEl.addEventListener('change', e => {
+      const target = e.target;
+      if (target && target.dataset && target.dataset.clsIdx !== undefined) {
+        toggleClassSelected(Number(target.dataset.clsIdx), target.checked);
+      }
+    });
+  }
+
+  const extraBox = document.getElementById('extraScoreCheckboxes');
+  if (extraBox) {
+    extraBox.addEventListener('change', e => {
+      const target = e.target;
+      if (target && target.dataset && target.dataset.extraIdx !== undefined) {
+        const lbl = state.detectedExtraScoreLabels[Number(target.dataset.extraIdx)];
+        if (lbl !== undefined) toggleExtraScoreLabel(lbl, target.checked);
+      }
+    });
+  }
+
+  const tbody = document.getElementById('studentTableBody');
+  if (tbody) {
+    tbody.addEventListener('change', e => {
+      const target = e.target;
+      if (target && target.classList && target.classList.contains('student-email-input')) {
+        const key = target.dataset.studentKey;
+        if (key) updateStudentEmailInPlace(key, target.value, target);
+      }
+    });
+    tbody.addEventListener('click', e => {
+      const btn = e.target && e.target.closest ? e.target.closest('[data-resolve-key]') : null;
+      if (btn) {
+        resolveUncertainStudent(btn.dataset.resolveKey, btn.dataset.resolveAction);
+      }
+    });
+  }
+}
+
+function fetchUserContext() {
+  if (typeof google === 'undefined' || !google.script || !google.script.run) {
+    document.getElementById('userBadge').innerHTML = '本機預覽模式（部署至 GAS 後自動顯示帳號與額度）';
+    return;
+  }
+  google.script.run
+    .withSuccessHandler(ctx => {
+      state.userEmail = ctx.email || '';
+      state.remainingQuota = ctx.remainingQuota;
+      const badge = document.getElementById('appVersionBadge');
+      if (badge) {
+        if (ctx.version && ctx.version !== APP_VERSION) {
+          badge.textContent = `前端 ${APP_VERSION}（後端 ${ctx.version}，建議同步更新 Code.gs）`;
+          badge.style.background = '#fef7e0';
+          badge.style.color = '#b06000';
+          badge.style.borderColor = '#f9ab00';
+        } else {
+          badge.textContent = APP_VERSION;
+        }
+      }
+      updateUserBadge();
+      if (state.userEmail && !document.getElementById('testEmailInput').value) {
+        document.getElementById('testEmailInput').value = state.userEmail;
+      }
+    })
+    .withFailureHandler(err => {
+      document.getElementById('userBadge').innerHTML = `<span style="color:#d93025;">無法讀取帳號：${escapeHtml(err.message)}</span>`;
+    })
+    .getUserContext();
+}
+
+function updateUserBadge() {
+  const emailText = state.userEmail ? escapeHtml(state.userEmail) : '<span style="color:#b06000;">未能讀取（同網域授權教師）</span>';
+  const quotaText = state.remainingQuota !== null ? `<strong>${state.remainingQuota}</strong> 封` : '-';
+  const refreshBtn = isGasEnv()
+    ? ` <button class="btn btn-sm" style="padding:1px 6px; font-size:11px; margin-left:4px;" onclick="fetchUserContext()" title="Google 剛寄完信時額度回報偶有數秒延遲，點擊可重新向 Google 查詢最新剩餘額度">🔄 更新</button>`
+    : '';
+  document.getElementById('userBadge').innerHTML =
+    `登入帳號：<strong>${emailText}</strong><br><span title="此數值由 Google 伺服器回報，剛寄完信偶有數秒延遲，點右側更新或重新整理即可同步">今日剩餘寄信額度：${quotaText}</span>${refreshBtn}`;
+}
+
+function resetProgressUI() {
+  const wrap = document.getElementById('progressWrap');
+  const fill = document.getElementById('progressBarFill');
+  const txt = document.getElementById('progressText');
+  const stats = document.getElementById('progressStats');
+  if (wrap) wrap.style.display = 'none';
+  if (fill) fill.style.width = '0%';
+  if (txt) txt.textContent = '準備中...';
+  if (stats) stats.textContent = '0 / 0';
+}
+
+function resetWorkspace() {
+  if (state.isSending) return alert('目前正在寄送中，請先按「暫停寄送」等待本批結束後再重置。');
+  const hasData = state.classes.length > 0 || Object.keys(state.sendLogs).length > 0 || Boolean(state.attachment);
+  if (!hasData) {
+    resetProgressUI();
+    return alert('目前畫面已經是空白狀態，可以直接從步驟 1 匯入新成績檔！');
+  }
+  const hasLogs = Object.keys(state.sendLogs).length > 0;
+  const msg = hasLogs
+    ? '確定要清除目前名單與寄送進度，開始新一次寄信嗎？\n\n⚠️ 畫面上的寄送紀錄將會清空（建議先下載寄信紀錄 .csv 備查）。\n（您的評語清單、寄件人姓名與本機信箱記憶都會保留）'
+    : '確定要清除目前匯入的成績名單與附件，重新開始嗎？\n（您的評語清單、寄件人姓名與本機信箱記憶都會保留）';
+  if (!confirm(msg)) return;
+
+  state.classes = [];
+  state.parseWarnings = [];
+  state.allScoreColumns = [];
+  state.primaryScoreCol = '';
+  state.detectedExtraScoreLabels = [];
+  state.extraScoreMeta = {};
+  state.enabledExtraScores = {};
+  state.detectedMaxScore = null;
+  state.sendLogs = {};
+  state.testedConfigSig = null;
+  state.pendingSendPlan = null;
+  clearAttachment();
+  resetProgressUI();
+
+  const filterMissing = document.getElementById('filterMissingOnly');
+  if (filterMissing) filterMissing.checked = false;
+  const incAbsent = document.getElementById('cfgIncludeAbsent');
+  if (incAbsent) incAbsent.checked = false;
+
+  refreshAfterDataChange();
+}
+
+/* ==================== 步驟 1：檔案上傳與 Excel / CSV 解析 ==================== */
+function setupDropZone() {
+  const dz = document.getElementById('scoreDropZone');
+  const input = document.getElementById('scoreFileInput');
+  dz.addEventListener('click', () => {
+    if (!state.isSending) input.click();
+  });
+  dz.addEventListener('dragover', e => {
+    e.preventDefault();
+    if (!state.isSending) dz.classList.add('dragover');
+  });
+  dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+  dz.addEventListener('drop', e => {
+    e.preventDefault();
+    dz.classList.remove('dragover');
+    if (state.isSending) return;
+    if (e.dataTransfer.files && e.dataTransfer.files.length) {
+      handleScoreFiles(Array.from(e.dataTransfer.files));
+    }
+  });
+  input.addEventListener('change', e => {
+    if (e.target.files && e.target.files.length) {
+      const files = Array.from(e.target.files);
+      input.value = '';
+      handleScoreFiles(files);
+    }
+  });
+
+  document.getElementById('emailMapInput').addEventListener('change', e => {
+    if (e.target.files && e.target.files.length) {
+      const file = e.target.files[0];
+      e.target.value = '';
+      handleEmailMapFile(file);
+    }
+  });
+}
+
+async function readWorkbookFromFile(file) {
+  if (typeof XLSX === 'undefined') {
+    throw new Error('Excel 解析元件（SheetJS）尚未載入，請檢查網路連線或學校防火牆是否允許 cdn.sheetjs.com。');
+  }
+  const buf = await file.arrayBuffer();
+  const isCsv = /\.csv$/i.test(file.name || '');
+  if (isCsv) {
+    let text;
+    try {
+      text = new TextDecoder('utf-8', { fatal: true }).decode(buf);
+    } catch (e) {
+      text = new TextDecoder('big5').decode(buf);
+    }
+    text = text.replace(/^\uFEFF/, '');
+    return XLSX.read(text, { type: 'string', raw: true });
+  }
+  return XLSX.read(buf, { type: 'array' });
+}
+
+function expandSheetMerges(ws, rows, kw = getColumnKeywords()) {
+  const merges = ws && ws['!merges'];
+  if (!Array.isArray(merges) || merges.length === 0) return rows;
+  const range = ws['!ref'] ? XLSX.utils.decode_range(ws['!ref']) : { s: { r: 0, c: 0 } };
+  const rowOffset = range.s.r || 0;
+  const colOffset = range.s.c || 0;
+
+  // R2-4 & V2-3：找出「班級欄」與「年級欄」進行直向合併展開，避免座號／姓名跨兩列合併時將同一生拆成兩筆
+  const expandCols = new Set();
+  for (let i = 0; i < Math.min(30, rows.length); i++) {
+    const r = (rows[i] || []).map(normalizeHeaderCell);
+    const cCol = findColByKeywords(r, kw.cls, [], /排|名次|平均|人數/);
+    const gCol = r.findIndex(x => x === '年級');
+    const hasKey = findColByKeywords(r, kw.seat) !== -1 || findColByKeywords(r, kw.name, kw.nameExactOnly) !== -1;
+    if (hasKey) {
+      if (cCol !== -1) expandCols.add(cCol);
+      if (gCol !== -1) expandCols.add(gCol);
+    }
+  }
+  if (expandCols.size === 0) return rows;
+
+  merges.forEach(m => {
+    const rStart = m.s.r - rowOffset;
+    const rEnd = m.e.r - rowOffset;
+    const cStart = m.s.c - colOffset;
+    const cEnd = m.e.c - colOffset;
+    if (rStart < 0 || cStart < 0 || rStart >= rows.length) return;
+    if (!expandCols.has(cStart)) return;
+    const topVal = (rows[rStart] || [])[cStart];
+    if (topVal === undefined || topVal === '') return;
+    if (cStart === cEnd && rEnd > rStart) {
+      for (let r = rStart + 1; r <= rEnd && r < rows.length; r++) {
+        if (!rows[r]) rows[r] = [];
+        if (rows[r][cStart] === undefined || String(rows[r][cStart]).trim() === '') {
+          rows[r][cStart] = topVal;
+        }
+      }
+    }
+  });
+  return rows;
+}
+
+async function handleScoreFiles(fileList) {
+  if (state.isSending) return;
+  const files = Array.from(fileList || []);
+  if (files.length === 0) return;
+
+  // R2-5：已有寄送紀錄時先詢問確認，避免誤清空紀錄與重複寄信
+  if (Object.keys(state.sendLogs).length > 0) {
+    const okReplace = confirm(
+      '目前畫面已有先前的寄送紀錄！重新匯入檔案將清空畫面上的寄送狀態。\n\n' +
+      '建議先按「取消」並點擊「下載寄信紀錄 (.csv)」留存備查；\n確定要繼續重新匯入嗎？'
+    );
+    if (!okReplace) return;
+  }
+
+  // 保留目前畫面上已輸入／已配對的學生信箱（僅限具真實姓名，且班級＋座號＋姓名三者皆相符才保留）
+  const prevEmailByTriple = new Map();
+  state.classes.forEach(cls => {
+    cls.students.forEach(st => {
+      if (st.email && st.hasRealName) {
+        prevEmailByTriple.set(`${canonicalClassName(cls.className)}|${st.seatNo}|${st.name}`, st.email);
+      }
+    });
+  });
+
+  const newClasses = [];
+  const importedEmailRecords = [];
+  const warnings = [];
+  let detectedMaxScore = null;
+  let sheetSeq = 0;
+  const customKeywords = getColumnKeywords();
+
+  for (const file of files) {
+    let wb;
+    try {
+      wb = await readWorkbookFromFile(file);
+    } catch (err) {
+      warnings.push(`檔案「${file.name}」無法讀取（可能已加密、格式損毀或瀏覽器未載入解析元件）：${err.message}`);
+      continue;
+    }
+
+    const sheetMetaList = (wb.Workbook && wb.Workbook.Sheets) ? wb.Workbook.Sheets : [];
+
+    for (let sIdx = 0; sIdx < wb.SheetNames.length; sIdx++) {
+      const sheetName = wb.SheetNames[sIdx];
+      const ws = wb.Sheets[sheetName];
+      const isHidden = Boolean(sheetMetaList[sIdx] && sheetMetaList[sIdx].Hidden > 0);
+      let rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
+      if (!rows || rows.length === 0) continue;
+      rows = expandSheetMerges(ws, rows, customKeywords);
+
+      if (isLogSheet(sheetName, rows)) continue;
+
+      // 先判斷是否具備成績表標題列，避免含 Email 欄的成績表被誤判為信箱對照表
+      const hasScoreHeader = hasScoreHeaderInRows(rows, customKeywords);
+      if (!hasScoreHeader && isEmailMapSheet(sheetName, rows, customKeywords)) {
+        const parsedRecs = parseEmailMapRows(rows, customKeywords, warnings, sheetName);
+        importedEmailRecords.push(...parsedRecs);
+        continue;
+      }
+
+      const parsedOut = parseScoreSheetsFromRows(sheetName, rows, sheetSeq++, customKeywords, file.name, isHidden);
+      parsedOut.warnings.forEach(w => warnings.push(w));
+      parsedOut.classes.forEach(parsedClass => {
+        if (parsedClass && parsedClass.students.length > 0) {
+          newClasses.push(parsedClass);
+          if (!detectedMaxScore && parsedClass.detectedMaxScore) {
+            detectedMaxScore = parsedClass.detectedMaxScore;
+          }
+        }
+      });
+    }
+  }
+
+  if (newClasses.length === 0) {
+    // 智慧防呆：若老師誤把「信箱對照表」拖曳到步驟 1（成績區），直接引導配對或明確提示！
+    if (importedEmailRecords.length > 0 && warnings.length === 0) {
+      if (state.classes.length > 0) {
+        const okRoute = confirm(
+          `您拖曳到「步驟 1（成績檔上傳區）」的檔案是「信箱對照表」（共 ${importedEmailRecords.length} 筆，不含成績欄位）。\n\n` +
+          `是否直接用這份對照表來配對目前名單中的學生信箱？`
+        );
+        if (okRoute) {
+          applyEmailMapRecordsToCurrentClasses(importedEmailRecords, warnings);
+        }
+      } else {
+        alert('您上傳的這份檔案是「信箱對照表」（不含成績欄位）！\n\n請先於「步驟 1」匯入成績表，再於「步驟 2」點選「匯入信箱對照表」。');
+      }
+      return;
+    }
+    const detail = warnings.length ? '\n\n詳細訊息：\n• ' + warnings.join('\n• ') : '';
+    alert('未在檔案中偵測到有效的班級成績表（需包含「座號」、「姓名」、「成績」欄位）。' + detail);
+    return;
+  }
+
+  // 若所有匯入的分頁都是隱藏分頁，至少給明確提示
+  const hiddenCount = newClasses.filter(c => c.isHidden).length;
+  if (hiddenCount > 0) {
+    warnings.push(`偵測到 ${hiddenCount} 個隱藏工作表，已預設「取消勾選」避免誤寄舊成績（若確定要寄請手動勾選）。`);
+  }
+
+  // 偵測同名班級重複出現（例如歷次段考分頁）
+  const classNameCounts = {};
+  newClasses.forEach(c => {
+    const cn = canonicalClassName(c.className);
+    classNameCounts[cn] = (classNameCounts[cn] || 0) + 1;
+  });
+  const dupClasses = Object.keys(classNameCounts).filter(k => classNameCounts[k] > 1);
+  if (dupClasses.length > 0) {
+    warnings.push(`偵測到同名班級重複出現（${dupClasses.join('、')}），請確認班級標籤上的來源分頁，取消勾選不需要的舊分頁。`);
+  }
+
+  // N1-4：先套用本次新檔案附帶的信箱對照表（確保更正後的信箱優先），再還原前次輸入，最後套用本機記憶
+  const allNewStudents = [];
+  newClasses.forEach(c => allNewStudents.push(...c.students));
+  if (importedEmailRecords.length > 0) {
+    const r1 = matchStudentsWithRecords(importedEmailRecords, allNewStudents, false, { fromMemory: false });
+    if (r1.conflicts.length > 0) {
+      warnings.push(`同檔信箱表有 ${r1.conflicts.length} 筆座號相同但姓名不符／缺姓名或衝突，已略過未自動填入（請至步驟 2 確認）。`);
+    }
+  }
+
+  // N0-2：僅限具真實姓名（hasRealName）且三欄位完全相符的學生才還原前次信箱
+  let restoredCount = 0;
+  newClasses.forEach(cls => {
+    cls.students.forEach(st => {
+      if (!st.email && st.hasRealName) {
+        const prev = prevEmailByTriple.get(`${canonicalClassName(cls.className)}|${st.seatNo}|${st.name}`);
+        if (prev) {
+          st.email = prev;
+          restoredCount++;
+        }
+      }
+    });
+  });
+
+  if (state.emailMemoryRecords.length > 0) {
+    const r2 = matchStudentsWithRecords(state.emailMemoryRecords, allNewStudents, false, { fromMemory: true });
+    if (r2.conflicts.length > 0) {
+      warnings.push(`本機記憶信箱有 ${r2.conflicts.length} 筆同班同座但姓名不符或成績表缺少姓名欄，已安全略過未帶入！`);
+    }
+  }
+  if (restoredCount > 0) {
+    warnings.push(`重新匯入已自動保留 ${restoredCount} 位同班同座同姓名學生的 Email。`);
+  }
+
+  // N1-5：偵測同時匯入多個不同科目（主成績欄位名稱不同）
+  const distinctPrimaryLabels = Array.from(new Set(newClasses.filter(c => c.selected).map(c => c.primaryScoreLabel).filter(Boolean)));
+  if (distinctPrimaryLabels.length > 1) {
+    warnings.push(`偵測到不同班級的主成績欄位名稱不同（${distinctPrimaryLabels.join('、')}），建議分科寄送或於步驟 3 確認「主成績顯示名稱」。`);
+  }
+
+  // 統計缺考學生數
+  const absentCount = allNewStudents.filter(st => !st.isNumericScore).length;
+  if (absentCount > 0) {
+    warnings.push(`名單中有 ${absentCount} 位學生無數值主成績（缺考／空白），已保留於表格以確保批次貼上 Email 不錯位，預設略過不寄信。`);
+  }
+
+  state.classes = newClasses;
+  state.parseWarnings = warnings;
+  state.sendLogs = {};
+  state.testedConfigSig = null; // R2-5：匯入新檔一律重設測試信狀態
+  state.detectedMaxScore = detectedMaxScore;
+  state.maxByPrimary = {};
+  resetProgressUI(); // 匯入新成績檔時清除上次步驟 4 的寄送進度條畫面
+
+  // 整理所有可切換的主成績欄位與額外成績欄位（原主成績亦設為 defaultEnabled: true，避免切換後遺漏）
+  const allScoreColSet = new Set();
+  const extraMeta = {};
+  newClasses.forEach(cls => {
+    if (cls.primaryScoreLabel) {
+      allScoreColSet.add(cls.primaryScoreLabel);
+      if (!extraMeta[cls.primaryScoreLabel]) {
+        extraMeta[cls.primaryScoreLabel] = {
+          label: cls.primaryScoreLabel,
+          explicit: true,
+          isRank: false,
+          defaultEnabled: true
+        };
+      }
+    }
+    (cls.extraScoreMetaList || []).forEach(m => {
+      allScoreColSet.add(m.label);
+      if (!extraMeta[m.label]) extraMeta[m.label] = m;
+    });
+  });
+
+  state.allScoreColumns = Array.from(allScoreColSet);
+  state.primaryScoreCol = newClasses[0].primaryScoreLabel || state.allScoreColumns[0] || '';
+  state.extraScoreMeta = extraMeta;
+  state.enabledExtraScores = {};
+  rebuildExtraScoreLabels();
+
+  // R2-1：非讀卡一般成績表若主成績顯示名稱仍殘留前次不同欄位（如總分 vs 英文成績），自動對齊新檔主成績欄
+  const hasAnyCardBlocks = newClasses.some(c => c.students.some(st => st.blocks && st.blocks.length > 0));
+  const curLabel = document.getElementById('cfgScoreLabel').value.trim();
+  if (!hasAnyCardBlocks && state.primaryScoreCol && curLabel && curLabel !== state.primaryScoreCol && curLabel !== '段考成績') {
+    document.getElementById('cfgScoreLabel').value = state.primaryScoreCol;
+  }
+
+  // 依匯入檔案的實際分數範圍自動調適「滿分」欄位，減少切換讀卡(60)／一般段考(100)／總分(>100) 時的重複手動修改
+  const maxObserved = allNewStudents
+    .filter(st => st.isNumericScore)
+    .reduce((m, st) => (m === null || st.score > m ? st.score : m), null);
+  const curMaxEl = document.getElementById('cfgMaxScore');
+  const prevMaxStr = String(curMaxEl.value ?? '').trim();
+  const scoreNoteEl = document.getElementById('cfgScoreNote');
+
+  if (detectedMaxScore) {
+    curMaxEl.value = String(detectedMaxScore);
+    checkRuleThresholdCalibration();
+    saveConfig();
+  } else if (!hasAnyCardBlocks) {
+    if (isTotalScoreScale(state.primaryScoreCol, allNewStudents)) {
+      if (prevMaxStr !== '') {
+        curMaxEl.value = '';
+        if (scoreNoteEl && scoreNoteEl.value.trim() === '僅選擇題分數') scoreNoteEl.value = '';
+        warnings.push(`偵測到本次為「${state.primaryScoreCol || '總分'}」成績表，已自動將步驟 3「滿分」設為留空（不顯示滿分）。`);
+        saveConfig();
+      }
+    } else if (maxObserved !== null && maxObserved > 60 && prevMaxStr === '60') {
+      curMaxEl.value = '100';
+      if (scoreNoteEl && scoreNoteEl.value.trim() === '僅選擇題分數') scoreNoteEl.value = '';
+      warnings.push(`偵測到本次為百分制一般成績表（最高分 ${maxObserved}），已自動將步驟 3「滿分」由 60 調整為 100。`);
+      saveConfig();
+    }
+    checkRuleThresholdCalibration();
+  } else {
+    checkRuleThresholdCalibration();
+  }
+
+  if (!detectedMaxScore && maxObserved !== null && maxObserved <= 60 && prevMaxStr === '100') {
+    warnings.push(`本檔最高分 ${maxObserved}，檔案內沒有標示滿分，目前沿用上次的滿分 100。若本次滿分不是 100，請至步驟 3 修改。`);
+  }
+
+  refreshAfterDataChange();
+}
+
+function rebuildExtraScoreLabels() {
+  const extraLabelSet = new Set();
+  state.classes.forEach(cls => {
+    cls.students.forEach(st => {
+      (st.extraScores || []).forEach(es => extraLabelSet.add(es.label));
+    });
+  });
+  state.detectedExtraScoreLabels = Array.from(extraLabelSet);
+  const nextEnabled = {};
+  state.detectedExtraScoreLabels.forEach(lbl => {
+    if (state.enabledExtraScores[lbl] !== undefined) {
+      nextEnabled[lbl] = state.enabledExtraScores[lbl];
+    } else {
+      const meta = state.extraScoreMeta[lbl];
+      nextEnabled[lbl] = meta ? Boolean(meta.defaultEnabled) : false;
+    }
+  });
+  state.enabledExtraScores = nextEnabled;
+}
+
+// 是否為「總分級距」：欄名含總分／總計，或過半數學生超過 100。只有少數人超過 100 多半是登打錯誤（如 95 打成 950），不可放寬滿分
+function isTotalScoreScale(label, students) {
+  const scores = students.filter(st => st.isNumericScore).map(st => st.score);
+  return /總分|總計/.test(label || '') || scores.filter(v => v > 100).length * 2 > scores.length;
+}
+
+function changePrimaryScoreColumn(newLabel) {
+  if (!newLabel || newLabel === state.primaryScoreCol) return;
+
+  // R2-1：切換前檢查是否有班級缺少該欄位
+  const missingClasses = state.classes
+    .filter(cls => cls.students.length > 0 && !cls.students.some(st => st.allScoresMap && st.allScoresMap[newLabel]))
+    .map(cls => cls.className);
+  if (missingClasses.length > 0) {
+    const okSwitch = confirm(
+      `注意：以下班級不含「${newLabel}」欄位，切換後這些班級的學生將顯示為「缺考／未登錄」：\n${missingClasses.join('、')}\n\n確定仍要切換嗎？`
+    );
+    if (!okSwitch) {
+      document.getElementById('primaryScoreColSelect').value = state.primaryScoreCol;
+      return;
+    }
+  }
+
+  const prevPrimary = state.primaryScoreCol;
+  state.maxByPrimary = state.maxByPrimary || {};
+  state.maxByPrimary[prevPrimary] = {
+    max: document.getElementById('cfgMaxScore').value,
+    note: document.getElementById('cfgScoreNote').value
+  };
+  state.primaryScoreCol = newLabel;
+  // R2-1：原本的主成績移入額外成績欄時，預設保持勾選不消失
+  if (prevPrimary && state.enabledExtraScores[prevPrimary] === undefined) {
+    state.enabledExtraScores[prevPrimary] = true;
+  }
+
+  state.classes.forEach(cls => {
+    cls.primaryScoreLabel = newLabel;
+    cls.students.forEach(st => {
+      const cell = st.allScoresMap && st.allScoresMap[newLabel];
+      if (cell) {
+        st.score = cell.score;
+        st.isNumericScore = cell.isNumericScore;
+        st.scoreText = cell.scoreText;
+      } else {
+        st.score = null;
+        st.isNumericScore = false;
+        st.scoreText = '缺考／未登錄';
+      }
+      st.extraScores = [];
+      Object.keys(st.allScoresMap || {}).forEach(lbl => {
+        if (lbl === newLabel) return;
+        const item = st.allScoresMap[lbl];
+        if (item && item.displayValue !== '') {
+          st.extraScores.push({ label: lbl, value: item.displayValue });
+        }
+      });
+    });
+  });
+
+  document.getElementById('cfgScoreLabel').value = newLabel;
+  // 切換主成績欄時同步調適滿分（切到總分→留空；切到單科／平均且原為留空→若分數 ≤ 100 補回 100）
+  const switchedMaxObs = getSelectedStudents()
+    .filter(st => st.isNumericScore)
+    .reduce((m, st) => (m === null || st.score > m ? st.score : m), null);
+  const maxEl = document.getElementById('cfgMaxScore');
+  const noteEl = document.getElementById('cfgScoreNote');
+  const remembered = state.maxByPrimary[newLabel];
+  if (remembered) {
+    // 切回用過的欄位：還原當時的滿分與備註（例如讀卡 60）
+    maxEl.value = remembered.max;
+    noteEl.value = remembered.note;
+  } else if (isTotalScoreScale(newLabel, getSelectedStudents())) {
+    maxEl.value = '';
+    if (noteEl.value.trim() === '僅選擇題分數') noteEl.value = '';
+  } else if (String(maxEl.value ?? '').trim() === '' && switchedMaxObs !== null && switchedMaxObs > 60) {
+    maxEl.value = '100';
+  }
+  // R1-4：切換主成績欄位（例如總分 ↔ 平均 ↔ 單科）後，標記評語門檻待重新確認
+  if (document.getElementById('cfgShowComment').checked) {
+    state.ruleThresholdNeedsReview = true;
+  }
+  rebuildExtraScoreLabels();
+  onConfigChange();
+  refreshAfterDataChange();
+}
+
+function isLogSheet(sheetName, rows) {
+  if (sheetName.includes('寄信紀錄')) return true;
+  const firstRow = (rows[0] || []).map(c => String(c).trim());
+  return firstRow.includes('寄送時間') && firstRow.includes('狀態');
+}
+
+function hasScoreHeaderInRows(rows, kw) {
+  for (let i = 0; i < Math.min(30, rows.length); i++) {
+    const r = (rows[i] || []).map(normalizeHeaderCell);
+    const seatCol = findColByKeywords(r, kw.seat);
+    const scoreCol = findColByKeywords(r, kw.score);
+    if (seatCol !== -1 && scoreCol !== -1 && seatCol !== scoreCol) return true;
+  }
+  return false;
+}
+
+function isEmailMapSheet(sheetName, rows, kw) {
+  if (sheetName.includes('學生信箱') || sheetName.includes('家長信箱') || sheetName.includes('信箱對照')) return true;
+  for (let i = 0; i < Math.min(10, rows.length); i++) {
+    const r = (rows[i] || []).map(c => String(c).trim());
+    const hasEmail = r.some(isEmailColHeader);
+    const hasIdKey = findColByKeywords(r, kw.seat) !== -1 || findColByKeywords(r, kw.name) !== -1 || findColByKeywords(r, kw.id) !== -1;
+    if (hasEmail && hasIdKey) return true;
+  }
+  return false;
+}
+
+function isEmailColHeader(headerText) {
+  const h = String(headerText || '').trim().toLowerCase();
+  if (!h) return false;
+  return h === 'email' || h === 'e-mail' || h.includes('email') || h.includes('e-mail') || h.includes('電子郵件') || h.includes('信箱');
+}
+
+function normalizeEmailToken(rawToken) {
+  let s = String(rawToken || '').trim();
+  if (!s) return '';
+  s = s.replace(/＠/g, '@').replace(/[．。]/g, '.');
+  s = s.replace(/^mailto:/i, '').trim();
+  const angleMatch = s.match(/<([^<>]+)>/);
+  if (angleMatch) s = angleMatch[1].trim();
+  return s;
+}
+
+function splitRawEmailTokens(raw) {
+  return String(raw || '').split(/[,，;；、\/\s]+/).map(s => s.trim()).filter(Boolean);
+}
+
+function mergeEmailStrings(...rawValues) {
+  const unique = [];
+  const seen = {};
+  rawValues.forEach(raw => {
+    splitRawEmailTokens(raw).forEach(tok => {
+      const norm = normalizeEmailToken(tok);
+      const val = norm || tok;
+      const low = val.toLowerCase();
+      if (val && !seen[low]) {
+        seen[low] = true;
+        unique.push(val);
+      }
+    });
+  });
+  return unique.join(', ');
+}
+
+function stripCsvProtectQuote(val) {
+  const s = String(val === undefined || val === null ? '' : val).trim();
+  if (s.length >= 2 && s[0] === "'" && /^[=+\-@\t\r]/.test(s[1])) {
+    return s.slice(1);
+  }
+  return s;
+}
+
+function parseSeatNo(raw) {
+  const s = String(raw === undefined || raw === null ? '' : raw).trim();
+  if (!s) return NaN;
+  const cleaned = s.replace(/號$/, '').trim();
+  if (!/^\d+$/.test(cleaned)) return NaN;
+  const n = Number(cleaned);
+  return Number.isInteger(n) && n > 0 ? n : NaN;
+}
+
+function normalizeHeaderCell(c) {
+  return String(c === undefined || c === null ? '' : c).replace(/\s+/g, '').trim();
+}
+
+function countExactKeywordCols(normRow, keywords) {
+  // V1-1：同一個標題文字出現兩次以上才算左右並排（允許「序號＋座號」或「學生＋姓名」並存）
+  const kwSet = new Set((keywords || []).map(k => String(k).replace(/\s+/g, '').trim()).filter(Boolean));
+  let maxDup = 0;
+  kwSet.forEach(k => {
+    const cnt = normRow.filter(cell => cell === k).length;
+    if (cnt > maxDup) maxDup = cnt;
+  });
+  return maxDup;
+}
+
+function isSideBySideHeader(normRow, kw) {
+  const seatCount = countExactKeywordCols(normRow, kw.seat);
+  const nameCount = countExactKeywordCols(normRow, [...(kw.name || []), ...(kw.nameExactOnly || [])]);
+  return seatCount > 1 || nameCount > 1;
+}
+
+function parseEmailMapRows(rows, kw = getColumnKeywords(), warnOut = null, sheetLabel = '') {
+  let headerIdx = -1;
+  let clsCol = -1, gradeCol = -1, seatCol = -1, nameCol = -1, idCol = -1, domainCol = -1;
+  let emailCols = [];
+
+  for (let i = 0; i < Math.min(15, rows.length); i++) {
+    const r = (rows[i] || []).map(normalizeHeaderCell);
+    const foundEmails = [];
+    r.forEach((cell, idx) => {
+      if (isEmailColHeader(cell)) foundEmails.push(idx);
+    });
+    const sCol = findColByKeywords(r, kw.seat);
+    const nCol = findColByKeywords(r, kw.name, kw.nameExactOnly);
+    const iCol = findColByKeywords(r, kw.id);
+    // 必須同時具備 Email 欄（或 @ 欄）與座號／姓名／學號之一，避免誤抓標題列
+    if ((foundEmails.length > 0 || r.some(x => x.includes('@'))) && (sCol !== -1 || nCol !== -1 || iCol !== -1)) {
+      // N0-1：偵測左右並排多組信箱名單（同一標題列出現多個座號／姓名欄）立即拒絕，防止左右信箱合併寄錯人
+      if (isSideBySideHeader(r, kw)) {
+        if (Array.isArray(warnOut)) {
+          warnOut.push(`信箱表${sheetLabel ? `「${sheetLabel}」` : ''}偵測到「左右並排多組名單」，為防止左右學生信箱誤合併寄錯人已拒絕匯入！請改為單一直式名單後再匯入。`);
+        }
+        return [];
+      }
+      headerIdx = i;
+      emailCols = foundEmails;
+      clsCol = findColByKeywords(r, kw.cls, [], /排|名次|平均|人數/);
+      gradeCol = r.findIndex(x => x === '年級');
+      seatCol = sCol;
+      nameCol = nCol;
+      idCol = iCol;
+      domainCol = r.findIndex(x => x.includes('@'));
+      break;
+    }
+  }
+  if (headerIdx === -1) return [];
+
+  const records = [];
+  for (let i = headerIdx + 1; i < rows.length; i++) {
+    const row = rows[i] || [];
+    const gradeRaw = gradeCol !== -1 ? stripCsvProtectQuote(row[gradeCol]) : '';
+    const clsRaw = clsCol !== -1 ? stripCsvProtectQuote(row[clsCol]) : '';
+    const clsCombined = combineGradeAndClassRaw(gradeRaw, clsRaw);
+    const cls = clsCombined ? normalizeClassName(clsCombined) : '';
+    const seatNo = seatCol !== -1 ? parseSeatNo(stripCsvProtectQuote(row[seatCol])) : NaN;
+    const name = nameCol !== -1 ? stripCsvProtectQuote(row[nameCol]) : '';
+    const studentId = idCol !== -1 ? stripCsvProtectQuote(row[idCol]) : '';
+    let email = mergeEmailStrings(...emailCols.map(c => stripCsvProtectQuote(row[c])));
+    if (!email && studentId && domainCol !== -1 && row[domainCol]) {
+      email = studentId + stripCsvProtectQuote(row[domainCol]);
+    }
+    if (!email) continue;
+    records.push({
+      className: cls,
+      canonClass: canonicalClassName(cls),
+      seatNo: Number.isFinite(seatNo) ? seatNo : null,
+      name: name,
+      studentId: studentId,
+      email: email
+    });
+  }
+  return records;
+}
+
+function combineGradeAndClassRaw(gradeRaw, clsRaw) {
+  const g = String(gradeRaw || '').trim().replace(/年級$/, '年').replace(/級$/, '');
+  const c = String(clsRaw || '').trim();
+  if (!g) return c;
+  if (!c) return g;
+  if (c.includes('年')) return c;
+  const gPart = g.endsWith('年') ? g : `${g}年`;
+  const cPart = c.endsWith('班') ? c : `${c}班`;
+  return `${gPart}${cPart}`;
+}
+
+function splitKeywords(str, fallback) {
+  const list = String(str || '').split(/[,，、\s]+/).map(s => s.trim()).filter(Boolean);
+  return list.length ? list : fallback;
+}
+
+function getColumnKeywords() {
+  const getVal = (id) => (typeof document !== 'undefined' && document.getElementById(id))
+    ? document.getElementById(id).value : '';
+  return {
+    seat: splitKeywords(getVal('kwSeat'), ['座號', '號次', '號碼', '序號']),
+    name: splitKeywords(getVal('kwName'), ['姓名', '學生姓名']),
+    nameExactOnly: ['學生', '名字'],
+    score: splitKeywords(getVal('kwScore'), ['選擇成績', '選擇分數', '選擇得分', '讀卡成績', '成績', '總成績', '總分', '得分', '實得', '分數', '平均']),
+    cls: splitKeywords(getVal('kwClass'), ['班級', '班別', '班級名稱']),
+    id: splitKeywords(getVal('kwId'), ['學號', '學生編號', '考生編號'])
+  };
+}
+
+function isRankHeader(headerText) {
+  const h = String(headerText || '').trim();
+  return /排|名次/.test(h);
+}
+
+function isNonScoreHeader(headerText) {
+  const h = String(headerText || '').trim();
+  if (!h) return true;
+  if (isEmailColHeader(h)) return true;
+  return /座號|號碼|號次|序號|姓名|學號|編號|年級|班級|班別|家長|爸爸|媽媽|父親|母親|監護人|電話|手機|聯絡|生日|出生|性別|身分證|地址|備註|評語|缺考|1234567890/i.test(h);
+}
+
+function isExplicitScoreHeader(headerText) {
+  const h = String(headerText || '').trim();
+  if (isNonScoreHeader(h) || isRankHeader(h)) return false;
+  if (/成績|分數|得分|非選|寫作|手寫|作文|口說|聽力|加分|實得|總分|總計|平均/.test(h)) return true;
+  return COMMON_SUBJECT_REGEX.test(h);
+}
+
+function findColByKeywords(rowCells, keywords, exactOnlyKeywords = [], excludeRegex = null) {
+  const normCells = rowCells.map(normalizeHeaderCell);
+  const allExact = [...(keywords || []), ...(exactOnlyKeywords || [])].map(normalizeHeaderCell).filter(Boolean);
+  for (const kw of allExact) {
+    const idx = normCells.findIndex(x => x === kw && (!excludeRegex || !excludeRegex.test(x)));
+    if (idx !== -1) return idx;
+  }
+  const subKws = (keywords || []).map(normalizeHeaderCell).filter(Boolean);
+  for (const kw of subKws) {
+    const idx = normCells.findIndex(x => x.includes(kw) && (!excludeRegex || !excludeRegex.test(x)));
+    if (idx !== -1) return idx;
+  }
+  return -1;
+}
+
+function chineseNumToArabic(str) {
+  const map = { '零': 0, '〇': 0, '一': 1, '二': 2, '兩': 2, '三': 3, '四': 4, '五': 5, '六': 6, '七': 7, '八': 8, '九': 9 };
+  return String(str || '').replace(/[一二兩三四五六七八九]?十[一二兩三四五六七八九]?|[零〇一二兩三四五六七八九]/g, tok => {
+    if (tok.includes('十')) {
+      const [tens, ones] = tok.split('十');
+      const t = tens ? (map[tens] || 1) : 1;
+      const o = ones ? (map[ones] || 0) : 0;
+      return String(t * 10 + o);
+    }
+    return String(map[tok] !== undefined ? map[tok] : tok);
+  });
+}
+
+function normalizeClassName(raw) {
+  const s = String(raw || '').trim();
+  if (!s) return '';
+  // V2-4 / N1-3：移除非班號備註括號（如 (英文)、（30人）、(人數32)），保留班號括號 (1)、(2)、(甲)、(第 2 班)
+  return s.replace(/[\(（]([^\)）]+)[\)）]\s*$/, (full, inner, pos) => {
+    // 括號前已是完整班名（701、1年04班、三年忠班、高一3班、7-1）才視為備註；高一(2班)、國文(701)、體育班(七年級) 一律保留
+    const base = s.slice(0, pos).replace(/\s+/g, '');
+    if (!/(?:年.+班|^[1-9]\d{2}班?|^\d{1,2}-\d{1,2}|[高國普][一二三].*班)$/.test(base)) return full;
+    const t = inner.trim();
+    if (/^(?:\d{1,2}|[甲乙丙丁戊己庚辛壬癸忠孝仁愛信義和平]|第\s*\d+\s*班)$/.test(t)) return full;
+    return '';
+  }).trim() || s;
+}
+
+function canonicalClassName(raw) {
+  const s = normalizeClassName(raw).replace(/\s+/g, '')
+    // R0-1：高一3班 → 高一年3班、國二1班 → 國二年1班，避免年級與班號黏在一起變成 13、21
+    .replace(/^(.*[高國普])([一二三])(?=[\d一二三四五六七八九十])/, '$1$2年');
+  return chineseNumToArabic(s)
+    // 只去除數字開頭的 0（1年04班 → 1年4班），絕不誤刪 701 中間的 0
+    .replace(/(^|\D)0+(?=\d)/g, '$1')
+    .toLowerCase();
+}
+
+function isLikelyClassName(name) {
+  const s = normalizeClassName(name).replace(/\s+/g, '');
+  if (!s || /^sheet\d*$|^工作表\d*$/i.test(s)) return false;
+  return /(\d+年\d+班|[一二三四五六七八九十]+年[一二三四五六七八九十甲乙丙丁戊己庚辛壬癸忠孝仁愛信義和平禮廉恥智勇誠正\d]+班|[高國普][一二三](?:[\(（][^\)）]+[\)）]|\S{0,3}[\d甲乙丙丁戊己庚辛忠孝仁愛信義和平]+班)|^[1-9](?:0[1-9]|[1-4]\d)班?$|(?:資優|美術|音樂|體育|雙語|實驗|特教)班)/.test(s);
+}
+
+function extractClassNameFromTitleRows(rows, startRow, endRow, prevHeaderInfo = null) {
+  for (let i = endRow - 1; i >= startRow; i--) {
+    const row = rows[i] || [];
+    // R1-3：排除前一段的學生資料列（避免前段學生總分 380／成績 100 被誤抓為班名）
+    if (prevHeaderInfo) {
+      const prevSeat = parseSeatNo(row[prevHeaderInfo.seatCol]);
+      const prevName = prevHeaderInfo.nameCol !== -1 ? String(row[prevHeaderInfo.nameCol] || '').trim() : '';
+      const prevScore = String(row[prevHeaderInfo.scoreCol] ?? '').trim();
+      if (Number.isFinite(prevSeat) && (prevName !== '' || prevScore !== '')) continue;
+    }
+
+    for (let c = 0; c < row.length; c++) {
+      const txt = String(row[c] || '');
+      if (!txt) continue;
+      const lines = txt.split(/\r?\n/);
+      for (const line of lines) {
+        const cleanLine = line.trim();
+        if (!cleanLine) continue;
+        // V2-2：保留空白邊界比對，避免「115-1 7年1班」黏成「17年1班」
+        const m1 = cleanLine.match(/(?:^|[^\d])(\d+)\s*年\s*(\d+)\s*班/);
+        if (m1) return `${m1[1]}年${m1[2]}班`;
+        const mZh = cleanLine.match(/([一二三四五六七八九十]+)\s*年\s*([一二三四五六七八九十甲乙丙丁戊己庚辛壬癸忠孝仁愛信義和平禮廉恥智勇誠正\d]+)\s*班/);
+        if (mZh) return `${mZh[1]}年${mZh[2]}班`;
+        const m2 = cleanLine.match(/^([^\(（\s]+?)[\(（][^\)）]*[\)）]\s*班級成績表/);
+        if (m2) return m2[1].trim();
+        const m3 = cleanLine.match(/([高國普]\s*[一二三]\s*(?:[\(（][^\)）]+[\)）]|[^\s]{0,3}[\d甲乙丙丁戊己庚辛忠孝仁愛信義和平]+班))/);
+        if (m3) return m3[1].replace(/\s+/g, '');
+        // V2-6：保留資優班／體育班前綴（如「數理資優班」「語文資優班」「七年級體育班」）
+        const mSpec = cleanLine.match(/([^\s，,、;；：:]{0,6}(?:資優|美術|音樂|體育|雙語|實驗|特教)班)/);
+        if (mSpec) return mSpec[1];
+        // V2-2：「年級：7 班級：1」合併，且「班級：701 導師：王大明」於空白處停止擷取
+        const mLabeledGrade = cleanLine.match(/年級\s*[：:]\s*([^\s，,、;；]+)/);
+        const mLabeledCls = cleanLine.match(/(?:班級|班別)\s*[：:]\s*([^\s，,、;；]+)/);
+        if (mLabeledCls && mLabeledCls[1] && !/排名|名次|平均/.test(mLabeledCls[1])) {
+          return combineGradeAndClassRaw(mLabeledGrade ? mLabeledGrade[1] : '', mLabeledCls[1]);
+        }
+        // N1-3 & N2-6：標題列中的三位數必須緊接「班」字（如 701班），不接受裸數字 115 / 120 / 341
+        const m4a = cleanLine.match(/(?:^|[^\d])([1-9](?:0[1-9]|[1-4]\d))\s*班/);
+        if (m4a) return `${m4a[1]}班`;
+      }
+    }
+  }
+  return '';
+}
+
+function parseBlockQuestionCount(label) {
+  const m = String(label || '').match(/(\d+)\s*[-~]\s*(\d+)/);
+  if (m) {
+    const diff = Number(m[2]) - Number(m[1]) + 1;
+    if (diff > 0 && diff <= 200) return diff;
+  }
+  return 10;
+}
+
+function formatScoreNum(num) {
+  if (num === null || num === undefined || !Number.isFinite(num)) return '-';
+  const rounded = Math.round(num * 100) / 100;
+  return String(rounded);
+}
+
+function parseScoreSheetsFromRows(sheetName, rows, sheetIdx = 0, kw = getColumnKeywords(), fileName = '', isHidden = false) {
+  const warnings = [];
+  const headers = [];
+  for (let i = 0; i < rows.length; i++) {
+    const r = (rows[i] || []).map(c => String(c).trim());
+    const rNorm = r.map(normalizeHeaderCell);
+    const seatCol = findColByKeywords(r, kw.seat);
+    const nameCol = findColByKeywords(r, kw.name, kw.nameExactOnly);
+    const scoreCol = findColByKeywords(r, kw.score);
+    // N1-3：座號與成績不得落在同一儲存格（避免「702班 成績表（依座號排序）」標題被誤當標題列）
+    if (seatCol !== -1 && scoreCol !== -1 && seatCol !== scoreCol) {
+      // N0-1：偵測左右並排多組名單（同一標題列出現多個座號／姓名欄）立即拒絕匯入，防止左右學生資料互併寄錯信
+      if (isSideBySideHeader(rNorm, kw)) {
+        warnings.push(`分頁「${sheetName}」偵測到「左右並排多組名單」（同一標題列有多個座號／姓名欄），為防止右半邊學生的成績或信箱併給左半邊學生，已拒絕匯入！請整理為單一直式名單後再匯入。`);
+        return { classes: [], warnings };
+      }
+      const rawQCols = [];
+      let qSeq = 0;
+      r.forEach((cell, colIdx) => {
+        const rangeMatch = cell.match(/^(?:第\s*)?(\d+)\s*[-~]\s*(\d+)(?:\s*題)?$/);
+        if (cell === '1234567890') {
+          rawQCols.push({ colIdx, rawLabel: cell, origIdx: qSeq++, explicitRange: '' });
+        } else if (rangeMatch) {
+          rawQCols.push({ colIdx, rawLabel: cell, origIdx: qSeq++, explicitRange: `${rangeMatch[1]}-${rangeMatch[2]}` });
+        }
+      });
+      // N1-3：班級欄排除排名／名次／平均欄，並偵測獨立「年級」欄合併
+      const classCol = findColByKeywords(r, kw.cls, [], /排|名次|平均|人數/);
+      const gradeCol = rNorm.findIndex(x => x === '年級');
+      const emailCols = [];
+      r.forEach((cell, colIdx) => {
+        if (isEmailColHeader(cell)) emailCols.push(idxOr(colIdx));
+      });
+      const idCol = findColByKeywords(r, kw.id || ['學號', '學生編號', '考生編號']);
+      // R2-1：若有重複欄位名稱（例如兩欄都叫「成績」），自動加上 (2)、(3) 避免互相覆蓋
+      const rawMainLabel = r[scoreCol] || '成績';
+      const usedScoreLabels = new Map();
+      usedScoreLabels.set(rawMainLabel, 1);
+      const candidateExtraCols = [];
+      r.forEach((cell, colIdx) => {
+        if (colIdx === seatCol || colIdx === nameCol || colIdx === scoreCol || colIdx === classCol || colIdx === gradeCol || colIdx === idCol) return;
+        if (emailCols.includes(colIdx) || rawQCols.some(q => q.colIdx === colIdx)) return;
+        if (!isNonScoreHeader(cell)) {
+          const isRank = isRankHeader(cell);
+          const explicit = isExplicitScoreHeader(cell);
+          const prevCount = usedScoreLabels.get(cell) || 0;
+          const uniqueLabel = prevCount > 0 ? `${cell} (${prevCount + 1})` : cell;
+          usedScoreLabels.set(cell, prevCount + 1);
+          candidateExtraCols.push({
+            colIdx,
+            label: uniqueLabel,
+            explicit: explicit,
+            isRank: isRank,
+            defaultEnabled: explicit && !isRank
+          });
+        }
+      });
+      headers.push({
+        headerIdx: i,
+        seatCol,
+        nameCol,
+        scoreCol,
+        scoreLabel: rawMainLabel,
+        classCol,
+        gradeCol,
+        emailCols,
+        idCol,
+        rawQCols,
+        candidateExtraCols
+      });
+    }
+  }
+
+  if (headers.length === 0) return { classes: [], warnings };
+
+  const mergedClassMap = new Map();
+  let lastDefaultClassName = '';
+  let lastBlockLastSeat = null;
+  let unnamedBlockSeq = 1;
+  let skippedRowsCount = 0;
+  let unmappedScoreRowsCount = 0;
+  let missingNameColWarned = false;
+
+  for (let h = 0; h < headers.length; h++) {
+    const hdr = headers[h];
+    if (hdr.nameCol === -1 && !missingNameColWarned) {
+      missingNameColWarned = true;
+      warnings.push(`分頁「${sheetName}」未偵測到「姓名」欄位，為防止誤帶入去年或別班學生的信箱，系統不會對此分頁自動套用本機記憶或前次信箱；若標題為其他字詞請至步驟 1 自訂姓名欄關鍵字。`);
+    }
+    const prevHdr = h > 0 ? headers[h - 1] : null;
+    const prevBoundary = h === 0 ? 0 : headers[h - 1].headerIdx + 1;
+    const blockEnd = h + 1 < headers.length ? headers[h + 1].headerIdx : rows.length;
+
+    const activeQCols = hdr.rawQCols.filter(q => {
+      for (let i = hdr.headerIdx + 1; i < blockEnd; i++) {
+        if (String((rows[i] || [])[q.colIdx] || '').trim() !== '') return true;
+      }
+      return false;
+    });
+
+    const activeExtraCols = (hdr.candidateExtraCols || []).filter(ec => {
+      for (let i = hdr.headerIdx + 1; i < blockEnd; i++) {
+        const row = rows[i] || [];
+        const seatNo = parseSeatNo(row[hdr.seatCol]);
+        if (!Number.isFinite(seatNo)) continue;
+        const val = String(row[ec.colIdx] !== undefined ? row[ec.colIdx] : '').trim();
+        if ((ec.explicit || ec.isRank) && val !== '') return true;
+        if (val !== '' && Number.isFinite(Number(val))) return true;
+      }
+      return false;
+    });
+
+    // 偵測本段第一個有效座號，以及與前一段之間是否有非學生資料之獨立文字標題列（R0-2）
+    let firstSeatInBlock = null;
+    for (let i = hdr.headerIdx + 1; i < blockEnd; i++) {
+      const sn = parseSeatNo((rows[i] || [])[hdr.seatCol]);
+      if (Number.isFinite(sn)) { firstSeatInBlock = sn; break; }
+    }
+    let hasInterveningTitleRow = false;
+    if (prevHdr) {
+      for (let i = hdr.headerIdx - 1; i >= Math.max(prevBoundary, hdr.headerIdx - 6); i--) {
+        const row = rows[i] || [];
+        const isPrevStudent = Number.isFinite(parseSeatNo(row[prevHdr.seatCol])) &&
+          ((prevHdr.nameCol !== -1 && String(row[prevHdr.nameCol] || '').trim() !== '') || String(row[prevHdr.scoreCol] ?? '').trim() !== '');
+        if (isPrevStudent) break;
+        const nonEmptyText = row.map(x => String(x || '').trim()).filter(Boolean).join(' ');
+        if (nonEmptyText && !/總分[：:]|平均[：:]|合計/.test(nonEmptyText)) {
+          hasInterveningTitleRow = true;
+          break;
+        }
+      }
+    }
+
+    const titleSearchStart = Math.max(prevBoundary, hdr.headerIdx - 8);
+    const titleClassName = extractClassNameFromTitleRows(rows, titleSearchStart, hdr.headerIdx, prevHdr);
+    const sheetFallback = normalizeClassName(sheetName);
+    const seatRestarted = (lastBlockLastSeat !== null && firstSeatInBlock !== null && firstSeatInBlock <= lastBlockLastSeat);
+
+    let defaultClassName = '';
+    // N1-3：分頁名稱本身像班級且為單班工作表時，優先保留清楚的分頁班名
+    if (h === 0 && headers.length === 1 && isLikelyClassName(sheetFallback) && !titleClassName) {
+      defaultClassName = sheetFallback;
+    } else if (titleClassName) {
+      defaultClassName = titleClassName;
+    } else if (h === 0) {
+      defaultClassName = sheetFallback;
+    } else if (!hasInterveningTitleRow && !seatRestarted && lastDefaultClassName) {
+      // 同班分頁列印重複表頭（無新標題且座號延續）→ 沿用前段班名
+      defaultClassName = lastDefaultClassName;
+    } else {
+      // R0-2：視為獨立新班級，絕不併入前班！
+      unnamedBlockSeq++;
+      defaultClassName = `${sheetFallback}（第 ${unnamedBlockSeq} 班）`;
+      warnings.push(`分頁「${sheetName}」第 ${h + 1} 段成績表無法辨識班級名稱，已暫命名為「${defaultClassName}」以避免與前班混淆，請確認班級。`);
+    }
+    lastDefaultClassName = defaultClassName;
+
+    let detectedMaxScore = null;
+    let thisBlockLastSeat = null;
+    for (let i = titleSearchStart; i < blockEnd; i++) {
+      const text = (rows[i] || []).join(' ');
+      const mFull = text.match(/滿分[：:]\s*(\d+(?:\.\d+)?)/);
+      const mTotal = /總分|總計/.test(hdr.scoreLabel) ? null : text.match(/總分[：:]\s*(\d+(?:\.\d+)?)/);
+      if (mFull) detectedMaxScore = Number(mFull[1]);
+      else if (mTotal && Number(mTotal[1]) <= 200) detectedMaxScore = Number(mTotal[1]); // 超過 200 視為全班加總，不當成滿分
+    }
+
+    for (let i = hdr.headerIdx + 1; i < blockEnd; i++) {
+      const row = rows[i] || [];
+
+      const seatNo = parseSeatNo(row[hdr.seatCol]);
+      const rawName = hdr.nameCol !== -1 ? String(row[hdr.nameCol] || '').trim() : '';
+      const scoreRaw = row[hdr.scoreCol];
+      const scoreTxtRaw = String(scoreRaw === undefined || scoreRaw === null ? '' : scoreRaw).trim();
+      const isNumScore = scoreTxtRaw !== '' && Number.isFinite(Number(scoreTxtRaw));
+
+      // 只要座號有效且（有姓名或有數值成績）就保留該列（缺考不再被靜默剔除！）
+      if (!Number.isFinite(seatNo)) {
+        const hasAnyText = row.some(cell => String(cell || '').trim() !== '');
+        if (hasAnyText && rawName) skippedRowsCount++;
+        else if (!rawName && isNumScore) unmappedScoreRowsCount++;
+        continue;
+      }
+      if (!rawName && !isNumScore) continue;
+      thisBlockLastSeat = seatNo;
+
+      const rowGradeRaw = hdr.gradeCol !== -1 ? String(row[hdr.gradeCol] || '').trim() : '';
+      const rowClassRaw = hdr.classCol !== -1 ? String(row[hdr.classCol] || '').trim() : '';
+      const rowClassCombined = combineGradeAndClassRaw(rowGradeRaw, rowClassRaw);
+      const className = rowClassCombined ? normalizeClassName(rowClassCombined) : defaultClassName;
+      const hasRealName = Boolean(rawName);
+      const displayName = rawName || `${seatNo}號`;
+
+      const mainNum = isNumScore ? Math.round(Number(scoreTxtRaw) * 100) / 100 : null;
+      const mainScoreText = isNumScore ? formatScoreNum(mainNum) : (scoreTxtRaw || '缺考／未登錄');
+
+      // 保留原始題組範圍（如 1-5）；僅標題為 1234567890 時依「原始欄位順序」推算，避免空白題組遞補錯位
+      const blocks = activeQCols.map(q => ({
+        label: q.explicitRange || `${q.origIdx * 10 + 1}-${(q.origIdx + 1) * 10}`,
+        value: String(row[q.colIdx] || '').trim()
+      }));
+      const cardQuestionCount = blocks.reduce((sum, b) => sum + parseBlockQuestionCount(b.label), 0);
+
+      const allScoresMap = {};
+      allScoresMap[hdr.scoreLabel] = {
+        score: mainNum,
+        isNumericScore: isNumScore,
+        scoreText: mainScoreText,
+        displayValue: mainScoreText
+      };
+
+      const extraScores = [];
+      activeExtraCols.forEach(ec => {
+        const rawV = String(row[ec.colIdx] !== undefined && row[ec.colIdx] !== null ? row[ec.colIdx] : '').trim();
+        if (rawV === '') return;
+        const isVNum = Number.isFinite(Number(rawV));
+        const formattedV = isVNum ? formatScoreNum(Number(rawV)) : rawV;
+        allScoresMap[ec.label] = {
+          score: isVNum ? Math.round(Number(rawV) * 100) / 100 : null,
+          isNumericScore: isVNum,
+          scoreText: formattedV,
+          displayValue: formattedV
+        };
+        extraScores.push({ label: ec.label, value: formattedV });
+      });
+
+      const mergedEmail = mergeEmailStrings(...(hdr.emailCols || []).map(c => row[c]));
+
+      const clsKey = `${sheetIdx}_${className}`;
+      if (!mergedClassMap.has(clsKey)) {
+        mergedClassMap.set(clsKey, {
+          id: `${sheetIdx}_${sheetName}_${className}`,
+          fileName: fileName,
+          sheetName: sheetName,
+          className: className,
+          isHidden: isHidden,
+          selected: !isHidden,
+          detectedMaxScore: detectedMaxScore,
+          primaryScoreLabel: hdr.scoreLabel,
+          extraScoreMetaList: activeExtraCols,
+          students: []
+        });
+      }
+      const clsEntry = mergedClassMap.get(clsKey);
+      if (detectedMaxScore && !clsEntry.detectedMaxScore) {
+        clsEntry.detectedMaxScore = detectedMaxScore;
+      }
+
+      clsEntry.students.push({
+        key: `st_${++state.studentKeySeq}`,
+        className: className,
+        seatNo: seatNo,
+        name: displayName,
+        hasRealName: hasRealName,
+        score: mainNum,
+        isNumericScore: isNumScore,
+        scoreText: mainScoreText,
+        studentId: hdr.idCol !== -1 ? String(row[hdr.idCol] || '').trim() : '',
+        email: mergedEmail,
+        emailConflict: '',
+        blocks: blocks,
+        cardQuestionCount: cardQuestionCount,
+        extraScores: extraScores,
+        allScoresMap: allScoresMap
+      });
+    }
+    if (thisBlockLastSeat !== null) {
+      lastBlockLastSeat = thisBlockLastSeat;
+    }
+  }
+
+  const classes = Array.from(mergedClassMap.values());
+  // 檢查同班重複座號
+  classes.forEach(cls => {
+    const seenSeats = new Set();
+    const dupSeats = new Set();
+    cls.students.forEach(st => {
+      if (seenSeats.has(st.seatNo)) dupSeats.add(st.seatNo);
+      seenSeats.add(st.seatNo);
+    });
+    if (dupSeats.size > 0) {
+      warnings.push(`「${cls.className}」（分頁：${cls.sheetName}）出現重複座號：${Array.from(dupSeats).join('、')} 號，請檢查原始表格。`);
+    }
+  });
+  if (skippedRowsCount > 0) {
+    warnings.push(`分頁「${sheetName}」略過 ${skippedRowsCount} 列無法辨識座號的資料列。`);
+  }
+  if (unmappedScoreRowsCount > 0) {
+    warnings.push(`分頁「${sheetName}」有 ${unmappedScoreRowsCount} 列含分數但無座號與姓名（疑似一人多列排版），未自動併入，請確認是否有漏讀的分數列。`);
+  }
+
+  return { classes, warnings };
+}
+
+function idxOr(v) { return v; }
+
+function parseScoreSheet(sheetName, rows, sheetIdx = 0) {
+  const out = parseScoreSheetsFromRows(sheetName, rows, sheetIdx);
+  return out.classes[0] || null;
+}
+
+/* ==================== 步驟 2：安全學生信箱比對與記憶 ==================== */
+function matchStudentsWithRecords(records, students, overwrite, options = {}) {
+  const fromMemory = Boolean(options && options.fromMemory);
+  // 建立索引並偵測同鍵不同信箱衝突
+  const byTriple = new Map();       // canonClass|seat|name -> Set(email)
+  const byClassSeat = new Map();    // canonClass|seat -> [rec]
+  const byClassName = new Map();    // canonClass|name -> Set(email)
+  const byNameOnly = new Map();     // name -> [rec] (僅限無班級的紀錄)
+
+  records.forEach(rec => {
+    if (!rec.email) return;
+    if (rec.canonClass && rec.seatNo && rec.name) {
+      const k = `${rec.canonClass}|${rec.seatNo}|${rec.name}`;
+      if (!byTriple.has(k)) byTriple.set(k, new Set());
+      byTriple.get(k).add(rec.email);
+    }
+    if (rec.canonClass && rec.seatNo) {
+      const k = `${rec.canonClass}|${rec.seatNo}`;
+      if (!byClassSeat.has(k)) byClassSeat.set(k, []);
+      byClassSeat.get(k).push(rec);
+    }
+    if (rec.canonClass && rec.name) {
+      const k = `${rec.canonClass}|${rec.name}`;
+      if (!byClassName.has(k)) byClassName.set(k, new Set());
+      byClassName.get(k).add(rec.email);
+    }
+    if (!rec.canonClass && rec.name) {
+      if (!byNameOnly.has(rec.name)) byNameOnly.set(rec.name, []);
+      byNameOnly.get(rec.name).push(rec);
+    }
+  });
+
+  // 統計成績名單中的同姓名次數（同名同姓不自動用「純姓名」配對）
+  const studentNameCount = {};
+  const classStudentNameCount = {};
+  students.forEach(st => {
+    studentNameCount[st.name] = (studentNameCount[st.name] || 0) + 1;
+    const ck = `${canonicalClassName(st.className)}|${st.name}`;
+    classStudentNameCount[ck] = (classStudentNameCount[ck] || 0) + 1;
+  });
+
+  let matched = 0;
+  const conflicts = [];
+  const unmatched = [];
+  const usedRecords = new Set();
+
+  students.forEach(st => {
+    if (st.email && !overwrite) return;
+    st.emailConflict = '';
+    const canonCls = canonicalClassName(st.className);
+    const hasRealName = st.hasRealName !== undefined
+      ? Boolean(st.hasRealName)
+      : Boolean(st.name && st.name !== `${st.seatNo}號`);
+
+    // N0-2：沒有真實姓名的學生絕不使用本機記憶信箱，防止換屆或跨班誤帶入舊生信箱
+    if (!hasRealName && fromMemory) {
+      unmatched.push(`${st.className} ${st.seatNo}號 ${st.name}`);
+      return;
+    }
+
+    // 1. 最精準：班級 + 座號 + 姓名三者全符
+    const tripleKey = `${canonCls}|${st.seatNo}|${st.name}`;
+    if (hasRealName && byTriple.has(tripleKey)) {
+      const set = byTriple.get(tripleKey);
+      if (set.size === 1) {
+        st.email = Array.from(set)[0];
+        matched++;
+        records.forEach(r => { if (r.canonClass === canonCls && r.seatNo === st.seatNo && r.name === st.name) usedRecords.add(r); });
+        return;
+      } else {
+        st.emailConflict = '信箱表內此生有多筆不同信箱，請手動確認';
+        conflicts.push(`${st.className} ${st.seatNo}號 ${st.name}`);
+        return;
+      }
+    }
+
+    // 2. 班級 + 座號（若對照表有姓名，成績表也必須有相符姓名，缺姓名或姓名不符皆標衝突絕不自動帶入！）
+    const csKey = `${canonCls}|${st.seatNo}`;
+    if (byClassSeat.has(csKey)) {
+      const recs = byClassSeat.get(csKey);
+      if (!hasRealName) {
+        const hasAnyNamedRec = recs.some(r => Boolean(r.name));
+        if (hasAnyNamedRec || fromMemory) {
+          st.emailConflict = '成績表缺少姓名欄，無法核對是否為同一位學生（已安全略過）';
+          conflicts.push(`${st.className} ${st.seatNo}號 ${st.name}`);
+          return;
+        }
+      }
+      const namedMismatch = recs.filter(r => r.name && hasRealName && r.name !== st.name);
+      const compatible = recs.filter(r => !r.name || (hasRealName && r.name === st.name));
+      const compatEmails = new Set(compatible.map(r => r.email));
+      if (compatible.length > 0 && compatEmails.size === 1 && namedMismatch.length === 0) {
+        st.email = Array.from(compatEmails)[0];
+        matched++;
+        compatible.forEach(r => usedRecords.add(r));
+        return;
+      }
+      if (namedMismatch.length > 0) {
+        st.emailConflict = `座號相符但姓名不符（信箱表為：${namedMismatch.map(r => r.name).join('／')}）`;
+        conflicts.push(`${st.className} ${st.seatNo}號 ${st.name}`);
+        return;
+      }
+      if (compatEmails.size > 1) {
+        st.emailConflict = '信箱表此班此座號有多筆衝突信箱';
+        conflicts.push(`${st.className} ${st.seatNo}號 ${st.name}`);
+        return;
+      }
+    }
+
+    // 3. 班級 + 姓名（該班內姓名唯一）
+    const cnKey = `${canonCls}|${st.name}`;
+    if (hasRealName && classStudentNameCount[cnKey] === 1 && byClassName.has(cnKey)) {
+      const set = byClassName.get(cnKey);
+      if (set.size === 1) {
+        st.email = Array.from(set)[0];
+        matched++;
+        records.forEach(r => { if (r.canonClass === canonCls && r.name === st.name) usedRecords.add(r); });
+        return;
+      }
+    }
+
+    // 4. 純姓名（信箱表無班級欄，且此姓名在成績名單與信箱表皆唯一；N2-4：若雙方都有座號但不同則標記衝突）
+    if (hasRealName && studentNameCount[st.name] === 1 && byNameOnly.has(st.name)) {
+      const recs = byNameOnly.get(st.name);
+      const seatConflict = recs.some(r => r.seatNo !== null && r.seatNo !== undefined && st.seatNo && r.seatNo !== st.seatNo);
+      if (seatConflict) {
+        st.emailConflict = `信箱表無班級欄且座號不符（信箱表座號：${recs.map(r => r.seatNo).filter(Boolean).join('／')}），請手動確認`;
+        conflicts.push(`${st.className} ${st.seatNo}號 ${st.name}`);
+        return;
+      }
+      const emailSet = new Set(recs.map(r => r.email));
+      if (emailSet.size === 1) {
+        st.email = Array.from(emailSet)[0];
+        matched++;
+        recs.forEach(r => usedRecords.add(r));
+        return;
+      }
+    }
+
+    unmatched.push(`${st.className} ${st.seatNo}號 ${st.name}`);
+  });
+
+  const unusedCount = records.filter(r => !usedRecords.has(r)).length;
+  return { matched, conflicts, unmatched, unusedCount };
+}
+
+function applyEmailMapRecordsToCurrentClasses(records, mapWarnings = []) {
+  const allStudents = [];
+  state.classes.forEach(c => allStudents.push(...c.students));
+  const res = matchStudentsWithRecords(records, allStudents, true, { fromMemory: false });
+
+  refreshAfterDataChange();
+
+  const lines = [
+    `已讀取信箱對照表（共 ${records.length} 筆）：`,
+    `✅ 成功配對：${res.matched} 位學生`
+  ];
+  if (mapWarnings.length > 0) {
+    lines.push(`⚠️ 略過不安全分頁：${mapWarnings.join('；')}`);
+  }
+  if (res.conflicts.length > 0) {
+    lines.push(`⚠️ 姓名不符／資料衝突（未自動填入）：${res.conflicts.length} 位（${res.conflicts.slice(0, 5).join('、')}${res.conflicts.length > 5 ? '…' : ''}）`);
+  }
+  if (res.unmatched.length > 0) {
+    lines.push(`ℹ️ 尚未配對到的學生：${res.unmatched.length} 位（${res.unmatched.slice(0, 5).join('、')}${res.unmatched.length > 5 ? '…' : ''}）`);
+  }
+  if (res.unusedCount > 0) {
+    lines.push(`ℹ️ 信箱表中未使用到的資料：${res.unusedCount} 筆`);
+  }
+  alert(lines.join('\n'));
+}
+
+async function handleEmailMapFile(file) {
+  let wb;
+  try {
+    wb = await readWorkbookFromFile(file);
+  } catch (err) {
+    alert(`信箱表「${file.name}」無法讀取（可能已加密或損毀）：${err.message}`);
+    return;
+  }
+
+  const kw = getColumnKeywords();
+  const records = [];
+  const mapWarnings = [];
+  let looksLikeScoreSheet = false;
+  wb.SheetNames.forEach(sn => {
+    const ws = wb.Sheets[sn];
+    let rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
+    rows = expandSheetMerges(ws, rows, kw);
+    if (hasScoreHeaderInRows(rows, kw)) looksLikeScoreSheet = true;
+    records.push(...parseEmailMapRows(rows, kw, mapWarnings, sn));
+  });
+
+  if (records.length === 0) {
+    // 智慧防呆：若老師誤點步驟 2「匯入信箱對照表」但選的是「成績表」（不含 Email 欄），直接詢問是否改由步驟 1 匯入！
+    if (mapWarnings.length === 0 && looksLikeScoreSheet) {
+      const okRoute = confirm(
+        `您剛才點的是「步驟 2：匯入信箱對照表」，但檔案「${file.name}」看起來是「成績表」（不含 Email 欄位）！\n\n` +
+        `是否改由「步驟 1」為您重新匯入這份成績表？`
+      );
+      if (okRoute) {
+        await handleScoreFiles([file]);
+      }
+      return;
+    }
+    const warnMsg = mapWarnings.length > 0
+      ? mapWarnings.join('\n')
+      : '未在檔案中偵測到有效的信箱對照表（標題列需同時包含「Email／信箱」以及「座號／姓名／學號」其一）。';
+    alert(warnMsg);
+    return;
+  }
+
+  applyEmailMapRecordsToCurrentClasses(records, mapWarnings);
+}
+
+function saveEmailsToLocal() {
+  if (state.classes.length === 0) return alert('請先匯入成績並配對信箱。');
+  const okPrivate = confirm(
+    '這是您個人專用的電腦嗎？\n\n' +
+    '「記憶信箱」會將班級、座號、姓名與 Email 儲存在這台電腦的瀏覽器本機空間。\n' +
+    '若您正在使用教室或辦公室共用電腦，建議不要記憶，以免下一位使用者看到學生或家長信箱。\n\n' +
+    '確認要記憶於此瀏覽器嗎？'
+  );
+  if (!okPrivate) return;
+
+  const byKey = new Map();
+  state.emailMemoryRecords.forEach(r => {
+    if (r.canonClass && r.name) {
+      byKey.set(`${r.canonClass}|${r.seatNo || ''}|${r.name}`, r);
+    }
+  });
+  let addedOrUpdated = 0;
+  state.classes.forEach(cls => {
+    cls.students.forEach(st => {
+      if (st.email && st.name) {
+        const rec = {
+          canonClass: canonicalClassName(cls.className),
+          className: cls.className,
+          seatNo: st.seatNo,
+          name: st.name,
+          email: st.email
+        };
+        byKey.set(`${rec.canonClass}|${rec.seatNo}|${rec.name}`, rec);
+        addedOrUpdated++;
+      }
+    });
+  });
+
+  state.emailMemoryRecords = Array.from(byKey.values());
+  state.emailMemorySavedAt = new Date().toISOString();
+  const saved = safeStorage.set(STORAGE_KEYS.EMAILS_V2, JSON.stringify({
+    savedAt: state.emailMemorySavedAt,
+    records: state.emailMemoryRecords
+  }));
+  updateEmailMemoryBadge();
+  if (!saved) {
+    alert('此瀏覽器目前禁止寫入本機儲存空間，無法記憶信箱（但您仍可正常寄信）。');
+  } else {
+    alert(`已將 ${addedOrUpdated} 筆學生信箱（含班級、座號、姓名核對資訊）記憶於本機瀏覽器！\n下次段考匯入時會核對姓名相符才自動帶入。`);
+  }
+}
+
+function loadLocalEmails() {
+  const rawV2 = safeStorage.get(STORAGE_KEYS.EMAILS_V2);
+  if (rawV2) {
+    try {
+      const parsed = JSON.parse(rawV2);
+      if (parsed && Array.isArray(parsed.records)) {
+        state.emailMemoryRecords = parsed.records;
+        state.emailMemorySavedAt = parsed.savedAt || null;
+        return;
+      }
+    } catch (e) {}
+  }
+
+  // 安全遷移舊版 v1：只沿用包含姓名的「班級__姓名」鍵，不再使用只看座號的舊鍵
+  const rawV1 = safeStorage.get(STORAGE_KEYS.EMAILS_V1);
+  if (rawV1) {
+    try {
+      const oldMap = JSON.parse(rawV1) || {};
+      const migrated = [];
+      Object.keys(oldMap).forEach(k => {
+        if (k.includes('__') && !k.startsWith('__')) {
+          const [cls, name] = k.split('__');
+          if (cls && name && oldMap[k]) {
+            migrated.push({
+              canonClass: canonicalClassName(cls),
+              className: cls,
+              seatNo: null,
+              name: name,
+              email: oldMap[k]
+            });
+          }
+        }
+      });
+      state.emailMemoryRecords = migrated;
+    } catch (e) {
+      state.emailMemoryRecords = [];
+    }
+  }
+}
+
+function updateEmailMemoryBadge() {
+  const el = document.getElementById('emailMemoryInfo');
+  if (!el) return;
+  const count = state.emailMemoryRecords.length;
+  if (count === 0) {
+    el.textContent = '本機未記憶信箱';
+    return;
+  }
+  let dateStr = '';
+  let staleWarn = '';
+  if (state.emailMemorySavedAt) {
+    const dt = new Date(state.emailMemorySavedAt);
+    if (!isNaN(dt.getTime())) {
+      dateStr = `（${formatLocalDate(dt)} 存）`;
+      const days = (Date.now() - dt.getTime()) / (1000 * 60 * 60 * 24);
+      if (days > 150) staleWarn = ' ⚠️ 已逾一學期，換屆建議清除';
+    }
+  }
+  el.innerHTML = `已記憶 <strong>${count}</strong> 筆${escapeHtml(dateStr)}<span style="color:var(--warning);">${escapeHtml(staleWarn)}</span>`;
+}
+
+function clearLocalEmails() {
+  if (!confirm('確定要清除本機瀏覽器記憶的所有學生信箱嗎？')) return;
+  safeStorage.remove(STORAGE_KEYS.EMAILS_V2);
+  safeStorage.remove(STORAGE_KEYS.EMAILS_V1);
+  state.emailMemoryRecords = [];
+  state.emailMemorySavedAt = null;
+  updateEmailMemoryBadge();
+  alert('已清除本機信箱記憶。');
+}
+
+function downloadEmailTemplateCsv() {
+  const students = getSelectedStudents();
+  if (students.length === 0) {
+    alert('請先於步驟 1 匯入成績並勾選至少一個班級。');
+    return;
+  }
+  const lines = ['班級,座號,姓名,Email'];
+  students.forEach(st => {
+    lines.push([csvCell(st.className), st.seatNo, csvCell(st.name), csvCell(st.email)].join(','));
+  });
+  downloadCsvFile('學生信箱名單範本.csv', lines.join('\r\n'));
+}
+
+/* ==================== 批次貼上 Modal（含行數防呆與兩欄座號配對） ==================== */
+function formatClassOptionLabel(cls) {
+  const dupExists = state.classes.filter(c => c.className === cls.className).length > 1;
+  const srcParts = [];
+  if (dupExists && cls.fileName) srcParts.push(cls.fileName);
+  if (cls.sheetName && cls.sheetName !== cls.className) srcParts.push(cls.sheetName);
+  else if (dupExists && cls.sheetName) srcParts.push(cls.sheetName);
+  const srcTag = srcParts.length > 0 ? ` [${srcParts.join(' / ')}]` : '';
+  return `${cls.className}${srcTag}（${cls.students.length}人）`;
+}
+
+function openPasteEmailModal() {
+  if (state.classes.length === 0) return alert('請先匯入成績 Excel。');
+  const sel = document.getElementById('pasteTargetClass');
+  sel.innerHTML = state.classes.map((c, idx) => `<option value="${idx}">${escapeHtml(formatClassOptionLabel(c))}</option>`).join('');
+  document.getElementById('pasteEmailTextarea').value = '';
+  document.getElementById('pasteAppendMode').checked = false;
+  document.getElementById('pasteModal').style.display = 'flex';
+  updatePastePreview();
+}
+
+function normalizeFullwidthDigits(s) {
+  return String(s || '').replace(/[０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0));
+}
+
+function computePastePlan() {
+  const idx = Number(document.getElementById('pasteTargetClass').value);
+  const cls = state.classes[idx];
+  if (!cls) return { ok: false, error: '找不到目標班級', items: [] };
+
+  const rawText = document.getElementById('pasteEmailTextarea').value;
+  const rawLines = rawText.split(/\r?\n/);
+  while (rawLines.length > 0 && rawLines[rawLines.length - 1].trim() === '') rawLines.pop();
+  if (rawLines.length === 0) return { ok: false, error: '請先於上方貼入 Email 清單。', items: [] };
+
+  const appendMode = document.getElementById('pasteAppendMode').checked;
+
+  // N1-1：同時支援全形數字、Tab／逗號／空白／句點分隔之「座號＋Email」與「座號＋姓名＋Email」
+  const twoColMatches = rawLines.map(ln => {
+    const normLn = normalizeFullwidthDigits(ln);
+    // 優先：座號 + Tab/逗號 + 後續（允許空白 Email 格）
+    const mDelim = normLn.match(/^\s*(\d+)\s*號?[\t,，]\s*(.*)$/);
+    if (mDelim) return { seat: Number(mDelim[1]), rest: mDelim[2], byTab: normLn.includes('\t') };
+    // 次之：「1 a@x.com」、「1. a@x.com」、「1.a@x.com」或「1號 a@x.com」（同行確實含 @）
+    const mSpace = normLn.match(/^\s*(\d+)\s*(?:號|[.、])?\s+(.+@.+)$/);
+    if (mSpace) return { seat: Number(mSpace[1]), rest: mSpace[2], byTab: false };
+    const mDotNoSpace = normLn.match(/^\s*(\d+)\.([A-Za-z0-9._%+-]+@.+)$/);
+    if (mDotNoSpace) return { seat: Number(mDotNoSpace[1]), rest: mDotNoSpace[2], byTab: false };
+    return null;
+  });
+  const hasAnyTwoCol = twoColMatches.some(Boolean);
+
+  if (hasAnyTwoCol) {
+    // R0-2 硬防護：若目標班級存在重複座號，禁止使用兩欄座號貼上，杜絕錯填至別班學生
+    const seatCounts = new Map();
+    cls.students.forEach(st => seatCounts.set(st.seatNo, (seatCounts.get(st.seatNo) || 0) + 1));
+    const dupSeats = Array.from(seatCounts.entries()).filter(([, cnt]) => cnt > 1).map(([s]) => s);
+    if (dupSeats.length > 0) {
+      return {
+        ok: false,
+        mode: 'twoCol',
+        items: [],
+        error: `「${cls.className}」存在重複座號（${dupSeats.join('、')} 號），為避免信箱填錯學生已禁止使用「座號＋Email」兩欄貼上！請先於步驟 1 確認分班是否正確。`
+      };
+    }
+
+    const bySeat = new Map();
+    cls.students.forEach(st => bySeat.set(st.seatNo, st));
+    const missingSeats = [];
+    const ignoredLines = [];
+    const mergedBySeat = new Map();
+
+    for (let lineIdx = 0; lineIdx < rawLines.length; lineIdx++) {
+      const ln = rawLines[lineIdx];
+      const trimmed = ln.trim();
+      if (!trimmed) continue;
+      const m = twoColMatches[lineIdx];
+      if (!m) {
+        if (!(lineIdx === 0 && /座號|email|信箱|姓名/i.test(trimmed))) {
+          ignoredLines.push(`第 ${lineIdx + 1} 行`);
+        }
+        continue;
+      }
+      const seat = m.seat;
+      const restRaw = m.rest.trim();
+      if (!restRaw) continue;
+
+      // N1-1：拆出座號之後的欄位，檢查是否有重複數字欄（例如「序號＋座號＋姓名＋Email」或「班級(1)＋座號＋Email」）以及核對姓名
+      const restCols = m.byTab
+        ? restRaw.split('\t').map(s => s.trim()).filter(Boolean)
+        : restRaw.split(/[\t,，]+/).map(s => s.trim()).filter(Boolean);
+
+      const nonEmailCols = [];
+      const emailColsFound = [];
+      restCols.forEach(col => {
+        const validInCol = parseEmailList(col);
+        if (validInCol.length > 0) {
+          // 檢查該欄除了有效信箱之外是否混入非信箱文字（例如空白分隔的「姓名 a@x.com」）
+          const leftover = splitRawEmailTokens(col).filter(tok => !isValidEmail(normalizeEmailToken(tok)));
+          if (leftover.length > 0) nonEmailCols.push(leftover.join(' '));
+          emailColsFound.push(...validInCol);
+        } else {
+          nonEmailCols.push(col);
+        }
+      });
+
+      // 偵測「序號＋座號＋...」或「班級＋座號＋...」（第 2 欄也是純數字，極可能把序號或班級當成座號！）
+      if (nonEmailCols.length > 0 && /^\d+號?$/.test(normalizeFullwidthDigits(nonEmailCols[0]))) {
+        return {
+          ok: false,
+          mode: 'twoCol',
+          items: [],
+          error: `第 ${lineIdx + 1} 行偵測到多欄連續數字（疑似「序號＋座號」或「班級＋座號」），為避免把序號／班級當成座號造成整班寄錯人已阻擋！請只複製「座號＋Email」或「座號＋姓名＋Email」。`
+        };
+      }
+
+      if (emailColsFound.length === 0) {
+        ignoredLines.push(`第 ${lineIdx + 1} 行（座號 ${seat} 無有效信箱）`);
+        continue;
+      }
+      const st = bySeat.get(seat);
+      if (!st) {
+        missingSeats.push(seat);
+        continue;
+      }
+
+      // N1-1：若座號與 Email 之間夾有姓名（或文字），必須與該座號學生姓名相符，否則阻擋！
+      if (nonEmailCols.length > 0) {
+        const pastedLabel = nonEmailCols.join(' ').trim();
+        const stHasName = st.hasRealName !== undefined ? st.hasRealName : Boolean(st.name && st.name !== `${st.seatNo}號`);
+        if (nonEmailCols.length > 1 || !stHasName || pastedLabel !== st.name) {
+          return {
+            ok: false,
+            mode: 'twoCol',
+            items: [],
+            error: `第 ${lineIdx + 1} 行座號 ${seat} 附帶的文字「${pastedLabel}」與本班學生「${st.name}」不符！為避免貼入去年或別班名單已阻擋套用。`
+          };
+        }
+      }
+
+      const prevList = mergedBySeat.get(seat) || [];
+      mergedBySeat.set(seat, [...prevList, ...emailColsFound]);
+    }
+
+    const items = [];
+    mergedBySeat.forEach((emailList, seat) => {
+      const st = bySeat.get(seat);
+      const joinedNew = mergeEmailStrings(...emailList);
+      const nextEmail = appendMode ? mergeEmailStrings(st.email, joinedNew) : joinedNew;
+      items.push({ student: st, nextEmail });
+    });
+
+    const warns = [];
+    if (missingSeats.length > 0) warns.push(`以下座號不在本班名單中已略過：${Array.from(new Set(missingSeats)).join('、')} 號`);
+    if (ignoredLines.length > 0) warns.push(`略過無效／未配對列：${ignoredLines.slice(0, 5).join('、')}${ignoredLines.length > 5 ? '…' : ''}`);
+
+    return {
+      ok: items.length > 0,
+      mode: 'twoCol',
+      items,
+      warn: warns.join('；'),
+      error: items.length === 0 ? '未能依座號配對到任何有效 Email（請確認格式為「座號 + Tab/逗號 + Email」）。' : ''
+    };
+  }
+
+  // 單欄模式：先檢查是否混入姓名／其他文字（例如「姓名＋Tab＋Email」），嚴禁忽略姓名硬依順序填入！（N1-1）
+  for (let i = 0; i < rawLines.length; i++) {
+    const lineVal = rawLines[i].trim();
+    if (!lineVal) continue;
+    const rawTokens = splitRawEmailTokens(lineVal);
+    const validInLine = parseEmailList(lineVal);
+    if (validInLine.length === 0) {
+      const headerHint = i === 0 ? '（看起來像是欄位標題列，請勿連同標題一起複製！）' : '';
+      return {
+        ok: false,
+        mode: 'oneCol',
+        items: [],
+        error: `第 ${i + 1} 行「${lineVal}」不含任何有效 Email${headerHint}。為避免整班順序錯位，已阻擋套用！`
+      };
+    }
+    const invalidTokens = rawTokens.filter(tok => !isValidEmail(normalizeEmailToken(tok)));
+    if (invalidTokens.length > 0) {
+      return {
+        ok: false,
+        mode: 'oneCol',
+        items: [],
+        error: `第 ${i + 1} 行除了 Email 外還包含其他文字（「${invalidTokens.join(' ')}」，疑似姓名或備註）。單欄模式不比對姓名，為避免亂序名單造成寄錯人已阻擋！請只貼純 Email 欄，或改用「匯入信箱對照表」／「座號＋Email」兩欄貼上。`
+      };
+    }
+  }
+
+  if (rawLines.length !== cls.students.length) {
+    return {
+      ok: false,
+      mode: 'oneCol',
+      items: [],
+      error: `行數不符！您貼了 ${rawLines.length} 行，但「${cls.className}」名單共有 ${cls.students.length} 位學生（含缺考）。為防止全班錯位寄給別人，請確認行數完全一致，或改從 Excel 同時複製「座號＋Email」兩欄貼上！`
+    };
+  }
+
+  const items = [];
+  cls.students.forEach((st, i) => {
+    const lineVal = rawLines[i].trim();
+    if (!lineVal) return;
+    const cleanNew = mergeEmailStrings(...parseEmailList(lineVal));
+    const nextEmail = appendMode ? mergeEmailStrings(st.email, cleanNew) : cleanNew;
+    items.push({ student: st, nextEmail });
+  });
+
+  return { ok: items.length > 0, mode: 'oneCol', items, warn: '', error: items.length === 0 ? '貼入內容皆為空白。' : '' };
+}
+
+function updatePastePreview() {
+  const statusEl = document.getElementById('pastePreviewStatus');
+  const areaEl = document.getElementById('pastePreviewArea');
+  const btn = document.getElementById('btnApplyPaste');
+  const plan = computePastePlan();
+
+  if (!plan.ok) {
+    statusEl.innerHTML = `<span style="color:var(--danger); font-weight:600;">⚠️ ${escapeHtml(plan.error)}</span>`;
+    areaEl.style.display = 'none';
+    areaEl.innerHTML = '';
+    btn.disabled = true;
+    return;
+  }
+
+  const modeLabel = plan.mode === 'twoCol' ? '已自動辨識為「座號＋Email 兩欄精準配對」' : '單欄順序配對（行數完全吻合）';
+  statusEl.innerHTML = `<span style="color:var(--success); font-weight:600;">✅ ${modeLabel}，預計更新 ${plan.items.length} 位學生，請核對下方對照表：</span>` +
+    (plan.warn ? `<div style="color:var(--warning);">${escapeHtml(plan.warn)}</div>` : '');
+
+  areaEl.style.display = 'block';
+  areaEl.innerHTML = `
+    <table>
+      <thead><tr><th>座號</th><th>姓名</th><th>即將填入的 Email</th></tr></thead>
+      <tbody>
+        ${plan.items.map(it => `<tr><td>${it.student.seatNo}</td><td>${escapeHtml(it.student.name)}</td><td>${escapeHtml(it.nextEmail)}</td></tr>`).join('')}
+      </tbody>
+    </table>
+  `;
+  btn.disabled = false;
+}
+
+function applyPastedEmails() {
+  const plan = computePastePlan();
+  if (!plan.ok) return alert(plan.error);
+  plan.items.forEach(it => {
+    it.student.email = it.nextEmail;
+    it.student.emailConflict = '';
+    markLogNeedsResendIfEmailChanged(it.student);
+  });
+  closeModal('pasteModal');
+  refreshAfterDataChange();
+  alert(`已安全更新 ${plan.items.length} 位學生的 Email！`);
+}
+
+/* ==================== 依規則產生 Email Modal ==================== */
+function openDomainGenModal() {
+  if (state.classes.length === 0) return alert('請先匯入成績 Excel。');
+  const sel = document.getElementById('domainTargetClass');
+  sel.innerHTML = `<option value="ALL">全部已勾選班級</option>` +
+    state.classes.map((c, idx) => `<option value="${idx}">${escapeHtml(formatClassOptionLabel(c))}</option>`).join('');
+
+  // V1-2：只載入學校網域，每次開啟皆清空「開頭代號」，避免換年級或換學年誤沿用舊代號寄錯人
+  document.getElementById('domainPrefix').value = '';
+  try {
+    const saved = JSON.parse(safeStorage.get(STORAGE_KEYS.DOMAIN_GEN) || '{}');
+    if (saved.suffix && !document.getElementById('domainSuffix').value) {
+      document.getElementById('domainSuffix').value = saved.suffix;
+    }
+  } catch (e) {}
+
+  document.getElementById('domainModal').style.display = 'flex';
+  toggleDomainModeHint();
+}
+
+function toggleDomainModeHint() {
+  const mode = document.getElementById('domainMode').value;
+  document.getElementById('patternPrefixGroup').style.display = mode === 'pattern' ? 'block' : 'none';
+  updateDomainPreview();
+}
+
+function extractGradeAndClassNo(className) {
+  const c = canonicalClassName(className);
+  // R0-1：只接受明確年級＋班號格式，其餘（如三年忠班、資優班）一律略過不猜測
+  let m = c.match(/(\d+)年(\d{1,2})班?$/);
+  if (m) return { grade: m[1], classNo: m[2] };
+  m = c.match(/^(\d{1,2})-(\d{1,2})$/);
+  if (m) return { grade: m[1], classNo: m[2] };
+  m = c.match(/(?:^|\D)(\d)(\d{2})班?$/);
+  if (m) return { grade: m[1], classNo: String(Number(m[2])) };
+  return { grade: '', classNo: '' };
+}
+
+function buildDomainGenerationPlan() {
+  const targetVal = document.getElementById('domainTargetClass').value;
+  const mode = document.getElementById('domainMode').value;
+  const prefix = document.getElementById('domainPrefix').value.trim();
+  const suffix = document.getElementById('domainSuffix').value.trim();
+  const overwrite = document.getElementById('domainOverwrite').checked;
+
+  const targetClasses = targetVal === 'ALL'
+    ? state.classes.filter(c => c.selected)
+    : [state.classes[Number(targetVal)]].filter(Boolean);
+
+  if (!suffix || !/^@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(suffix)) {
+    return { ok: false, error: '請輸入正確的學校 Email 網域（須以 @ 開頭，例如 @gm.school.edu.tw）。', updates: [], samples: [], warnings: [] };
+  }
+  if (mode === 'pattern' && !prefix) {
+    return { ok: false, error: '請輸入這個年級的開頭代號（例如入學年度 51，不同年級或新學年請務必確認後手動輸入）。', updates: [], samples: [], warnings: [] };
+  }
+
+  const warnings = [];
+  const skippedClasses = [];
+  const gradeSet = new Set();
+  const updates = [];
+  const samples = [];
+  const generatedEmailMap = new Map();
+
+  targetClasses.forEach(cls => {
+    const parsed = extractGradeAndClassNo(cls.className);
+    if (parsed.grade) gradeSet.add(parsed.grade);
+
+    if (mode === 'pattern' && !parsed.classNo) {
+      skippedClasses.push(cls.className);
+      return;
+    }
+
+    const classCode = parsed.classNo ? String(parsed.classNo).slice(-2).padStart(2, '0') : '';
+    let firstSample = null;
+
+    cls.students.forEach(st => {
+      if (st.email && !overwrite) return;
+      let localPart = '';
+      if (mode === 'studentId') {
+        localPart = st.studentId;
+      } else {
+        localPart = `${prefix}${classCode}${String(st.seatNo).padStart(2, '0')}`;
+      }
+      if (!localPart) return;
+      const email = `${localPart}${suffix}`;
+      updates.push({ student: st, email });
+      if (!firstSample) firstSample = `${cls.className} ${st.seatNo}號 ${st.name} → ${email}`;
+      const low = email.toLowerCase();
+      if (!generatedEmailMap.has(low)) generatedEmailMap.set(low, []);
+      generatedEmailMap.get(low).push(`${cls.className} ${st.seatNo}號 ${st.name}`);
+    });
+
+    if (firstSample) samples.push(firstSample);
+  });
+
+  const isCrossGrade = mode === 'pattern' && gradeSet.size > 1;
+  if (isCrossGrade) {
+    warnings.push(`偵測到所選班級橫跨多個年級（${Array.from(gradeSet).join('、')} 年級），共用同一個開頭代號「${prefix || '(空)'}」會把其他年級的成績寄給錯的年級（例如 802 變成 702）！已停用套用，請於上方「套用對象」改選單一班級逐班產生。`);
+  }
+  if (skippedClasses.length > 0) {
+    warnings.push(`以下班級名稱無法辨識班號，已安全略過（不會填 00）：${skippedClasses.join('、')}`);
+  }
+
+  const duplicates = [];
+  generatedEmailMap.forEach((who, addr) => {
+    if (who.length > 1) duplicates.push(`${addr}（${who.join(' / ')}）`);
+  });
+  if (duplicates.length > 0) {
+    warnings.push(`偵測到 ${duplicates.length} 組重複信箱！例如：${duplicates.slice(0, 2).join('；')}`);
+  }
+
+  return { ok: true, updates, samples, warnings, isCrossGrade, hasDuplicate: duplicates.length > 0, prefix, suffix, mode };
+}
+
+function updateDomainPreview() {
+  const area = document.getElementById('domainPreviewArea');
+  const btn = document.getElementById('btnApplyDomain');
+  if (!area || !btn) return;
+  const plan = buildDomainGenerationPlan();
+  if (!plan.ok) {
+    area.innerHTML = `<span style="color:var(--danger);">${escapeHtml(plan.error)}</span>`;
+    btn.disabled = true;
+    return;
+  }
+  let html = '';
+  if (plan.warnings.length > 0) {
+    html += `<div class="warn-banner" style="margin-bottom:8px; padding:8px 10px;">${plan.warnings.map(w => `<div>⚠️ ${escapeHtml(w)}</div>`).join('')}</div>`;
+  }
+  if (plan.samples.length > 0) {
+    html += `<div style="background:#f8f9fa; border:1px solid #e0e3e7; border-radius:6px; padding:8px 10px;"><strong>預覽各班第一位（預計產生 ${plan.updates.length} 筆）：</strong><br>${plan.samples.map(escapeHtml).join('<br>')}</div>`;
+  } else {
+    html += `<span class="muted">目前沒有可產生的對象（可能學生皆已有 Email，或成績表無「學號」欄）。</span>`;
+  }
+  area.innerHTML = html;
+  btn.disabled = plan.updates.length === 0 || plan.hasDuplicate || plan.isCrossGrade;
+}
+
+function applyDomainEmails() {
+  const plan = buildDomainGenerationPlan();
+  if (!plan.ok) return alert(plan.error);
+  if (plan.isCrossGrade) return alert('所選班級橫跨多個年級，共用開頭代號會寄給錯的年級！請於上方「套用對象」逐班或逐年級分別產生。');
+  if (plan.hasDuplicate) return alert('偵測到會產生重複信箱，已阻止套用！請改選單一班級／年級或確認學號規則。');
+
+  // V1-2：只記憶學校網域，不儲存開頭代號，套用後立即清空代號欄
+  safeStorage.set(STORAGE_KEYS.DOMAIN_GEN, JSON.stringify({ suffix: plan.suffix }));
+  document.getElementById('domainPrefix').value = '';
+
+  plan.updates.forEach(u => {
+    u.student.email = u.email;
+    u.student.emailConflict = '';
+    markLogNeedsResendIfEmailChanged(u.student);
+  });
+
+  closeModal('domainModal');
+  refreshAfterDataChange();
+  alert(`已產生 ${plan.updates.length} 筆 Email！${plan.mode === 'studentId' && plan.updates.length === 0 ? '（提示：原成績表中未偵測到「學號」欄，請改用開頭代號規則或匯入信箱表）' : ''}`);
+}
+
+function closeModal(id) {
+  document.getElementById(id).style.display = 'none';
+}
+
+/* ==================== UI 更新與渲染 ==================== */
+function refreshAfterDataChange() {
+  renderClassChips();
+  renderPrimaryScoreSelector();
+  renderExtraScoreBar();
+  renderParseWarnings();
+  updateFilterDropdowns();
+  renderStudentTable();
+  renderPreview();
+  updateMaxScoreWarning();
+  updateAttachmentSizeWarning();
+  updateSendButtons();
+}
+
+function renderParseWarnings() {
+  const box = document.getElementById('parseWarningsBox');
+  if (!box) return;
+  if (!state.parseWarnings || state.parseWarnings.length === 0) {
+    box.style.display = 'none';
+    box.innerHTML = '';
+    return;
+  }
+  box.style.display = 'block';
+  box.innerHTML = `<strong>匯入提醒：</strong><ul style="margin:4px 0 0; padding-left:18px;">${state.parseWarnings.map(w => `<li>${escapeHtml(w)}</li>`).join('')}</ul>`;
+}
+
+function renderPrimaryScoreSelector() {
+  const row = document.getElementById('primaryScoreRow');
+  const sel = document.getElementById('primaryScoreColSelect');
+  if (!row || !sel) return;
+  if (!state.allScoreColumns || state.allScoreColumns.length <= 1) {
+    row.style.display = 'none';
+    return;
+  }
+  row.style.display = 'block';
+  sel.innerHTML = state.allScoreColumns.map(lbl =>
+    `<option value="${escapeHtml(lbl)}" ${lbl === state.primaryScoreCol ? 'selected' : ''}>${escapeHtml(lbl)}</option>`
+  ).join('');
+}
+
+function renderExtraScoreBar() {
+  const bar = document.getElementById('extraScoreBar');
+  const box = document.getElementById('extraScoreCheckboxes');
+  if (!bar || !box) return;
+  if (!state.detectedExtraScoreLabels || state.detectedExtraScoreLabels.length === 0) {
+    bar.style.display = 'none';
+    box.innerHTML = '';
+    return;
+  }
+  bar.style.display = 'block';
+  box.innerHTML = state.detectedExtraScoreLabels.map((lbl, idx) => {
+    const meta = state.extraScoreMeta[lbl];
+    const tag = meta && meta.isRank ? ' <span class="muted">(名次，請確認校規)</span>' : '';
+    return `
+      <label style="display:inline-flex; align-items:center; gap:4px; cursor:pointer;">
+        <input type="checkbox" data-extra-idx="${idx}" ${state.enabledExtraScores[lbl] ? 'checked' : ''}>
+        <span>${escapeHtml(lbl)}${tag}</span>
+      </label>
+    `;
+  }).join('');
+}
+
+function toggleExtraScoreLabel(label, checked) {
+  state.enabledExtraScores[label] = checked;
+  state.testedConfigSig = null;
+  renderStudentTable();
+  renderPreview();
+}
+
+function getEnabledExtraScores(st) {
+  return (st.extraScores || []).filter(es => state.enabledExtraScores[es.label]);
+}
+
+function renderClassChips() {
+  const wrap = document.getElementById('parseSummary');
+  const chips = document.getElementById('classChips');
+  if (state.classes.length === 0) {
+    wrap.style.display = 'none';
+    return;
+  }
+  wrap.style.display = 'block';
+  const totalStudents = state.classes.reduce((acc, c) => acc + c.students.length, 0);
+  document.getElementById('parseSummaryText').textContent =
+    `共偵測到 ${state.classes.length} 個班級，合計 ${totalStudents} 位學生（點擊標籤可勾選／取消寄送）：`;
+
+  const showSheetMeta = state.classes.length > 1;
+  chips.innerHTML = state.classes.map((cls, idx) => {
+    const dupExists = state.classes.filter(c => c.className === cls.className).length > 1;
+    const tagParts = [];
+    if (cls.isHidden) tagParts.push('隱藏分頁');
+    if (dupExists && cls.fileName) tagParts.push(cls.fileName);
+    if (showSheetMeta && cls.sheetName && (cls.sheetName !== cls.className || dupExists)) tagParts.push(cls.sheetName);
+    const extraTag = tagParts.length > 0 ? ` [${tagParts.join(' / ')}]` : '';
+    const chipCls = `class-chip ${cls.selected ? 'active' : ''} ${cls.isHidden ? 'hidden-sheet' : ''}`;
+    return `
+      <label class="${chipCls}">
+        <input type="checkbox" data-cls-idx="${idx}" ${cls.selected ? 'checked' : ''}>
+        <span>${escapeHtml(cls.className)}</span>
+        <span class="muted">(${cls.students.length}人${escapeHtml(extraTag)})</span>
+      </label>
+    `;
+  }).join('');
+}
+
+function toggleClassSelected(idx, checked) {
+  if (state.classes[idx]) {
+    state.classes[idx].selected = checked;
+    refreshAfterDataChange();
+  }
+}
+
+function toggleAllClasses(selected) {
+  state.classes.forEach(c => {
+    if (!selected || !c.isHidden) c.selected = selected;
+  });
+  refreshAfterDataChange();
+}
+
+function onIncludeAbsentChange() {
+  renderStudentTable();
+  updateSendButtons();
+}
+
+function isIncludeAbsentEnabled() {
+  const el = document.getElementById('cfgIncludeAbsent');
+  return Boolean(el && el.checked);
+}
+
+function updateFilterDropdowns() {
+  const filterSel = document.getElementById('filterClassSelect');
+  const prevFilter = filterSel.value;
+  const selectedClasses = state.classes.filter(c => c.selected);
+
+  const uniqueNames = Array.from(new Set(selectedClasses.map(c => c.className)));
+  filterSel.innerHTML = `<option value="ALL">全部已勾選班級 (${selectedClasses.length}班)</option>` +
+    uniqueNames.map(name => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`).join('');
+  if ([...filterSel.options].some(o => o.value === prevFilter)) filterSel.value = prevFilter;
+
+  const previewSel = document.getElementById('previewStudentSelect');
+  const prevPreview = previewSel.value;
+  const allStudents = getSelectedStudents();
+  previewSel.innerHTML = allStudents.length === 0
+    ? '<option value="">（無學生資料）</option>'
+    : allStudents.map(st => {
+        const sLbl = st.isNumericScore ? `${st.scoreText}分` : st.scoreText;
+        return `<option value="${escapeHtml(st.key)}">${escapeHtml(st.className)} ${st.seatNo}號 ${escapeHtml(st.name)} (${escapeHtml(sLbl)})</option>`;
+      }).join('');
+  if ([...previewSel.options].some(o => o.value === prevPreview)) previewSel.value = prevPreview;
+}
+
+function getStudentRowPresentation(st) {
+  const log = state.sendLogs[st.key];
+  const includeAbsent = isIncludeAbsentEnabled();
+  const validList = parseEmailList(st.email);
+  const hasValidEmail = validList.length > 0;
+  const rawTokens = splitRawEmailTokens(st.email);
+  const hasPartialInvalid = rawTokens.length > validList.length && validList.length > 0;
+  const isSkippedAbsent = !st.isNumericScore && !includeAbsent;
+
+  let trClass = '';
+  if (log) {
+    if (log.uncertain || log.sending) trClass = 'sent-uncertain';
+    else trClass = log.ok ? 'sent-ok' : 'sent-fail';
+  } else if (isSkippedAbsent) {
+    trClass = 'absent-row';
+  } else if (!hasValidEmail) {
+    trClass = 'missing-email';
+  }
+
+  let statusHtml = '';
+  if (log) {
+    const pillCls = log.sending || log.uncertain ? 'pill-warn' : (log.ok ? 'pill-ok' : 'pill-err');
+    statusHtml = `<span class="status-pill ${pillCls}">${escapeHtml(log.status)}</span>`;
+    if (log.uncertain && !state.isSending) {
+      statusHtml += ` <button class="btn btn-sm" style="padding:1px 6px; font-size:11px;" data-resolve-key="${escapeHtml(st.key)}" data-resolve-action="sent" title="在 Gmail 寄件備份確認已寄出">已寄出</button>` +
+        ` <button class="btn btn-sm" style="padding:1px 6px; font-size:11px;" data-resolve-key="${escapeHtml(st.key)}" data-resolve-action="retry" title="確認未寄出，列入待補寄">改待補寄</button>`;
+    }
+  } else if (isSkippedAbsent) {
+    statusHtml = '<span class="status-pill pill-muted">缺考（預設略過）</span>';
+  } else if (st.emailConflict) {
+    statusHtml = `<span class="status-pill pill-err" title="${escapeHtml(st.emailConflict)}">衝突待確認</span>`;
+  } else if (!hasValidEmail) {
+    statusHtml = '<span class="status-pill pill-err">缺 Email</span>';
+  } else if (hasPartialInvalid) {
+    statusHtml = `<span class="status-pill pill-warn">待寄 ${validList.length} 封（部分格式有誤）</span>`;
+  } else {
+    statusHtml = validList.length > 1
+      ? `<span class="status-pill pill-ok">待寄送 (${validList.length} 位收件人)</span>`
+      : '<span class="status-pill pill-warn">待寄送</span>';
+  }
+
+  return { trClass, statusHtml };
+}
+
+function updateEmailMatchStatsDisplay() {
+  const selectedStudents = getSelectedStudents();
+  const includeAbsent = isIncludeAbsentEnabled();
+  let validStudentCount = 0;
+  let totalRecipientEmails = 0;
+  let skippedAbsentCount = 0;
+  let missingCount = 0;
+
+  selectedStudents.forEach(s => {
+    if (!s.isNumericScore && !includeAbsent) {
+      skippedAbsentCount++;
+      return;
+    }
+    const list = parseEmailList(s.email);
+    if (list.length > 0) {
+      validStudentCount++;
+      totalRecipientEmails += list.length;
+    } else {
+      missingCount++;
+    }
+  });
+
+  document.getElementById('emailMatchStats').innerHTML =
+    selectedStudents.length === 0
+      ? '尚未勾選任何班級'
+      : `已選 <strong>${selectedStudents.length}</strong> 人｜<span style="color:var(--success)">可寄信：<strong>${validStudentCount}</strong> 人（共 <strong>${totalRecipientEmails}</strong> 封）</span>｜<span style="color:var(--danger)">缺／無效 Email：<strong>${missingCount}</strong></span>` +
+        (skippedAbsentCount > 0 ? `｜<span class="muted">缺考略過：${skippedAbsentCount}</span>` : '');
+}
+
+function renderStudentTable() {
+  const tbody = document.getElementById('studentTableBody');
+  const filterCls = document.getElementById('filterClassSelect').value;
+  const missingOnly = document.getElementById('filterMissingOnly').checked;
+  const selectedStudents = getSelectedStudents();
+
+  updateEmailMatchStatsDisplay();
+  updateUncertainActionBar();
+
+  const visible = selectedStudents.filter(st => {
+    if (filterCls !== 'ALL' && st.className !== filterCls) return false;
+    if (missingOnly && parseEmailList(st.email).length > 0) return false;
+    return true;
+  });
+
+  if (visible.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#777; padding:24px;">目前篩選條件下沒有資料</td></tr>';
+    return;
+  }
+
+  const maxRaw = String(document.getElementById('cfgMaxScore').value ?? '').trim();
+  const maxVal = maxRaw !== '' && Number.isFinite(Number(maxRaw)) && Number(maxRaw) > 0 ? Number(maxRaw) : null;
+
+  tbody.innerHTML = visible.map(st => {
+    const pres = getStudentRowPresentation(st);
+    const extraList = getEnabledExtraScores(st);
+    const extraHtml = extraList.length > 0
+      ? `<div class="muted">${extraList.map(es => `${escapeHtml(es.label)}:${escapeHtml(es.value)}`).join(' / ')}</div>`
+      : '';
+    const overMax = st.isNumericScore && maxVal !== null && st.score > maxVal;
+    const overMaxTitle = overMax
+      ? `主成績（${st.scoreText}）超過步驟 3 目前設定的滿分（${maxVal}），請至步驟 3 調整滿分或留空（否則正式寄送會自動阻擋）`
+      : '';
+    const scoreBadge = st.isNumericScore
+      ? (overMax
+          ? `<strong style="color:var(--danger); cursor:help; border-bottom:1px dotted var(--danger);" title="${escapeHtml(overMaxTitle)}">${escapeHtml(st.scoreText)} ⚠️</strong>`
+          : `<strong>${escapeHtml(st.scoreText)}</strong>`)
+      : `<span class="status-pill pill-muted">${escapeHtml(st.scoreText)}</span>`;
+    const conflictNote = st.emailConflict
+      ? `<div class="muted" style="color:var(--danger);">${escapeHtml(st.emailConflict)}</div>`
+      : '';
+
+    return `
+      <tr class="${pres.trClass}" data-row-key="${escapeHtml(st.key)}">
+        <td>${escapeHtml(st.className)}</td>
+        <td>${st.seatNo}</td>
+        <td><strong>${escapeHtml(st.name)}</strong></td>
+        <td>${scoreBadge}${extraHtml}</td>
+        <td>${st.blocks.length > 0 ? `${st.cardQuestionCount} 題` : '一般成績單'}</td>
+        <td>
+          <input type="text" class="student-email-input" data-student-key="${escapeHtml(st.key)}"
+                 value="${escapeHtml(st.email)}" placeholder="輸入 Email（多位請用逗號／分號／斜線分隔）"
+                 style="padding:4px 8px;">${conflictNote}
+        </td>
+        <td class="status-cell">${pres.statusHtml}</td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function markLogNeedsResendIfEmailChanged(st) {
+  const log = state.sendLogs[st.key];
+  if (!log) return;
+  // N2-1：若該生處於連線中斷「結果不明」，更新信箱時絕不清除不明標記，避免未核對 Gmail 就重複寄信
+  if (log.uncertain) {
+    log.status = '結果不明（信箱已變更，請先查 Gmail 寄件備份再標記）';
+    return;
+  }
+  const currentValid = parseEmailList(st.email);
+  const sentSet = new Set((log.sentEmails || []).map(x => x.toLowerCase()));
+  const unsent = currentValid.filter(addr => !sentSet.has(addr.toLowerCase()));
+  if (unsent.length > 0) {
+    log.ok = false;
+    log.status = sentSet.size > 0
+      ? `信箱已更新（待補寄 ${unsent.length} 封）`
+      : '信箱已更新（待補寄）';
+  }
+}
+
+// 編輯 Email 時僅局部更新該列，不重繪整張表，確保 Tab 鍵可順暢連續輸入
+function updateStudentEmailInPlace(key, value, inputEl) {
+  const email = value.trim();
+  let targetSt = null;
+  for (const cls of state.classes) {
+    const st = cls.students.find(s => s.key === key);
+    if (st) {
+      st.email = email;
+      st.emailConflict = '';
+      markLogNeedsResendIfEmailChanged(st);
+      targetSt = st;
+      break;
+    }
+  }
+  if (!targetSt) return;
+
+  const tr = inputEl && inputEl.closest ? inputEl.closest('tr') : null;
+  if (tr) {
+    const pres = getStudentRowPresentation(targetSt);
+    tr.className = pres.trClass;
+    const statusCell = tr.querySelector('.status-cell');
+    if (statusCell) statusCell.innerHTML = pres.statusHtml;
+  }
+  updateEmailMatchStatsDisplay();
+  updateUncertainActionBar();
+  updateAttachmentSizeWarning();
+  updateSendButtons();
+}
+
+function updateUncertainActionBar() {
+  const bar = document.getElementById('uncertainActionBar');
+  const txt = document.getElementById('uncertainActionText');
+  if (!bar || !txt) return;
+  const uncertainLogs = Object.values(state.sendLogs).filter(l => l && l.uncertain);
+  if (uncertainLogs.length === 0 || state.isSending) {
+    bar.style.display = 'none';
+    return;
+  }
+  bar.style.display = 'block';
+  txt.innerHTML = `⚠️ 有 <strong>${uncertainLogs.length}</strong> 位學生因連線中斷為「結果不明」。請先檢查 Gmail 寄件備份，再個別或整批標記為「已寄出」或「待補寄」：`;
+}
+
+function resolveUncertainStudent(key, action) {
+  const log = state.sendLogs[key];
+  if (!log || !log.uncertain) return;
+  let stRef = null;
+  for (const cls of state.classes) {
+    const found = cls.students.find(s => s.key === key);
+    if (found) { stRef = found; break; }
+  }
+  if (action === 'sent') {
+    // V2-1：僅將斷線當次嘗試寄送的 log.email 標為已寄出；若老師後來新增／修改了其他信箱，仍保留為待補寄不漏寄
+    const attemptedEmails = parseEmailList(log.email);
+    const mergedSent = Array.from(new Set([...(log.sentEmails || []), ...attemptedEmails]));
+    log.sentEmails = mergedSent;
+    log.uncertain = false;
+
+    const currentValid = stRef ? parseEmailList(stRef.email) : attemptedEmails;
+    const sentSet = new Set(mergedSent.map(x => x.toLowerCase()));
+    const remaining = currentValid.filter(addr => !sentSet.has(addr.toLowerCase()));
+    if (remaining.length > 0) {
+      log.ok = false;
+      log.status = `原信箱已確認寄出（新增信箱待補寄 ${remaining.length} 封）`;
+    } else {
+      log.ok = true;
+      log.status = '成功（教師確認已寄出）';
+    }
+  } else if (action === 'retry') {
+    if (log.sentEmails && log.sentEmails.length > 0) {
+      log.uncertain = false;
+      log.ok = false;
+      log.status = '待補寄（教師確認未寄完）';
+    } else {
+      delete state.sendLogs[key];
+    }
+  }
+  renderStudentTable();
+  updateSendButtons();
+}
+
+function resolveAllUncertain(action) {
+  const keys = Object.keys(state.sendLogs).filter(k => state.sendLogs[k] && state.sendLogs[k].uncertain);
+  if (keys.length === 0) return;
+  const label = action === 'sent' ? '標記為「已寄出」' : '改為「待補寄」';
+  if (!confirm(`確定要將全部 ${keys.length} 位「結果不明」的學生${label}嗎？`)) return;
+  keys.forEach(k => resolveUncertainStudent(k, action));
+}
+
+function getSelectedStudents() {
+  const list = [];
+  state.classes.forEach(cls => {
+    if (cls.selected) list.push(...cls.students);
+  });
+  return list;
+}
+
+/* ==================== 步驟 3：評語規則與即時預覽 ==================== */
+function sanitizeColor(c, fallback = '#1a73e8') {
+  return /^#[0-9a-fA-F]{3,6}$/.test(String(c || '')) ? c : fallback;
+}
+
+function loadPresetComments() {
+  try {
+    const raw = safeStorage.get(STORAGE_KEYS.PRESETS);
+    if (!raw) {
+      state.presetComments = DEFAULT_POSITIVE_COMMENTS.map(x => ({ ...x }));
+      return;
+    }
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed) && parsed.length > 0) {
+      state.presetComments = parsed
+        .filter(x => x && String(x.text || '').trim() !== '')
+        .map((x, idx) => ({
+          level: String(x.level || '').trim() || String(idx + 1).padStart(2, '0'),
+          text: String(x.text).trim()
+        }));
+      if (state.presetComments.length === 0) {
+        state.presetComments = DEFAULT_POSITIVE_COMMENTS.map(x => ({ ...x }));
+      }
+    }
+  } catch (e) {
+    state.presetComments = DEFAULT_POSITIVE_COMMENTS.map(x => ({ ...x }));
+  }
+}
+
+function buildPresetOptionsHtml(selectedText) {
+  return state.presetComments.map(item => {
+    const isSel = item.text === selectedText ? 'selected' : '';
+    const prefix = item.level ? `${item.level}｜` : '';
+    return `<option value="${escapeHtml(item.text)}" ${isSel}>${escapeHtml(prefix + item.text)}</option>`;
+  }).join('');
+}
+
+function openPresetEditorModal() {
+  state.editingPresets = state.presetComments.map(x => ({ ...x }));
+  renderPresetEditorRows();
+  document.getElementById('presetEditorModal').style.display = 'flex';
+}
+
+function renderPresetEditorRows() {
+  const container = document.getElementById('presetEditorList');
+  if (!container) return;
+  if (state.editingPresets.length === 0) {
+    container.innerHTML = '<div class="muted" style="text-align:center; padding:16px;">目前清單為空，請點擊「＋ 新增一則評語」或「恢復系統預設 12 則」。</div>';
+    return;
+  }
+  container.innerHTML = state.editingPresets.map((item, idx) => `
+    <div style="display:grid; grid-template-columns:120px 1fr 30px 30px 30px; gap:6px; align-items:center; margin-bottom:6px;">
+      <input type="text" value="${escapeHtml(item.level)}" placeholder="標籤（如 01 最佳）"
+             oninput="updatePresetEditorItem(${idx}, 'level', this.value)">
+      <input type="text" value="${escapeHtml(item.text)}" placeholder="輸入您的常用評語"
+             oninput="updatePresetEditorItem(${idx}, 'text', this.value)">
+      <button class="btn btn-sm" onclick="movePresetEditorItem(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} title="上移" style="padding:4px 6px; justify-content:center;">↑</button>
+      <button class="btn btn-sm" onclick="movePresetEditorItem(${idx}, 1)" ${idx === state.editingPresets.length - 1 ? 'disabled' : ''} title="下移" style="padding:4px 6px; justify-content:center;">↓</button>
+      <button class="btn btn-sm" onclick="removePresetEditorItem(${idx})" title="刪除" style="padding:4px 6px; justify-content:center;">✕</button>
+    </div>
+  `).join('');
+}
+
+function updatePresetEditorItem(idx, field, val) {
+  if (state.editingPresets[idx]) state.editingPresets[idx][field] = val;
+}
+
+function movePresetEditorItem(idx, delta) {
+  const next = idx + delta;
+  if (next < 0 || next >= state.editingPresets.length) return;
+  const tmp = state.editingPresets[idx];
+  state.editingPresets[idx] = state.editingPresets[next];
+  state.editingPresets[next] = tmp;
+  renderPresetEditorRows();
+}
+
+function removePresetEditorItem(idx) {
+  state.editingPresets.splice(idx, 1);
+  renderPresetEditorRows();
+}
+
+function addPresetEditorItem() {
+  const num = String(state.editingPresets.length + 1).padStart(2, '0');
+  state.editingPresets.push({ level: `${num} 自訂`, text: '' });
+  renderPresetEditorRows();
+}
+
+function resetPresetEditorToDefault() {
+  if (!confirm('確定要恢復為系統預設的 12 則正向評語嗎？（尚未按儲存前不會影響現有設定）')) return;
+  state.editingPresets = DEFAULT_POSITIVE_COMMENTS.map(x => ({ ...x }));
+  renderPresetEditorRows();
+}
+
+function savePresetEditor() {
+  const cleaned = state.editingPresets
+    .map((x, idx) => ({
+      level: String(x.level || '').trim() || String(idx + 1).padStart(2, '0'),
+      text: String(x.text || '').trim()
+    }))
+    .filter(x => x.text !== '');
+  if (cleaned.length === 0) return alert('請至少保留一則有內容的評語！');
+  state.presetComments = cleaned;
+  const saved = safeStorage.set(STORAGE_KEYS.PRESETS, JSON.stringify(cleaned));
+  initDefaultCommentPreset();
+  renderRules();
+  closeModal('presetEditorModal');
+  alert(saved
+    ? `已儲存您的 ${cleaned.length} 則常用評語清單！`
+    : `已套用 ${cleaned.length} 則評語清單（但目前瀏覽器禁止寫入本機儲存，重新整理後將還原）。`);
+}
+
+function initDefaultCommentPreset() {
+  const sel = document.getElementById('defaultCommentPreset');
+  if (!sel) return;
+  const current = document.getElementById('cfgDefaultComment').value;
+  sel.innerHTML = `<option value="">-- 快速套用正向建議評語（由最佳 → 需要加加油） --</option>` +
+    buildPresetOptionsHtml(current);
+}
+
+function applyPresetToDefault(selectEl) {
+  if (!selectEl.value) return;
+  document.getElementById('cfgDefaultComment').value = selectEl.value;
+  onConfigChange();
+}
+
+function applyPresetToRule(idx, selectEl) {
+  if (!selectEl.value) return;
+  state.rules[idx].text = selectEl.value;
+  const inputEl = document.getElementById(`ruleTextInput_${idx}`);
+  if (inputEl) inputEl.value = selectEl.value;
+  onConfigChange();
+}
+
+function renderRules() {
+  const container = document.getElementById('rulesContainer');
+  container.innerHTML = state.rules.map((r, idx) => {
+    const safeCol = sanitizeColor(r.color, '#1a73e8');
+    const threshVal = (r.threshold === null || r.threshold === undefined || r.threshold === '') ? '' : String(r.threshold);
+    return `
+      <div class="rule-row">
+        <select onchange="updateRule(${idx}, 'op', this.value)">
+          <option value="gte" ${r.op === 'gte' ? 'selected' : ''}>大於等於 (&ge;)</option>
+          <option value="gt" ${r.op === 'gt' ? 'selected' : ''}>大於 (&gt;)</option>
+          <option value="lte" ${r.op === 'lte' ? 'selected' : ''}>小於等於 (&le;)</option>
+          <option value="lt" ${r.op === 'lt' ? 'selected' : ''}>小於 (&lt;)</option>
+        </select>
+        <input type="number" step="any" value="${escapeHtml(threshVal)}" placeholder="分數" onchange="updateRuleThreshold(${idx}, this.value)">
+        <div class="comment-combo">
+          <select class="comment-preset-select" onchange="applyPresetToRule(${idx}, this)">
+            <option value="">-- 選擇建議評語（最佳 → 需要加加油） --</option>
+            ${buildPresetOptionsHtml(r.text)}
+          </select>
+          <input type="text" id="ruleTextInput_${idx}" value="${escapeHtml(r.text)}" placeholder="亦可直接輸入或微調評語內容" oninput="updateRule(${idx}, 'text', this.value)">
+        </div>
+        <input type="color" value="${safeCol}" onchange="updateRule(${idx}, 'color', this.value)" style="height:34px; padding:2px;" title="評語文字顏色">
+        <button class="btn btn-sm" onclick="removeRule(${idx})" title="刪除">✕</button>
+      </div>
+    `;
+  }).join('');
+}
+
+function addRuleRow() {
+  const fallbackItem = state.presetComments[3] || state.presetComments[0] || DEFAULT_POSITIVE_COMMENTS[0];
+  state.rules.push({ op: 'gte', threshold: 40, text: fallbackItem.text, color: '#1a73e8' });
+  renderRules();
+  onConfigChange();
+}
+
+function removeRule(idx) {
+  state.rules.splice(idx, 1);
+  renderRules();
+  onConfigChange();
+}
+
+function updateRuleThreshold(idx, rawVal) {
+  const trimmed = String(rawVal || '').trim();
+  state.rules[idx].threshold = (trimmed === '' || !Number.isFinite(Number(trimmed))) ? null : Number(trimmed);
+  confirmRuleThresholdsReviewed(true);
+  onConfigChange();
+}
+
+function updateRule(idx, field, value) {
+  state.rules[idx][field] = field === 'color' ? sanitizeColor(value) : value;
+  onConfigChange();
+}
+
+function checkRuleThresholdCalibration() {
+  const curMax = String(document.getElementById('cfgMaxScore').value ?? '').trim();
+  const hasActiveRules = state.rules.some(r => r && r.threshold !== null && r.threshold !== '' && Number.isFinite(Number(r.threshold)));
+  if (hasActiveRules && curMax !== String(state.ruleCalibratedMaxScore ?? '')) {
+    state.ruleThresholdNeedsReview = true;
+  }
+  updateRuleThresholdWarning();
+}
+
+function confirmRuleThresholdsReviewed(silent = false) {
+  state.ruleCalibratedMaxScore = String(document.getElementById('cfgMaxScore').value ?? '').trim();
+  state.ruleThresholdNeedsReview = false;
+  updateRuleThresholdWarning();
+  if (!silent) saveConfig();
+}
+
+function updateRuleThresholdWarning() {
+  const box = document.getElementById('ruleThresholdWarnBox');
+  const txt = document.getElementById('ruleThresholdWarnText');
+  if (!box || !txt) return;
+  const showComment = document.getElementById('cfgShowComment').checked;
+  if (!showComment || !state.ruleThresholdNeedsReview) {
+    box.style.display = 'none';
+    return;
+  }
+  const curMax = String(document.getElementById('cfgMaxScore').value ?? '').trim();
+  const curLabel = state.primaryScoreCol || document.getElementById('cfgScoreLabel').value.trim() || '主成績';
+  box.style.display = 'block';
+  txt.textContent = `⚠️ 主成績欄位（${curLabel}）或滿分（${curMax || '未設'}）已變更，請檢查下方評語門檻（原對照滿分：${state.ruleCalibratedMaxScore || '未設'}）避免不及格學生收到過高稱讚！`;
+}
+
+function onConfigChange() {
+  state.testedConfigSig = null;
+  validateReplyToHint();
+  updateMaxScoreWarning();
+  checkRuleThresholdCalibration();
+  saveConfig();
+  renderPreview();
+}
+
+function validateReplyToHint() {
+  const el = document.getElementById('cfgReplyTo');
+  const hint = document.getElementById('replyToHint');
+  if (!el || !hint) return true;
+  const val = el.value.trim();
+  if (!val) {
+    hint.style.display = 'none';
+    return true;
+  }
+  const ok = parseEmailList(val).length === 1;
+  hint.style.display = ok ? 'none' : 'block';
+  hint.textContent = ok ? '' : '⚠️ 回覆信箱格式有誤，請修正或留空';
+  return ok;
+}
+
+function getOverMaxStudents() {
+  const maxRaw = String(document.getElementById('cfgMaxScore').value ?? '').trim();
+  if (maxRaw === '') return [];
+  const maxVal = Number(maxRaw);
+  if (!Number.isFinite(maxVal) || maxVal <= 0) return [];
+  return getSelectedStudents().filter(st => st.isNumericScore && st.score > maxVal);
+}
+
+function quickSetMaxScore(val) {
+  document.getElementById('cfgMaxScore').value = val;
+  onConfigChange();
+  renderStudentTable();
+}
+
+function updateMaxScoreWarning() {
+  const hint = document.getElementById('maxScoreWarnHint');
+  if (!hint) return;
+  const over = getOverMaxStudents();
+  if (over.length > 0) {
+    const sample = over.slice(0, 3).map(s => `${s.name}(${s.scoreText})`).join('、');
+    const maxOver = Math.max(...over.map(s => s.score));
+    const btn100 = maxOver <= 100
+      ? ` <button type="button" class="btn btn-sm" style="padding:1px 7px; font-size:11px; margin-left:4px;" onclick="quickSetMaxScore('100')">改設滿分 100</button>`
+      : '';
+    const btnClear = ` <button type="button" class="btn btn-sm" style="padding:1px 7px; font-size:11px; margin-left:4px;" onclick="quickSetMaxScore('')">一鍵留空滿分</button>`;
+    hint.style.display = 'block';
+    hint.innerHTML = `⚠️ 有 ${over.length} 位學生成績超過滿分（例如 ${escapeHtml(sample)}），請調整滿分、留空或切換主成績欄位！${btn100}${btnClear}`;
+  } else {
+    hint.style.display = 'none';
+    hint.innerHTML = '';
+  }
+}
+
+function syncCommentAreaDisplay() {
+  const show = document.getElementById('cfgShowComment').checked;
+  const area = document.getElementById('commentRulesArea');
+  if (area) area.style.display = show ? 'block' : 'none';
+}
+
+function toggleCommentSection() {
+  syncCommentAreaDisplay();
+  onConfigChange();
+}
+
+function snapshotTemplateFields() {
+  return {
+    subject: document.getElementById('cfgSubject').value,
+    greetingSuffix: document.getElementById('cfgGreetingSuffix').value,
+    scoreLabel: document.getElementById('cfgScoreLabel').value,
+    scoreNote: document.getElementById('cfgScoreNote').value,
+    maxScore: document.getElementById('cfgMaxScore').value,
+    introText: document.getElementById('cfgIntroText').value,
+    showComment: document.getElementById('cfgShowComment').checked,
+    showLegend: document.getElementById('cfgShowLegend').checked,
+    footerText: document.getElementById('cfgFooterText').value
+  };
+}
+
+function restoreTemplateFields(snap) {
+  if (!snap) return;
+  document.getElementById('cfgSubject').value = snap.subject;
+  document.getElementById('cfgGreetingSuffix').value = snap.greetingSuffix;
+  document.getElementById('cfgScoreLabel').value = snap.scoreLabel;
+  document.getElementById('cfgScoreNote').value = snap.scoreNote;
+  document.getElementById('cfgMaxScore').value = snap.maxScore;
+  document.getElementById('cfgIntroText').value = snap.introText;
+  document.getElementById('cfgShowComment').checked = snap.showComment;
+  document.getElementById('cfgShowLegend').checked = snap.showLegend;
+  document.getElementById('cfgFooterText').value = snap.footerText;
+  syncCommentAreaDisplay();
+  onConfigChange();
+}
+
+function undoLastTemplateSwitch() {
+  if (!state.lastTemplateBackup) return;
+  const bak = state.lastTemplateBackup;
+  state.lastTemplateBackup = null;
+  document.getElementById('btnUndoTemplate').style.display = 'none';
+  restoreTemplateFields(bak);
+}
+
+function applyEmailPresetTemplate(mode) {
+  const prevSnap = snapshotTemplateFields();
+  state.lastTemplateBackup = prevSnap;
+  const undoBtn = document.getElementById('btnUndoTemplate');
+  if (undoBtn) undoBtn.style.display = 'inline-flex';
+
+  const prevMax = prevSnap.maxScore;
+
+  if (mode === 'card') {
+    const cardMax = state.detectedMaxScore || 60;
+    document.getElementById('cfgSubject').value = '【115-1 第一次段考 讀卡結果與成績】';
+    document.getElementById('cfgGreetingSuffix').value = '同學您好，';
+    document.getElementById('cfgScoreLabel').value = '讀卡成績';
+    document.getElementById('cfgScoreNote').value = '僅選擇題分數';
+    document.getElementById('cfgMaxScore').value = String(cardMax);
+    document.getElementById('cfgIntroText').value = '1. 請打開附加檔案與找出你的考卷對照答案\n2. 若成績有差異，請查看下方本次段考讀卡結果:';
+    document.getElementById('cfgShowComment').checked = true;
+    document.getElementById('cfgShowLegend').checked = true;
+    document.getElementById('cfgFooterText').value = '#若有畫卡問題#\n請於 ○月○日 17:00 前回復本信件，\n找老師查對。';
+  } else if (mode === 'regular') {
+    const label = state.primaryScoreCol || '段考成績';
+    document.getElementById('cfgSubject').value = '【115-1 第一次段考成績通知】';
+    document.getElementById('cfgGreetingSuffix').value = '同學您好，';
+    document.getElementById('cfgScoreLabel').value = label;
+    document.getElementById('cfgScoreNote').value = '';
+    document.getElementById('cfgMaxScore').value = /總分|總計/.test(label) ? '' : '100';
+    document.getElementById('cfgIntroText').value = '本次段考成績已整理完成，請查看下方個人成績明細：';
+    document.getElementById('cfgShowComment').checked = true;
+    document.getElementById('cfgShowLegend').checked = false;
+    document.getElementById('cfgFooterText').value = '若對成績有任何疑問，請於 ○月○日 17:00 前回信或找老師確認。';
+  } else if (mode === 'parent') {
+    const label = state.primaryScoreCol || '段考成績';
+    document.getElementById('cfgSubject').value = '【115-1 第一次段考學生個人成績通知單】';
+    document.getElementById('cfgGreetingSuffix').value = '家長您好，';
+    document.getElementById('cfgScoreLabel').value = label;
+    document.getElementById('cfgScoreNote').value = '';
+    document.getElementById('cfgMaxScore').value = /總分|總計/.test(label) ? '' : '100';
+    document.getElementById('cfgIntroText').value = '以下為貴子弟本次段考成績明細，請家長撥冗查閱：';
+    document.getElementById('cfgShowComment').checked = false;
+    document.getElementById('cfgShowLegend').checked = false;
+    document.getElementById('cfgFooterText').value = '感謝家長平時對孩子的關心與配合，如有任何問題歡迎直接回信與老師聯繫。';
+  }
+
+  syncCommentAreaDisplay();
+  const newMax = String(document.getElementById('cfgMaxScore').value ?? '').trim();
+  if (mode === 'regular' && document.getElementById('cfgShowComment').checked && newMax !== String(state.ruleCalibratedMaxScore ?? '')) {
+    state.ruleThresholdNeedsReview = true;
+  }
+  onConfigChange();
+  renderStudentTable();
+
+  if (mode === 'regular' && document.getElementById('cfgShowComment').checked && prevMax !== newMax) {
+    alert('已切換為「一般／全科成績單」範本！\n提醒：目前滿分已變更，請一併檢查下方的「教師評語分數門檻」是否需要同步調整（若誤點可按「↩ 復原上次範本切換」）。');
+  }
+}
+
+function collectConfig() {
+  const maxRaw = String(document.getElementById('cfgMaxScore').value ?? '').trim();
+  const maxNum = maxRaw !== '' && Number.isFinite(Number(maxRaw)) && Number(maxRaw) > 0 ? Number(maxRaw) : '';
+  return {
+    senderName: document.getElementById('cfgSenderName').value.trim(),
+    replyTo: document.getElementById('cfgReplyTo').value.trim(),
+    subject: document.getElementById('cfgSubject').value.trim(),
+    greetingSuffix: document.getElementById('cfgGreetingSuffix').value,
+    maxScore: maxNum,
+    scoreLabel: document.getElementById('cfgScoreLabel').value.trim() || '讀卡成績',
+    scoreNote: document.getElementById('cfgScoreNote').value.trim(),
+    introText: document.getElementById('cfgIntroText').value,
+    showComment: document.getElementById('cfgShowComment').checked,
+    ruleCalibratedMaxScore: state.ruleCalibratedMaxScore,
+    ruleThresholdNeedsReview: state.ruleThresholdNeedsReview,
+    rules: state.rules.map(r => ({
+      op: r.op,
+      threshold: r.threshold,
+      text: r.text,
+      color: sanitizeColor(r.color)
+    })),
+    defaultComment: document.getElementById('cfgDefaultComment').value.trim(),
+    showLegend: document.getElementById('cfgShowLegend').checked,
+    footerText: document.getElementById('cfgFooterText').value
+  };
+}
+
+function computeConfigSignature(cfg) {
+  return JSON.stringify({
+    cfg,
+    extra: state.enabledExtraScores,
+    att: state.attachment ? `${state.attachment.name}:${state.attachment.size}` : null
+  });
+}
+
+function saveConfig() {
+  safeStorage.set(STORAGE_KEYS.CONFIG, JSON.stringify(collectConfig()));
+}
+
+function loadSavedConfig() {
+  try {
+    const raw = safeStorage.get(STORAGE_KEYS.CONFIG);
+    if (!raw) return;
+    const cfg = JSON.parse(raw);
+    if (cfg.senderName !== undefined) document.getElementById('cfgSenderName').value = cfg.senderName;
+    if (cfg.replyTo !== undefined) document.getElementById('cfgReplyTo').value = cfg.replyTo;
+    if (cfg.subject !== undefined) document.getElementById('cfgSubject').value = cfg.subject;
+    if (cfg.greetingSuffix !== undefined) document.getElementById('cfgGreetingSuffix').value = cfg.greetingSuffix;
+    if (cfg.maxScore !== undefined) document.getElementById('cfgMaxScore').value = cfg.maxScore === null ? '' : cfg.maxScore;
+    if (cfg.scoreLabel !== undefined) document.getElementById('cfgScoreLabel').value = cfg.scoreLabel;
+    if (cfg.scoreNote !== undefined) document.getElementById('cfgScoreNote').value = cfg.scoreNote;
+    if (cfg.introText !== undefined) document.getElementById('cfgIntroText').value = cfg.introText;
+    if (cfg.showComment !== undefined) document.getElementById('cfgShowComment').checked = cfg.showComment;
+    if (cfg.defaultComment !== undefined) document.getElementById('cfgDefaultComment').value = cfg.defaultComment;
+    if (cfg.showLegend !== undefined) document.getElementById('cfgShowLegend').checked = cfg.showLegend;
+    if (cfg.footerText !== undefined) document.getElementById('cfgFooterText').value = cfg.footerText;
+    if (cfg.ruleCalibratedMaxScore !== undefined) state.ruleCalibratedMaxScore = String(cfg.ruleCalibratedMaxScore ?? '');
+    if (cfg.ruleThresholdNeedsReview !== undefined) state.ruleThresholdNeedsReview = Boolean(cfg.ruleThresholdNeedsReview);
+    if (Array.isArray(cfg.rules) && cfg.rules.length > 0) {
+      state.rules = cfg.rules.map(r => ({
+        op: r.op || 'gte',
+        threshold: (r.threshold === '' || r.threshold === null || r.threshold === undefined || !Number.isFinite(Number(r.threshold))) ? null : Number(r.threshold),
+        text: String(r.text || ''),
+        color: sanitizeColor(r.color)
+      }));
+    }
+  } catch (e) {}
+}
+
+function resolveCommentClient(score, rules, defaultComment, isNumericScore = true) {
+  if (!isNumericScore || score === null || score === undefined || !Number.isFinite(Number(score))) {
+    return { text: '', color: '#1a73e8' };
+  }
+  const numScore = Number(score);
+  for (const r of rules) {
+    if (!r || r.threshold === '' || r.threshold === null || r.threshold === undefined) continue;
+    const t = Number(r.threshold);
+    if (!Number.isFinite(t)) continue;
+    if (r.op === 'gte' && numScore >= t) return { text: r.text, color: sanitizeColor(r.color, '#1a73e8') };
+    if (r.op === 'lte' && numScore <= t) return { text: r.text, color: sanitizeColor(r.color, '#d93025') };
+    if (r.op === 'gt' && numScore > t) return { text: r.text, color: sanitizeColor(r.color, '#1a73e8') };
+    if (r.op === 'lt' && numScore < t) return { text: r.text, color: sanitizeColor(r.color, '#d93025') };
+  }
+  return { text: String(defaultComment || '').trim(), color: '#1a73e8' };
+}
+
+function renderPreview() {
+  const box = document.getElementById('previewBox');
+  const subjLine = document.getElementById('previewSubjectLine');
+  const cfg = collectConfig();
+  const key = document.getElementById('previewStudentSelect').value;
+  const students = getSelectedStudents();
+  const st = students.find(s => s.key === key) || students[0];
+
+  if (!st) {
+    subjLine.textContent = `主旨：${cfg.subject || '-'}`;
+    box.innerHTML = '<div style="color:#888; text-align:center; padding-top:80px;">請先匯入成績 Excel，即可即時預覽每位學生的信件畫面。</div>';
+    return;
+  }
+
+  subjLine.textContent = `主旨：${cfg.subject || '-'}（寄件顯示：${cfg.senderName || '預設帳號'}）`;
+  const isNum = st.isNumericScore !== undefined ? st.isNumericScore : (st.score !== null && Number.isFinite(Number(st.score)));
+  const scoreDisplay = isNum ? formatScoreNum(Number(st.score)) : (st.scoreText || '缺考／未登錄');
+  const comment = resolveCommentClient(st.score, cfg.rules, cfg.defaultComment, isNum);
+  const htmlIntro = cfg.introText.trim() ? cfg.introText.split(/\r?\n/).map(escapeHtml).join('<br>') : '';
+  const htmlFooter = cfg.footerText.trim() ? cfg.footerText.split(/\r?\n/).map(escapeHtml).join('<br>') : '';
+  const htmlBlocks = (st.blocks || []).map(b => {
+    const pad = '&nbsp;'.repeat(Math.max(1, 7 - b.label.length));
+    return `<div>${escapeHtml(b.label)}${pad}<strong>${escapeHtml(b.value)}</strong></div>`;
+  }).join('');
+
+  let scoreNoteParen = '';
+  if (isNum) {
+    const hasMax = cfg.maxScore !== '' && cfg.maxScore !== null && Number(cfg.maxScore) > 0;
+    if (cfg.scoreNote && hasMax) scoreNoteParen = `(${cfg.scoreNote}，滿分${cfg.maxScore})`;
+    else if (cfg.scoreNote) scoreNoteParen = `(${cfg.scoreNote})`;
+    else if (hasMax) scoreNoteParen = `(滿分${cfg.maxScore})`;
+  }
+
+  const htmlExtraScores = getEnabledExtraScores(st)
+    .map(es => `<br><strong>${escapeHtml(es.label)}:</strong> <span style="color:#202124; font-weight:bold;">${escapeHtml(es.value)}</span>`)
+    .join('');
+
+  const safeColor = sanitizeColor(comment.color, '#1a73e8');
+
+  box.innerHTML = `
+    <div style="font-family: 'Microsoft JhengHei', 'PingFang TC', sans-serif; font-size: 14px; line-height: 1.7; color: #222;">
+      <p style="margin-top:0;"><strong>${escapeHtml(st.name)}</strong>${escapeHtml(cfg.greetingSuffix || '同學您好，')}</p>
+      ${htmlIntro ? `<p>${htmlIntro}</p>` : ''}
+      ${(st.blocks || []).length > 0 ? `
+      <div style="background:#f8f9fa; border:1px solid #dee2e6; border-radius:6px; padding:10px 14px; margin:10px 0; font-family:'Courier New', Consolas, monospace; font-size:14px; line-height:1.6; letter-spacing:1px;">
+        ${htmlBlocks}
+      </div>` : ''}
+      <p>
+        <strong>${escapeHtml(cfg.scoreLabel)}:</strong> <span style="color:#d93025; font-size:16px; font-weight:bold;">${escapeHtml(scoreDisplay)}</span>${scoreNoteParen ? ` ${escapeHtml(scoreNoteParen)}` : ''}${htmlExtraScores}
+        ${cfg.showComment && comment.text ? `<br><strong>教師評語:</strong> <span style="color:${safeColor}; font-weight:bold;">${escapeHtml(comment.text)}</span>` : ''}
+      </p>
+      ${cfg.showLegend && (st.blocks || []).length > 0 ? `
+      <div style="background:#fff8e1; border-left:4px solid #fbbc04; padding:8px 12px; margin:12px 0; font-size:13px;">
+        <strong>讀卡記號說明</strong><br>
+        .：答對<br>=：未作答<br>@：無法顯示答題選項<br>ABCD：該題同學畫記
+      </div>` : ''}
+      ${htmlFooter ? `<p style="margin-bottom:0;">${htmlFooter}</p>` : ''}
+      ${state.attachment ? `<div style="margin-top:12px; padding-top:8px; border-top:1px dashed #ccc; font-size:12px; color:#555;">📎 附件：${escapeHtml(state.attachment.name)}</div>` : ''}
+    </div>
+  `;
+}
+
+/* ==================== 附加檔案處理 ==================== */
+function handleAttachmentSelect(input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  if (file.size === 0) {
+    alert('您選擇的附加檔案是空檔案（0 位元組），請重新選擇有效檔案。');
+    input.value = '';
+    return;
+  }
+  if (file.size > 5 * 1024 * 1024) {
+    alert('附加檔案不可超過 5MB（若檔案較大，建議改將雲端硬碟共享連結貼在信件內文中）。');
+    input.value = '';
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    const dataUrl = String(reader.result || '');
+    const base64 = dataUrl.split(',')[1] || '';
+    if (!base64) {
+      alert('無法讀取該附件內容，請重新選擇檔案。');
+      input.value = '';
+      return;
+    }
+    state.attachment = {
+      name: file.name,
+      mimeType: file.type || 'application/octet-stream',
+      base64: base64,
+      size: file.size
+    };
+    state.testedConfigSig = null;
+    document.getElementById('attachmentInfo').textContent = `已選擇：${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
+    updateAttachmentSizeWarning();
+    renderPreview();
+  };
+  reader.readAsDataURL(file);
+}
+
+function updateAttachmentSizeWarning() {
+  const warnEl = document.getElementById('attachmentSizeWarn');
+  if (!warnEl) return;
+  if (!state.attachment || state.attachment.size <= 2 * 1024 * 1024) {
+    warnEl.style.display = 'none';
+    warnEl.textContent = '';
+    return;
+  }
+  const targets = computeSendTargets(false);
+  const batches = Math.max(1, buildBatches(targets).length);
+  const perBatchMB = (state.attachment.size * 1.34) / (1024 * 1024);
+  const totalMB = (perBatchMB * batches).toFixed(1);
+  warnEl.style.display = 'block';
+  warnEl.textContent = `💡 附件大於 2MB（分 ${batches} 批寄送預計上傳約 ${totalMB} MB），若班級人數多建議壓縮 PDF 或改貼 Google 雲端硬碟連結，寄送會更快速穩定。`;
+}
+
+function clearAttachment() {
+  state.attachment = null;
+  state.testedConfigSig = null;
+  document.getElementById('attachmentInput').value = '';
+  document.getElementById('attachmentInfo').textContent = '目前無附件';
+  updateAttachmentSizeWarning();
+  renderPreview();
+}
+
+/* ==================== 步驟 4：測試寄信、寄前核對與分批寄送 ==================== */
+function setWorkspaceLocked(locked) {
+  ['step1Section', 'step2Section', 'step3Section'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle('section-locked', locked);
+  });
+}
+
+function getUnsentEmailsForStudent(st, unsentOnly) {
+  const validList = parseEmailList(st.email);
+  if (!unsentOnly) return validList;
+  const log = state.sendLogs[st.key];
+  if (!log) return validList;
+  // 狀態不明（連線中斷）預設不自動列入補寄，避免重複寄信
+  if (log.uncertain) return [];
+  const sentSet = new Set((log.sentEmails || []).map(x => x.toLowerCase()));
+  return validList.filter(addr => !sentSet.has(addr.toLowerCase()));
+}
+
+function computeSendTargets(unsentOnly) {
+  const includeAbsent = isIncludeAbsentEnabled();
+  const list = [];
+  getSelectedStudents().forEach(st => {
+    if (!st.isNumericScore && !includeAbsent) return;
+    const emailsToSend = getUnsentEmailsForStudent(st, unsentOnly);
+    if (emailsToSend.length > 0) {
+      list.push({ student: st, emailsToSend });
+    }
+  });
+  return list;
+}
+
+function buildBatches(targetItems) {
+  const batches = [];
+  let idx = 0;
+  while (idx < targetItems.length) {
+    const batch = [];
+    let batchEmails = 0;
+    while (idx < targetItems.length && batch.length < BATCH_SIZE) {
+      const nextEmails = targetItems[idx].emailsToSend.length;
+      if (batch.length > 0 && batchEmails + nextEmails > 30) break;
+      batch.push(targetItems[idx]);
+      batchEmails += nextEmails;
+      idx++;
+    }
+    batches.push({ items: batch, emailCount: batchEmails });
+  }
+  return batches;
+}
+
+function updateSendButtons() {
+  const logs = Object.values(state.sendLogs);
+  const hasLogs = logs.length > 0;
+  const unsentTargets = computeSendTargets(true);
+  const hasUncertain = logs.some(l => l.uncertain);
+
+  document.getElementById('btnExportLog').style.display = hasLogs ? 'inline-flex' : 'none';
+  // 只要有任何未完成／補寄對象（不依賴先前是否已有成功紀錄），且已有寄送紀錄或部分失敗，就顯示補寄鈕
+  const showRetry = !state.isSending && (hasLogs || hasUncertain) && unsentTargets.length > 0;
+  document.getElementById('btnRetryUnsent').style.display = showRetry ? 'inline-flex' : 'none';
+  document.getElementById('btnSendAll').disabled = state.isSending;
+  document.getElementById('btnSendTest').disabled = state.isSending;
+  const resetBtn = document.getElementById('btnResetWorkspace');
+  if (resetBtn) resetBtn.disabled = state.isSending;
+  document.getElementById('btnStopSend').style.display = state.isSending ? 'inline-flex' : 'none';
+}
+
+function isGasEnv() {
+  return typeof google !== 'undefined' && google.script && google.script.run;
+}
+
+function prepareStudentForSend(st, emailsOverride) {
+  return {
+    key: st.key,
+    className: st.className,
+    seatNo: st.seatNo,
+    name: st.name,
+    email: Array.isArray(emailsOverride) ? emailsOverride.join(', ') : st.email,
+    score: st.isNumericScore ? st.score : null,
+    scoreText: st.scoreText,
+    blocks: (st.blocks || []).map(b => ({ label: b.label, value: b.value })),
+    extraScores: getEnabledExtraScores(st).map(es => ({ label: es.label, value: es.value }))
+  };
+}
+
+function handleSendTest() {
+  if (!isGasEnv()) return alert('目前為本機預覽模式，請先依說明文件將 Code.gs 與 Index.html 部署為 Google Apps Script 網頁應用程式後，即可正式寄信。');
+  const students = getSelectedStudents();
+  if (students.length === 0) return alert('請先於步驟 1 匯入成績並勾選至少一個班級。');
+  const testEmailList = parseEmailList(document.getElementById('testEmailInput').value);
+  if (testEmailList.length === 0) return alert('請輸入有效的測試收件 Email。');
+  if (!validateReplyToHint()) return alert('回覆信箱（Reply-To）格式無效，請修正或留空。');
+  const cfg = collectConfig();
+  if (!cfg.subject) return alert('請填寫信件主旨。');
+
+  const key = document.getElementById('previewStudentSelect').value;
+  const sampleStudent = students.find(s => s.key === key) || students[0];
+  const cfgSig = computeConfigSignature(cfg);
+
+  const btn = document.getElementById('btnSendTest');
+  btn.disabled = true;
+  btn.textContent = '寄送測試信中...';
+
+  google.script.run
+    .withSuccessHandler(res => {
+      btn.disabled = false;
+      btn.textContent = '寄送 1 封測試預覽信';
+      state.remainingQuota = res.remainingQuota;
+      state.testedConfigSig = cfgSig;
+      updateUserBadge();
+      alert(`測試信已寄至：${res.sentTo}\n（預覽學生：${res.studentLabel}）`);
+    })
+    .withFailureHandler(err => {
+      btn.disabled = false;
+      btn.textContent = '寄送 1 封測試預覽信';
+      alert(`測試寄信失敗：${err.message}`);
+    })
+    .sendTestEmail({
+      testEmail: testEmailList[0],
+      sampleStudent: prepareStudentForSend(sampleStudent),
+      config: cfg,
+      attachment: state.attachment
+    });
+}
+
+function openSendConfirmModal(unsentOnly) {
+  if (!isGasEnv()) return alert('目前為本機預覽模式，請先依說明文件將 Code.gs 與 Index.html 部署為 Google Apps Script 網頁應用程式後，即可正式寄信。');
+  const allSelected = getSelectedStudents();
+  if (allSelected.length === 0) return alert('請先匯入成績並勾選班級。');
+  if (!validateReplyToHint()) return alert('回覆信箱（Reply-To）格式無效，請修正或留空。');
+
+  const cfg = collectConfig();
+  if (!cfg.subject) return alert('請填寫信件主旨。');
+
+  // 檢查成績超過滿分（硬阻擋，避免寄出 171 (滿分100) 這類烏龍）
+  const overMax = getOverMaxStudents();
+  if (overMax.length > 0) {
+    return alert(`偵測到 ${overMax.length} 位學生的主成績超過設定滿分（例如 ${overMax[0].name}：${overMax[0].scoreText} > 滿分 ${cfg.maxScore}）。\n\n請先修正滿分、將滿分欄留空，或於步驟 1 切換主成績欄位後再寄送！`);
+  }
+
+  const targetItems = computeSendTargets(unsentOnly);
+  const totalRecipientEmails = targetItems.reduce((sum, it) => sum + it.emailsToSend.length, 0);
+
+  if (targetItems.length === 0) {
+    const hasUncertain = Object.values(state.sendLogs).some(l => l.uncertain);
+    if (unsentOnly && hasUncertain) {
+      return alert('目前剩餘項目皆為「連線中斷狀態不明」，為防重複寄信未自動列入補寄。\n請先檢查您的 Gmail「寄件備份」，再回到步驟 2 點擊「已寄出」或「改待補寄」標記處理。');
+    }
+    return alert('沒有需要寄送的學生（請確認是否尚未填入 Email，或全部皆已成功寄出）。');
+  }
+
+  if (state.remainingQuota !== null && totalRecipientEmails > state.remainingQuota) {
+    return alert(`目前剩餘寄信額度僅 ${state.remainingQuota} 封，但本次預計寄出共 ${totalRecipientEmails} 封（${targetItems.length} 位學生）。\n請取消勾選部分班級或待 24 小時配額重置後再續寄。`);
+  }
+
+  // 統計各班人數與各項防呆警示
+  const classSummary = new Map();
+  const emailUsageMap = new Map();
+  let partialInvalidCount = 0;
+  let alreadySentCount = 0;
+  let uncertainCount = 0;
+  let conflictEmailCount = 0;
+
+  targetItems.forEach(it => {
+    const st = it.student;
+    if (!classSummary.has(st.className)) classSummary.set(st.className, { students: 0, emails: 0 });
+    const entry = classSummary.get(st.className);
+    entry.students++;
+    entry.emails += it.emailsToSend.length;
+
+    const rawTokens = splitRawEmailTokens(st.email);
+    const validList = parseEmailList(st.email);
+    if (rawTokens.length > validList.length) partialInvalidCount++;
+    if (st.emailConflict) conflictEmailCount++;
+
+    const log = state.sendLogs[st.key];
+    if (log && log.uncertain) uncertainCount++;
+    else if (log && (log.ok || (log.sentEmails && log.sentEmails.length > 0))) alreadySentCount++;
+
+    it.emailsToSend.forEach(addr => {
+      const low = addr.toLowerCase();
+      if (!emailUsageMap.has(low)) emailUsageMap.set(low, []);
+      emailUsageMap.get(low).push(`${st.className} ${st.seatNo}號 ${st.name}`);
+    });
+  });
+
+  const includeAbsent = isIncludeAbsentEnabled();
+  const skippedAbsentCount = allSelected.filter(st => !st.isNumericScore && !includeAbsent).length;
+  const missingEmailCount = allSelected.filter(st => (st.isNumericScore || includeAbsent) && parseEmailList(st.email).length === 0).length;
+
+  const warnings = [];
+  if (uncertainCount > 0) {
+    warnings.push(`本次對象中有 ${uncertainCount} 位學生先前因連線中斷為「結果不明」（可能已經寄出），直接寄送極可能重複寄信！建議先取消並查看 Gmail 寄件備份，於步驟 2 標記已寄出或改待補寄。`);
+  }
+  if (conflictEmailCount > 0) {
+    warnings.push(`本次對象中有 ${conflictEmailCount} 位學生標記為「信箱衝突待確認」，請確認其 Email 確實屬於該生本人！`);
+  }
+  // N1-5：不同班級原主成績欄位名稱不同（例如同時匯入英文成績與數學成績）時強制提醒
+  const selectedPrimaryLabels = Array.from(new Set(state.classes.filter(c => c.selected).map(c => c.primaryScoreLabel).filter(Boolean)));
+  if (selectedPrimaryLabels.length > 1) {
+    warnings.push(`勾選的班級原主成績欄位名稱不一致（${selectedPrimaryLabels.join('、')}），但本次所有信件將統一標示為「${cfg.scoreLabel}」！建議分科勾選寄送，避免他科成績被標成錯的科目名稱。`);
+  }
+  if (cfg.showComment && state.ruleThresholdNeedsReview) {
+    warnings.push(`教師評語分數門檻尚未針對目前的主成績欄位（${state.primaryScoreCol || cfg.scoreLabel}）與滿分（${cfg.maxScore || '未設'}）重新確認！請先回步驟 3 檢查評語區間，避免不及格學生收到不恰當稱讚。`);
+  }
+  if (state.testedConfigSig !== computeConfigSignature(cfg)) {
+    warnings.push('尚未針對目前最新設定寄送「測試預覽信」（強烈建議先寄 1 封給自己檢查）。');
+  }
+  if (!state.userEmail) {
+    warnings.push('無法讀取您的 Google 帳號 Email，請確認瀏覽器目前登入的帳號是您預期寄信的帳號。');
+  }
+  if (/○/.test(cfg.subject) || /○/.test(cfg.footerText) || /○/.test(cfg.introText)) {
+    warnings.push('信件文字中仍包含範例佔位符「○」（例如 ○月○日），請確認是否忘記填入實際日期。');
+  }
+  if (/附加檔案|附件/.test(cfg.introText) && !state.attachment) {
+    warnings.push('開頭說明提到「附加檔案／附件」，但目前尚未選擇任何附件。');
+  }
+  const selectedClassNames = state.classes.filter(c => c.selected).map(c => canonicalClassName(c.className));
+  if (new Set(selectedClassNames).size < selectedClassNames.length) {
+    warnings.push('有同名班級同時被勾選（可能包含歷次段考分頁），同一位學生可能收到多封信！');
+  }
+  const filterCls = document.getElementById('filterClassSelect').value;
+  if (filterCls !== 'ALL' && classSummary.size > 1) {
+    warnings.push(`步驟 2 表格目前僅篩選顯示「${filterCls}」，但本次將寄送給全部已勾選的 ${classSummary.size} 個班級。`);
+  }
+  if (!unsentOnly && alreadySentCount > 0) {
+    warnings.push(`本次對象中有 ${alreadySentCount} 位學生先前已經寄過信！若只要補寄漏寄／失敗者，請點擊下方「改為僅寄未成功／未寄出名單」。`);
+  }
+  if (missingEmailCount > 0) {
+    warnings.push(`有 ${missingEmailCount} 位學生缺／無效 Email，本次將略過。`);
+  }
+  if (skippedAbsentCount > 0) {
+    warnings.push(`有 ${skippedAbsentCount} 位缺考／無數值成績學生，本次預設略過。`);
+  }
+  if (partialInvalidCount > 0) {
+    warnings.push(`有 ${partialInvalidCount} 位學生的 Email 欄含部分格式錯誤信箱，錯誤地址將被略過。`);
+  }
+
+  // 檢查不同學生共用同一信箱（如手足共用家長信箱屬正常，但仍提示老師確認）
+  const sharedEmails = [];
+  emailUsageMap.forEach((who, addr) => {
+    if (who.length > 1) sharedEmails.push(`${addr} → ${who.join('、')}`);
+  });
+  if (sharedEmails.length > 0) {
+    warnings.push(`偵測到 ${sharedEmails.length} 組「多位學生共用同一個 Email」（若為兄弟姊妹共用家長信箱屬正常，請確認非貼錯）：${sharedEmails.slice(0, 3).join('；')}${sharedEmails.length > 3 ? '…' : ''}`);
+  }
+
+  const classDesc = Array.from(classSummary.entries())
+    .map(([cls, c]) => `${cls}（${c.students} 人 / ${c.emails} 封）`)
+    .join('、');
+  const sampleItem = targetItems[0];
+  const sampleDesc = `${sampleItem.student.className} ${sampleItem.student.seatNo}號 ${sampleItem.student.name}（${sampleItem.student.scoreText}） → ${sampleItem.emailsToSend.join(', ')}`;
+  const attDesc = state.attachment
+    ? `${state.attachment.name}（${(state.attachment.size / 1024).toFixed(1)} KB）`
+    : '無附件';
+
+  document.getElementById('sendConfirmTitle').textContent = unsentOnly
+    ? '補寄未成功／未寄出名單 — 最後核對'
+    : '正式個別寄信 — 最後核對摘要';
+
+  document.getElementById('sendConfirmBody').innerHTML = `
+    <div class="summary-kv">
+      <div class="k">寄件帳號</div><div><strong>${state.userEmail ? escapeHtml(state.userEmail) : '<span style="color:var(--warning);">未能讀取帳號</span>'}</strong>${cfg.senderName ? `（顯示名稱：${escapeHtml(cfg.senderName)}）` : ''}</div>
+      <div class="k">信件主旨</div><div><strong>${escapeHtml(cfg.subject)}</strong></div>
+      <div class="k">寄送總計</div><div><strong>${targetItems.length} 位學生</strong>（共 <strong>${totalRecipientEmails} 封</strong>信件）</div>
+      <div class="k">各班明細</div><div>${escapeHtml(classDesc)}</div>
+      <div class="k">附加檔案</div><div>${escapeHtml(attDesc)}</div>
+      <div class="k">首筆抽查</div><div>${escapeHtml(sampleDesc)}</div>
+    </div>
+    ${warnings.length > 0 ? `
+      <div class="warn-banner" style="margin-bottom:0;">
+        <strong>⚠️ 寄前提醒（共 ${warnings.length} 項）：</strong>
+        <ul class="confirm-warn-list">${warnings.map(w => `<li>${escapeHtml(w)}</li>`).join('')}</ul>
+      </div>` : '<div class="privacy-banner" style="margin-bottom:0;">✅ 全部檢查項目通過，沒有發現異常！</div>'}
+  `;
+
+  const ackRow = document.getElementById('sendConfirmCheckboxRow');
+  const ackCb = document.getElementById('sendConfirmAckCheckbox');
+  ackCb.checked = false;
+  ackRow.style.display = warnings.length > 0 ? 'block' : 'none';
+
+  const switchBtn = document.getElementById('btnSwitchToUnsentOnly');
+  switchBtn.style.display = (!unsentOnly && alreadySentCount > 0 && computeSendTargets(true).length > 0) ? 'inline-flex' : 'none';
+
+  state.pendingSendPlan = {
+    unsentOnly,
+    hasWarnings: warnings.length > 0,
+    targetItems,
+    totalRecipientEmails,
+    missingEmailCount,
+    skippedAbsentCount
+  };
+  updateSendConfirmOkBtn();
+  document.getElementById('sendConfirmModal').style.display = 'flex';
+}
+
+function updateSendConfirmOkBtn() {
+  const plan = state.pendingSendPlan;
+  const btn = document.getElementById('btnConfirmStartSend');
+  if (!plan || !btn) return;
+  const ack = document.getElementById('sendConfirmAckCheckbox').checked;
+  btn.disabled = plan.hasWarnings && !ack;
+}
+
+function switchConfirmToUnsentOnly() {
+  closeModal('sendConfirmModal');
+  openSendConfirmModal(true);
+}
+
+async function executeConfirmedSend() {
+  const plan = state.pendingSendPlan;
+  if (!plan) return;
+  closeModal('sendConfirmModal');
+
+  // 深拷貝快照，避免寄送中途設定或名單異動
+  const cfgSnapshot = JSON.parse(JSON.stringify(collectConfig()));
+  const attSnapshot = state.attachment ? Object.assign({}, state.attachment) : null;
+  const queue = plan.targetItems.map(it => ({
+    studentRef: it.student,
+    payloadStudent: prepareStudentForSend(it.student, it.emailsToSend),
+    emailsToSend: it.emailsToSend.slice()
+  }));
+
+  state.isSending = true;
+  state.stopRequested = false;
+  setWorkspaceLocked(true);
+  updateSendButtons();
+
+  const progressWrap = document.getElementById('progressWrap');
+  progressWrap.style.display = 'block';
+  document.getElementById('progressBarFill').style.width = '0%';
+
+  const totalStudents = queue.length;
+  let processedStudents = 0;
+  let okStudents = 0;
+  let partialFailStudents = 0;
+  let failStudents = 0;
+  let okEmailsTotal = 0;
+  let failEmailsTotal = 0;
+
+  let currentBatch = null;
+
+  try {
+    let idx = 0;
+    while (idx < queue.length) {
+      if (state.stopRequested) break;
+
+      const batch = [];
+      let batchEmails = 0;
+      while (idx < queue.length && batch.length < BATCH_SIZE) {
+        const nextEmails = queue[idx].emailsToSend.length;
+        if (batch.length > 0 && batchEmails + nextEmails > 30) break;
+        batch.push(queue[idx]);
+        batchEmails += nextEmails;
+        idx++;
+      }
+      currentBatch = batch;
+
+      // 送出前備份原紀錄（供 R2-2 軟性止損與 R2-3 寄前拒絕時完整還原），再標記「寄送中」
+      batch.forEach(item => {
+        const st = item.studentRef;
+        const prev = state.sendLogs[st.key];
+        item.prevLogBackup = prev ? JSON.parse(JSON.stringify(prev)) : null;
+        state.sendLogs[st.key] = {
+          key: st.key,
+          className: st.className,
+          seatNo: st.seatNo,
+          name: st.name,
+          email: item.emailsToSend.join(', '),
+          score: st.isNumericScore ? st.score : null,
+          scoreText: st.scoreText,
+          sentEmails: prev && Array.isArray(prev.sentEmails) ? prev.sentEmails.slice() : [],
+          failedEmails: [],
+          sending: true,
+          uncertain: false,
+          status: '寄送中...',
+          ok: false,
+          timestamp: new Date().toISOString()
+        };
+      });
+      renderStudentTable();
+
+      document.getElementById('progressText').textContent =
+        `正在寄送：${batch[0].studentRef.className} ${batch[0].studentRef.seatNo}號 ${batch[0].studentRef.name} 等 ${batch.length} 位（本批 ${batchEmails} 封）...`;
+      document.getElementById('progressStats').textContent = `${processedStudents} / ${totalStudents} 位`;
+
+      const res = await runGasAsync('sendEmailBatch', {
+        students: batch.map(b => b.payloadStudent),
+        config: cfgSnapshot,
+        attachment: attSnapshot
+      });
+
+      if (res && res.remainingQuota !== undefined) {
+        state.remainingQuota = res.remainingQuota;
+        updateUserBadge();
+      }
+
+      // R2-3：後端於尚未寄出任何信件前明確拒絕（如配額不足），還原寄前狀態而非標記為「結果不明」
+      if (res && res.rejectedBeforeSend) {
+        batch.forEach(item => {
+          const st = item.studentRef;
+          if (item.prevLogBackup) state.sendLogs[st.key] = item.prevLogBackup;
+          else delete state.sendLogs[st.key];
+        });
+        currentBatch = null;
+        renderStudentTable();
+        document.getElementById('progressText').textContent = `已中止寄送：${res.error || '額度不足或參數驗證未通過'}`;
+        alert(`未寄出本批信件：${res.error || '額度不足或參數驗證未通過'}\n\n本批學生狀態已恢復為待寄，不會誤標為結果不明。`);
+        return;
+      }
+
+      const resultByKey = new Map();
+      (res.results || []).forEach(r => resultByKey.set(r.key, r));
+
+      const unprocessedSet = new Set(res.unprocessedKeys || []);
+
+      batch.forEach(item => {
+        const st = item.studentRef;
+        if (unprocessedSet.has(st.key)) {
+          // R2-2：後端 4.5 分鐘軟性止損未處理到的項目，完整還原先前紀錄（不遺失已寄出的信箱）並放回佇列續寄
+          if (item.prevLogBackup) state.sendLogs[st.key] = item.prevLogBackup;
+          else delete state.sendLogs[st.key];
+          queue.push(item);
+          return;
+        }
+        const r = resultByKey.get(st.key);
+        if (!r) return;
+
+        const prev = state.sendLogs[st.key];
+        const mergedSent = Array.from(new Set([...(prev ? prev.sentEmails : []), ...(r.sentEmails || [])]));
+        const allValid = parseEmailList(st.email);
+        const sentSet = new Set(mergedSent.map(x => x.toLowerCase()));
+        const remainingUnsent = allValid.filter(a => !sentSet.has(a.toLowerCase()));
+        const allDone = r.ok && remainingUnsent.length === 0;
+
+        state.sendLogs[st.key] = {
+          key: st.key,
+          className: r.className,
+          seatNo: r.seatNo,
+          name: r.name,
+          email: allValid.join(', '),
+          score: r.score,
+          scoreText: r.scoreText || st.scoreText,
+          sentEmails: mergedSent,
+          failedEmails: r.failedEmails || [],
+          sending: false,
+          uncertain: false,
+          status: allDone
+            ? (mergedSent.length > 1 ? `成功 (共${mergedSent.length}封)` : '成功')
+            : r.status,
+          ok: allDone,
+          timestamp: r.timestamp
+        };
+
+        processedStudents++;
+        okEmailsTotal += (r.sentCount || 0);
+        failEmailsTotal += (r.failedCount || 0);
+        if (allDone) okStudents++;
+        else if ((r.sentCount || 0) > 0) partialFailStudents++;
+        else failStudents++;
+      });
+
+      currentBatch = null;
+      const pct = Math.min(100, Math.round((processedStudents / totalStudents) * 100));
+      document.getElementById('progressBarFill').style.width = `${pct}%`;
+      document.getElementById('progressStats').textContent = `${processedStudents} / ${totalStudents} 位 (${pct}%)`;
+      renderStudentTable();
+    }
+
+    const summaryLine = `成功 ${okStudents} 位學生（${okEmailsTotal} 封）` +
+      (partialFailStudents > 0 ? `、部分失敗 ${partialFailStudents} 位` : '') +
+      (failStudents > 0 ? `、失敗 ${failStudents} 位（${failEmailsTotal} 封）` : '');
+
+    document.getElementById('progressText').textContent = state.stopRequested
+      ? `已暫停寄送（本次${summaryLine}）`
+      : `寄送完成！${summaryLine}`;
+
+    alert(
+      (state.stopRequested ? '已暫停寄送。\n' : '全部批次寄送完成！\n') +
+      `✅ 成功：${okStudents} 位學生（共 ${okEmailsTotal} 封信）\n` +
+      (partialFailStudents > 0 ? `⚠️ 部分失敗：${partialFailStudents} 位學生\n` : '') +
+      `❌ 失敗：${failStudents} 位學生（${failEmailsTotal} 封信）` +
+      (plan.missingEmailCount > 0 ? `\nℹ️ 缺 Email 未寄：${plan.missingEmailCount} 人` : '') +
+      (plan.skippedAbsentCount > 0 ? `\nℹ️ 缺考略過：${plan.skippedAbsentCount} 人` : '') +
+      `\n\n建議點擊「下載寄信紀錄 (.csv)」留存備查。`
+    );
+  } catch (err) {
+    // 若該批請求斷線或逾時，將進行中的這批標記為「狀態不明」，防止盲目補寄造成重複寄信
+    if (currentBatch) {
+      currentBatch.forEach(item => {
+        const st = item.studentRef;
+        const prev = state.sendLogs[st.key];
+        state.sendLogs[st.key] = Object.assign({}, prev, {
+          sending: false,
+          uncertain: true,
+          ok: false,
+          status: '結果不明：連線中斷，請先查 Gmail 寄件備份'
+        });
+      });
+      renderStudentTable();
+    }
+    document.getElementById('progressText').textContent = `寄送中斷：${err.message}`;
+    alert(
+      `寄送過程發生連線錯誤或逾時：${err.message}\n\n` +
+      `• 本批進行中的學生已標記為「結果不明」，為避免重複寄信不會自動列入補寄，請先檢查您的 Gmail「寄件備份」。\n` +
+      `• 尚未開始寄送的後續名單，可直接點擊「僅補寄未成功／未寄出名單」繼續寄送。`
+    );
+  } finally {
+    state.isSending = false;
+    setWorkspaceLocked(false);
+    renderStudentTable();
+    updateSendButtons();
+  }
+}
+
+function requestStopSend() {
+  state.stopRequested = true;
+  document.getElementById('progressText').textContent = '正在等待目前這批完成後暫停...';
+}
+
+function runGasAsync(fnName, payload) {
+  return new Promise((resolve, reject) => {
+    let settled = false;
+    const timer = setTimeout(() => {
+      if (!settled) {
+        settled = true;
+        reject(new Error('等待伺服器回應逾時（超過 7 分鐘），請檢查網路與 Gmail 寄件備份。'));
+      }
+    }, CLIENT_BATCH_TIMEOUT_MS);
+
+    google.script.run
+      .withSuccessHandler(res => {
+        if (!settled) {
+          settled = true;
+          clearTimeout(timer);
+          resolve(res);
+        }
+      })
+      .withFailureHandler(err => {
+        if (!settled) {
+          settled = true;
+          clearTimeout(timer);
+          reject(err);
+        }
+      })[fnName](payload);
+  });
+}
+
+function formatLocalDate(d) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function downloadLogCsv() {
+  const selectedStudents = getSelectedStudents();
+  const logsMap = state.sendLogs;
+  if (Object.keys(logsMap).length === 0) return;
+
+  const scoreLabel = (document.getElementById('cfgScoreLabel').value.trim() || '成績');
+  const includeAbsent = isIncludeAbsentEnabled();
+  const lines = [`寄送時間,班級,座號,姓名,Email,${csvCell(scoreLabel)},狀態`];
+  const writtenKeys = new Set();
+
+  selectedStudents.forEach(st => {
+    const l = logsMap[st.key];
+    writtenKeys.add(st.key);
+    if (l) {
+      lines.push([
+        csvCell(new Date(l.timestamp).toLocaleString('zh-TW')),
+        csvCell(l.className),
+        l.seatNo,
+        csvCell(l.name),
+        csvCell(l.email),
+        csvCell(l.scoreText !== undefined ? l.scoreText : l.score),
+        csvCell(l.status)
+      ].join(','));
+    } else if (!st.isNumericScore && !includeAbsent) {
+      lines.push([
+        '',
+        csvCell(st.className),
+        st.seatNo,
+        csvCell(st.name),
+        csvCell(st.email),
+        csvCell(st.scoreText),
+        csvCell('未寄：缺考略過')
+      ].join(','));
+    } else if (parseEmailList(st.email).length === 0) {
+      lines.push([
+        '',
+        csvCell(st.className),
+        st.seatNo,
+        csvCell(st.name),
+        csvCell(st.email),
+        csvCell(st.scoreText),
+        csvCell('未寄：缺 Email')
+      ].join(','));
+    } else {
+      lines.push([
+        '',
+        csvCell(st.className),
+        st.seatNo,
+        csvCell(st.name),
+        csvCell(st.email),
+        csvCell(st.scoreText),
+        csvCell('尚未寄出')
+      ].join(','));
+    }
+  });
+
+  // 補寫任何已取消勾選班級但曾有紀錄的學生
+  Object.values(logsMap).forEach(l => {
+    if (writtenKeys.has(l.key)) return;
+    lines.push([
+      csvCell(new Date(l.timestamp).toLocaleString('zh-TW')),
+      csvCell(l.className),
+      l.seatNo,
+      csvCell(l.name),
+      csvCell(l.email),
+      csvCell(l.scoreText !== undefined ? l.scoreText : l.score),
+      csvCell(l.status)
+    ].join(','));
+  });
+
+  downloadCsvFile(`段考成績寄信紀錄_${formatLocalDate(new Date())}.csv`, lines.join('\r\n'));
+}
+
+/* ==================== 工具函式 ==================== */
+function downloadCsvFile(filename, content) {
+  const blob = new Blob(['\uFEFF' + content], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function csvCell(val, protectFormula = true) {
+  let s = String(val === undefined || val === null ? '' : val);
+  if (protectFormula && /^[=+\-@\t\r]/.test(s)) {
+    s = "'" + s;
+  }
+  return `"${s.replace(/"/g, '""')}"`;
+}
+
+function isValidEmail(email) {
+  const s = String(email || '').trim();
+  if (!s || s.length > 254) return false;
+  if (s.indexOf('..') !== -1) return false;
+  const parts = s.split('@');
+  if (parts.length !== 2) return false;
+  const local = parts[0];
+  const domain = parts[1];
+  if (!local || local.length > 64 || local.startsWith('.') || local.endsWith('.')) return false;
+  if (!domain || domain.length > 253 || domain.startsWith('.') || domain.endsWith('.')) return false;
+  if (!/^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+$/.test(local)) return false;
+  if (!/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/.test(domain)) return false;
+  return true;
+}
+
+function parseEmailList(raw) {
+  const parts = splitRawEmailTokens(raw).map(normalizeEmailToken).filter(Boolean);
+  const unique = [];
+  const seen = {};
+  parts.forEach(addr => {
+    const low = addr.toLowerCase();
+    if (isValidEmail(addr) && !seen[low]) {
+      seen[low] = true;
+      unique.push(addr);
+    }
+  });
+  return unique;
+}
+
+function escapeHtml(str) {
+  return String(str === undefined || str === null ? '' : str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function escapeAttr(str) {
+  const jsEscaped = String(str === undefined || str === null ? '' : str)
+    .replace(/\\/g, '\\\\')
+    .replace(/'/g, "\\'")
+    .replace(/\r/g, '\\r')
+    .replace(/\n/g, '\\n');
+  return escapeHtml(jsEscaped);
+}
+</script>
+</body>
+</html>

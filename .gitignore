@@ -1,0 +1,12 @@
+# 防止誤將真實學生成績或信箱檔上傳至公開儲存庫！
+*.xlsx
+*.xls
+*.csv
+*.ods
+
+# 作業系統與暫存檔
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
