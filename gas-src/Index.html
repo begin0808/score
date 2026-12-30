@@ -696,7 +696,7 @@
 <div class="container">
   <header>
     <div>
-      <h1>成績個別寄信系統（跨科通用網頁版） <span class="version-badge" id="appVersionBadge">V20261229</span></h1>
+      <h1>成績個別寄信系統（跨科通用網頁版） <span class="version-badge" id="appVersionBadge">V20261230</span></h1>
       <div class="subtitle">不需在每個試算表貼上程式碼｜支援各科讀卡成績與一般全科段考表｜支援多位家長 Email 通知</div>
     </div>
     <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
@@ -742,8 +742,8 @@
           <input type="text" id="kwName" value="姓名,學生姓名">
         </div>
         <div class="form-group" style="margin-bottom:0;">
-          <label>主成績欄關鍵字（越前面越優先，如選擇成績／總成績）</label>
-          <input type="text" id="kwScore" value="選擇成績,選擇分數,選擇得分,讀卡成績,成績,總成績,總分,得分,實得,分數,平均">
+          <label>主成績欄關鍵字（越前面越優先，預設優先總成績／總分）</label>
+          <input type="text" id="kwScore" value="總成績,總分,段考成績,選擇成績,選擇分數,選擇得分,讀卡成績,成績,得分,實得,分數,平均">
         </div>
         <div class="form-group" style="margin-bottom:0;">
           <label>班級／學號欄關鍵字（逗號分隔）</label>
@@ -753,7 +753,7 @@
           </div>
         </div>
       </div>
-      <div class="muted" style="margin-top:6px;">提示：若表格內另有「非選成績、寫作成績、國文、英文、數學、班排」等欄位，系統會自動偵測讓您勾選（名次類預設不勾選）；多個家長 Email 欄位（如爸爸信箱、媽媽信箱）也會自動合併。</div>
+      <div class="muted" style="margin-top:6px;">提示：若表格同時含「讀卡／選擇成績」與「非選／寫作成績」但未先加總，系統會自動計算「總成績（讀卡＋非選）」作為主成績並保留兩項明細；多個家長 Email 欄位（如爸爸信箱、媽媽信箱）也會自動合併。</div>
     </details>
     <div id="parseSummary" style="margin-top: 12px; display: none;">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
@@ -766,7 +766,7 @@
       <div class="class-chips" id="classChips"></div>
       <div id="primaryScoreRow" class="step-subbox" style="display:none; margin-top:10px; padding:8px 12px; border-radius:8px; font-size:13px;">
         <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
-          <span class="step-subbox-title" style="font-weight:600;">主成績欄位（用於紅字強調與評語判斷）：</span>
+          <span class="step-subbox-title" style="font-weight:600;">主成績欄位（用於紅字強調與評語判斷；含讀卡＋非選時會自動合計）：</span>
           <select id="primaryScoreColSelect" style="width:auto; min-width:160px; padding:4px 8px;" onchange="changePrimaryScoreColumn(this.value)"></select>
           <span class="muted">切換後會自動同步「主成績顯示名稱」，其餘科目移至下方額外成績欄。</span>
         </div>
@@ -1092,7 +1092,7 @@
 </div>
 
 <script>
-const APP_VERSION = 'V20261229';
+const APP_VERSION = 'V20261230';
 const STORAGE_KEYS = {
   CONFIG: 'score_mailer_config_v1',
   EMAILS_V1: 'score_mailer_email_map_v1',
@@ -1648,10 +1648,30 @@ async function handleScoreFiles(fileList) {
   state.enabledExtraScores = {};
   rebuildExtraScoreLabels();
 
-  // R2-1：非讀卡一般成績表若主成績顯示名稱仍殘留前次不同欄位（如總分 vs 英文成績），自動對齊新檔主成績欄
+  // R2-1：非讀卡一般成績表或「總成績（讀卡＋非選）」自動對齊主成績顯示名稱與備註
   const hasAnyCardBlocks = newClasses.some(c => c.students.some(st => st.blocks && st.blocks.length > 0));
   const curLabel = document.getElementById('cfgScoreLabel').value.trim();
-  if (!hasAnyCardBlocks && state.primaryScoreCol && curLabel && curLabel !== state.primaryScoreCol && curLabel !== '段考成績') {
+  const scoreNoteEl = document.getElementById('cfgScoreNote');
+  const isCombinedPrimary = /總成績|合計|讀卡＋非選/.test(state.primaryScoreCol || '');
+
+  // 若匯入檔有讀卡滿分（如 60）但主成績為總成績／讀卡＋非選，先替讀卡子欄記憶原本滿分，切回讀卡時自動還原
+  newClasses.forEach(cls => {
+    if (cls.cardOnlyMaxScore && cls.cardOnlyLabel) {
+      state.maxByPrimary[cls.cardOnlyLabel] = {
+        max: String(cls.cardOnlyMaxScore),
+        note: '僅選擇題分數'
+      };
+    }
+  });
+
+  if (isCombinedPrimary) {
+    if (!curLabel || curLabel === '讀卡成績' || curLabel === '選擇成績' || curLabel === '成績') {
+      document.getElementById('cfgScoreLabel').value = '總成績';
+    }
+    if (scoreNoteEl && scoreNoteEl.value.trim() === '僅選擇題分數') {
+      scoreNoteEl.value = '';
+    }
+  } else if (!hasAnyCardBlocks && state.primaryScoreCol && curLabel && curLabel !== state.primaryScoreCol && curLabel !== '段考成績') {
     document.getElementById('cfgScoreLabel').value = state.primaryScoreCol;
   }
 
@@ -1661,13 +1681,12 @@ async function handleScoreFiles(fileList) {
     .reduce((m, st) => (m === null || st.score > m ? st.score : m), null);
   const curMaxEl = document.getElementById('cfgMaxScore');
   const prevMaxStr = String(curMaxEl.value ?? '').trim();
-  const scoreNoteEl = document.getElementById('cfgScoreNote');
 
   if (detectedMaxScore) {
     curMaxEl.value = String(detectedMaxScore);
     checkRuleThresholdCalibration();
     saveConfig();
-  } else if (!hasAnyCardBlocks) {
+  } else {
     if (isTotalScoreScale(state.primaryScoreCol, allNewStudents)) {
       if (prevMaxStr !== '') {
         curMaxEl.value = '';
@@ -1675,14 +1694,12 @@ async function handleScoreFiles(fileList) {
         warnings.push(`偵測到本次為「${state.primaryScoreCol || '總分'}」成績表，已自動將步驟 3「滿分」設為留空（不顯示滿分）。`);
         saveConfig();
       }
-    } else if (maxObserved !== null && maxObserved > 60 && prevMaxStr === '60') {
+    } else if (maxObserved !== null && maxObserved > 60 && (prevMaxStr === '60' || (isCombinedPrimary && prevMaxStr === ''))) {
       curMaxEl.value = '100';
       if (scoreNoteEl && scoreNoteEl.value.trim() === '僅選擇題分數') scoreNoteEl.value = '';
-      warnings.push(`偵測到本次為百分制一般成績表（最高分 ${maxObserved}），已自動將步驟 3「滿分」由 60 調整為 100。`);
+      warnings.push(`偵測到本次為百分制${isCombinedPrimary ? '總成績' : '一般成績'}表（最高分 ${maxObserved}），已自動將步驟 3「滿分」調整為 100。`);
       saveConfig();
     }
-    checkRuleThresholdCalibration();
-  } else {
     checkRuleThresholdCalibration();
   }
 
@@ -1772,7 +1789,7 @@ function changePrimaryScoreColumn(newLabel) {
     });
   });
 
-  document.getElementById('cfgScoreLabel').value = newLabel;
+  document.getElementById('cfgScoreLabel').value = newLabel === '總成績（讀卡＋非選）' ? '總成績' : newLabel;
   // 切換主成績欄時同步調適滿分（切到總分→留空；切到單科／平均且原為留空→若分數 ≤ 100 補回 100）
   const switchedMaxObs = getSelectedStudents()
     .filter(st => st.isNumericScore)
@@ -1987,7 +2004,7 @@ function getColumnKeywords() {
     seat: splitKeywords(getVal('kwSeat'), ['座號', '號次', '號碼', '序號']),
     name: splitKeywords(getVal('kwName'), ['姓名', '學生姓名']),
     nameExactOnly: ['學生', '名字'],
-    score: splitKeywords(getVal('kwScore'), ['選擇成績', '選擇分數', '選擇得分', '讀卡成績', '成績', '總成績', '總分', '得分', '實得', '分數', '平均']),
+    score: splitKeywords(getVal('kwScore'), ['總成績', '總分', '段考成績', '選擇成績', '選擇分數', '選擇得分', '讀卡成績', '成績', '得分', '實得', '分數', '平均']),
     cls: splitKeywords(getVal('kwClass'), ['班級', '班別', '班級名稱']),
     id: splitKeywords(getVal('kwId'), ['學號', '學生編號', '考生編號'])
   };
@@ -2128,6 +2145,30 @@ function formatScoreNum(num) {
   if (num === null || num === undefined || !Number.isFinite(num)) return '-';
   const rounded = Math.round(num * 100) / 100;
   return String(rounded);
+}
+
+function detectAutoSumNonChoiceCols(hdr, activeQCols, activeExtraCols) {
+  // 若本身已有總成績／總分／合計／平均欄，絕不重複加總
+  if (/總成績|總分|總計|合計|平均/.test(hdr.scoreLabel || '')) return [];
+  if (activeExtraCols.some(ec => /總成績|總分|總計|合計/.test(ec.label || ''))) return [];
+
+  // 若為多科成績表（2 個以上不同學科，如國文＋數學），不誤將單科與寫作相加
+  const allLabels = [hdr.scoreLabel, ...activeExtraCols.map(ec => ec.label)];
+  const coreSubjects = new Set(
+    allLabels
+      .map(l => String(l || '').trim())
+      .filter(l => COMMON_SUBJECT_REGEX.test(l) && !/^(寫作|作文|聽力|口說|閱讀)/.test(l))
+  );
+  if (coreSubjects.size >= 2) return [];
+
+  const isCardOrChoice = activeQCols.length > 0 || /選擇|讀卡/.test(hdr.scoreLabel || '');
+  const isGenericScore = /^(成績|分數|得分|實得)$/.test(String(hdr.scoreLabel || '').trim());
+  if (!isCardOrChoice && !isGenericScore) return [];
+
+  const nonChoiceRe = isCardOrChoice
+    ? /非選|手寫|寫作|作文|翻譯|問答|申論/
+    : /非選|手寫/;
+  return activeExtraCols.filter(ec => !ec.isRank && nonChoiceRe.test(ec.label || ''));
 }
 
 function parseScoreSheetsFromRows(sheetName, rows, sheetIdx = 0, kw = getColumnKeywords(), fileName = '', isHidden = false) {
@@ -2287,15 +2328,40 @@ function parseScoreSheetsFromRows(sheetName, rows, sheetIdx = 0, kw = getColumnK
     }
     lastDefaultClassName = defaultClassName;
 
-    let detectedMaxScore = null;
+    // 情境 B：若同時偵測到「讀卡／選擇成績」與「非選／寫作成績」且無總成績欄，自動計算「總成績（讀卡＋非選）」為主成績
+    const autoSumNonChoiceCols = detectAutoSumNonChoiceCols(hdr, activeQCols, activeExtraCols);
+    const hasAutoSum = autoSumNonChoiceCols.length > 0;
+    const AUTO_SUM_LABEL = '總成績（讀卡＋非選）';
+    const effectivePrimaryLabel = hasAutoSum ? AUTO_SUM_LABEL : hdr.scoreLabel;
+    const isCombinedMain = hasAutoSum || /總分|總計|總成績|合計/.test(hdr.scoreLabel || '');
+    const effectiveExtraMetaList = hasAutoSum
+      ? [
+          { label: hdr.scoreLabel, explicit: true, isRank: false, defaultEnabled: true },
+          ...activeExtraCols.map(ec => (
+            autoSumNonChoiceCols.includes(ec) ? Object.assign({}, ec, { defaultEnabled: true }) : ec
+          ))
+        ]
+      : activeExtraCols;
+
+    let explicitFullMax = null;
+    let footerTotalMax = null;
     let thisBlockLastSeat = null;
     for (let i = titleSearchStart; i < blockEnd; i++) {
       const text = (rows[i] || []).join(' ');
       const mFull = text.match(/滿分[：:]\s*(\d+(?:\.\d+)?)/);
-      const mTotal = /總分|總計/.test(hdr.scoreLabel) ? null : text.match(/總分[：:]\s*(\d+(?:\.\d+)?)/);
-      if (mFull) detectedMaxScore = Number(mFull[1]);
-      else if (mTotal && Number(mTotal[1]) <= 200) detectedMaxScore = Number(mTotal[1]); // 超過 200 視為全班加總，不當成滿分
+      const mTotal = text.match(/總分[：:]\s*(\d+(?:\.\d+)?)/);
+      if (mFull) explicitFullMax = Number(mFull[1]);
+      if (mTotal && Number(mTotal[1]) <= 200) footerTotalMax = Number(mTotal[1]); // 超過 200 視為全班加總，不當成滿分
     }
+    // 讀卡檔尾的「總分：60」僅代表選擇題滿分，主成績為總成績／讀卡＋非選時不誤套 60 為總滿分
+    const detectedMaxScore = explicitFullMax !== null ? explicitFullMax : (isCombinedMain ? null : footerTotalMax);
+    const cardOnlyMaxScore = isCombinedMain ? footerTotalMax : null;
+    let cardOnlyLabel = hasAutoSum ? hdr.scoreLabel : '';
+    if (!hasAutoSum && isCombinedMain) {
+      const foundCardCol = activeExtraCols.find(ec => /選擇|讀卡/.test(ec.label || ''));
+      if (foundCardCol) cardOnlyLabel = foundCardCol.label;
+    }
+    let partialMissingCount = 0;
 
     for (let i = hdr.headerIdx + 1; i < blockEnd; i++) {
       const row = rows[i] || [];
@@ -2356,6 +2422,48 @@ function parseScoreSheetsFromRows(sheetName, rows, sheetIdx = 0, kw = getColumnK
         extraScores.push({ label: ec.label, value: formattedV });
       });
 
+      let studentMainNum = mainNum;
+      let studentIsNum = isNumScore;
+      let studentMainText = mainScoreText;
+      let studentExtraScores = extraScores;
+
+      if (hasAutoSum) {
+        const partItems = [
+          { isNum: isNumScore, num: mainNum },
+          ...autoSumNonChoiceCols.map(ec => {
+            const cell = allScoresMap[ec.label];
+            return { isNum: Boolean(cell && cell.isNumericScore), num: cell ? cell.score : null };
+          })
+        ];
+        const allPartsNumeric = partItems.every(p => p.isNum);
+        const anyPartNumeric = partItems.some(p => p.isNum);
+        if (allPartsNumeric) {
+          const sumVal = Math.round(partItems.reduce((acc, p) => acc + p.num, 0) * 100) / 100;
+          studentMainNum = sumVal;
+          studentIsNum = true;
+          studentMainText = formatScoreNum(sumVal);
+        } else if (anyPartNumeric) {
+          studentMainNum = null;
+          studentIsNum = false;
+          studentMainText = '缺部分成績（未加總）';
+          partialMissingCount++;
+        } else {
+          studentMainNum = null;
+          studentIsNum = false;
+          studentMainText = '缺考／未登錄';
+        }
+        allScoresMap[AUTO_SUM_LABEL] = {
+          score: studentMainNum,
+          isNumericScore: studentIsNum,
+          scoreText: studentMainText,
+          displayValue: studentMainText
+        };
+        studentExtraScores = [
+          ...(mainScoreText ? [{ label: hdr.scoreLabel, value: mainScoreText }] : []),
+          ...extraScores
+        ];
+      }
+
       const mergedEmail = mergeEmailStrings(...(hdr.emailCols || []).map(c => row[c]));
 
       const clsKey = `${sheetIdx}_${className}`;
@@ -2368,14 +2476,20 @@ function parseScoreSheetsFromRows(sheetName, rows, sheetIdx = 0, kw = getColumnK
           isHidden: isHidden,
           selected: !isHidden,
           detectedMaxScore: detectedMaxScore,
-          primaryScoreLabel: hdr.scoreLabel,
-          extraScoreMetaList: activeExtraCols,
+          cardOnlyMaxScore: cardOnlyMaxScore,
+          cardOnlyLabel: cardOnlyLabel,
+          primaryScoreLabel: effectivePrimaryLabel,
+          extraScoreMetaList: effectiveExtraMetaList,
           students: []
         });
       }
       const clsEntry = mergedClassMap.get(clsKey);
       if (detectedMaxScore && !clsEntry.detectedMaxScore) {
         clsEntry.detectedMaxScore = detectedMaxScore;
+      }
+      if (cardOnlyMaxScore && !clsEntry.cardOnlyMaxScore) {
+        clsEntry.cardOnlyMaxScore = cardOnlyMaxScore;
+        clsEntry.cardOnlyLabel = cardOnlyLabel;
       }
 
       clsEntry.students.push({
@@ -2384,17 +2498,24 @@ function parseScoreSheetsFromRows(sheetName, rows, sheetIdx = 0, kw = getColumnK
         seatNo: seatNo,
         name: displayName,
         hasRealName: hasRealName,
-        score: mainNum,
-        isNumericScore: isNumScore,
-        scoreText: mainScoreText,
+        score: studentMainNum,
+        isNumericScore: studentIsNum,
+        scoreText: studentMainText,
         studentId: hdr.idCol !== -1 ? String(row[hdr.idCol] || '').trim() : '',
         email: mergedEmail,
         emailConflict: '',
         blocks: blocks,
         cardQuestionCount: cardQuestionCount,
-        extraScores: extraScores,
+        extraScores: studentExtraScores,
         allScoresMap: allScoresMap
       });
+    }
+    if (hasAutoSum) {
+      const partNames = [hdr.scoreLabel, ...autoSumNonChoiceCols.map(c => c.label)].join('＋');
+      warnings.push(`分頁「${sheetName}」同時偵測到「${partNames}」（無現成總成績欄），已自動加總為「${AUTO_SUM_LABEL}」作為主成績，並保留分項明細於信件中（若只需寄單項可在主成績欄位切換）。`);
+      if (partialMissingCount > 0) {
+        warnings.push(`分頁「${sheetName}」有 ${partialMissingCount} 位學生缺少讀卡或非選分數，為避免漏加分數，未自動加總並預設略過不寄信；若該項為 0 分請於原始檔案補填 0。`);
+      }
     }
     if (thisBlockLastSeat !== null) {
       lastBlockLastSeat = thisBlockLastSeat;
@@ -3923,18 +4044,19 @@ function applyEmailPresetTemplate(mode) {
   const prevMax = prevSnap.maxScore;
 
   if (mode === 'card') {
-    const cardMax = state.detectedMaxScore || 60;
+    const isCombinedCard = Boolean(state.primaryScoreCol && /總成績|合計|讀卡＋非選/.test(state.primaryScoreCol));
+    const cardMax = isCombinedCard ? 100 : (state.detectedMaxScore || 60);
     document.getElementById('cfgSubject').value = '【115-1 第一次段考 讀卡結果與成績】';
     document.getElementById('cfgGreetingSuffix').value = '同學您好，';
-    document.getElementById('cfgScoreLabel').value = '讀卡成績';
-    document.getElementById('cfgScoreNote').value = '僅選擇題分數';
+    document.getElementById('cfgScoreLabel').value = isCombinedCard ? '總成績' : '讀卡成績';
+    document.getElementById('cfgScoreNote').value = isCombinedCard ? '讀卡＋非選' : '僅選擇題分數';
     document.getElementById('cfgMaxScore').value = String(cardMax);
     document.getElementById('cfgIntroText').value = '1. 請打開附加檔案與找出你的考卷對照答案\n2. 若成績有差異，請查看下方本次段考讀卡結果:';
     document.getElementById('cfgShowComment').checked = true;
     document.getElementById('cfgShowLegend').checked = true;
     document.getElementById('cfgFooterText').value = '#若有畫卡問題#\n請於 ○月○日 17:00 前回復本信件，\n找老師查對。';
   } else if (mode === 'regular') {
-    const label = state.primaryScoreCol || '段考成績';
+    const label = state.primaryScoreCol === '總成績（讀卡＋非選）' ? '總成績' : (state.primaryScoreCol || '段考成績');
     document.getElementById('cfgSubject').value = '【115-1 第一次段考成績通知】';
     document.getElementById('cfgGreetingSuffix').value = '同學您好，';
     document.getElementById('cfgScoreLabel').value = label;
@@ -3945,7 +4067,7 @@ function applyEmailPresetTemplate(mode) {
     document.getElementById('cfgShowLegend').checked = false;
     document.getElementById('cfgFooterText').value = '若對成績有任何疑問，請於 ○月○日 17:00 前回信或找老師確認。';
   } else if (mode === 'parent') {
-    const label = state.primaryScoreCol || '段考成績';
+    const label = state.primaryScoreCol === '總成績（讀卡＋非選）' ? '總成績' : (state.primaryScoreCol || '段考成績');
     document.getElementById('cfgSubject').value = '【115-1 第一次段考學生個人成績通知單】';
     document.getElementById('cfgGreetingSuffix').value = '家長您好，';
     document.getElementById('cfgScoreLabel').value = label;
@@ -3959,7 +4081,7 @@ function applyEmailPresetTemplate(mode) {
 
   syncCommentAreaDisplay();
   const newMax = String(document.getElementById('cfgMaxScore').value ?? '').trim();
-  if (mode === 'regular' && document.getElementById('cfgShowComment').checked && newMax !== String(state.ruleCalibratedMaxScore ?? '')) {
+  if ((mode === 'regular' || mode === 'card') && document.getElementById('cfgShowComment').checked && newMax !== String(state.ruleCalibratedMaxScore ?? '')) {
     state.ruleThresholdNeedsReview = true;
   }
   onConfigChange();
